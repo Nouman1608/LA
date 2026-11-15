@@ -8,18 +8,18 @@ import JsonLd from '../components/seo/JsonLd.astro';
 import { course } from '../components/seo/schemas';
 import { site } from '../data/site';
 
-const title = `Oct/Nov 2026 Retakes in Pakistan — Deadlines & Classes | ${site.name}`;
+const title = `Oct/Nov 2026 Retakes: Results Dates & Next Steps in Pakistan | ${site.name}`;
 const description =
-  'Cambridge Oct/Nov 2026 entries have closed; Edexcel and OxfordAQA have not. Private-candidate deadlines, how to enter, and online retake classes.';
+  'Oct/Nov 2026 results come out on 7 January (A Level) and 14 January 2027 (IGCSE/O Level). Remarks, May/June 2027 resits from 26 April, and online resit classes.';
 
 const points = [
   {
-    title: 'Cambridge has closed — Edexcel and OxfordAQA have not',
-    body: 'The Cambridge late-entry deadline in Pakistan was 3 September 2026 and has passed. Pearson Edexcel International A Level late entries close 17 September 2026, and both Edexcel GCSE/IGCSE and OxfordAQA International GCSE late entries close 2 October 2026. If you missed Cambridge, you can still sit the November series with another board.',
+    title: 'The Oct/Nov 2026 series is over. Results come in January',
+    body: 'The October/November 2026 exams ended on 13 November. Cambridge releases AS and A Level results on 7 January 2027 and IGCSE and O Level results on 14 January 2027, at 06:00 GMT (11:00 am in Pakistan).',
   },
   {
-    title: 'Registering is not enough — you must also pay',
-    body: 'British Council Pakistan is explicit: for each stage deadline you need to have paid the fee, not just registered on the online system. Any payment made after the deadline is treated as late and costs more. An unpaid registration is not an entry.',
+    title: 'The next Cambridge series is May/June 2027',
+    body: 'Written papers run from 26 April to 11 June 2027 in Pakistan. If a November result is not what you need, a May/June resit gives you about 15 weeks of preparation from results day. British Council Pakistan has not yet published its May/June 2027 private-candidate deadlines; register as soon as they open, and remember an entry only counts once the fee is paid.',
   },
   {
     title: 'Diagnose before you re-teach',
@@ -27,7 +27,7 @@ const points = [
   },
   {
     title: 'Exam technique, not just content',
-    body: 'Most retake marks are lost to command words, timing and working-out, not to gaps in knowledge. Timed past-paper practice with detailed marking is the core of every retake course — and with exams starting 28 September, technique is where the remaining weeks pay.',
+    body: 'Most retake marks are lost to command words, timing and working-out, not to gaps in knowledge. Timed past-paper practice with detailed marking is the core of every retake course — and with a fixed number of weeks before the next series, technique is where the time pays off.',
   },
   {
     title: 'One subject or several',
@@ -37,16 +37,16 @@ const points = [
 
 const faqs = [
   {
-    q: 'What is the deadline to register for the Oct/Nov 2026 exams in Pakistan?',
-    a: 'It depends on your board. Through British Council Pakistan: Cambridge International closed on 3 September 2026 (late stage). Pearson Edexcel International A Level late entries close 17 September 2026. Pearson Edexcel GCSE/IGCSE late entries close 2 October 2026. OxfordAQA International GCSE late entries close 2 October 2026. For every stage you must have paid the fee by the deadline, not merely registered.',
+    q: 'When are the Oct/Nov 2026 results released?',
+    a: 'Cambridge releases AS and A Level results on Thursday 7 January 2027 and IGCSE and O Level results on Thursday 14 January 2027, both at 06:00 GMT, which is 11:00 am in Pakistan. Your school or exam centre tells you how to access them.',
   },
   {
-    q: 'I missed the Cambridge deadline — what are my options?',
-    a: 'Three. First, you can still enter the November 2026 series with another board: Edexcel International A Level until 17 September, and Edexcel GCSE/IGCSE or OxfordAQA International GCSE until 2 October — the syllabuses overlap heavily, so most of your preparation transfers. Second, you can request a review of results (remarking) on your June paper if the grade looked wrong; confirm the window with your exam centre. Third, you can sit the Cambridge May/June 2027 series, which gives you eight months of preparation instead of six weeks.',
+    q: 'My November result was not good enough. What are my options?',
+    a: 'Two main ones. First, if the grade looks wrong, ask your exam centre about a review of results (remark) as soon as results come out, because enquiries open on results day and the windows are short. Second, resit in the Cambridge May/June 2027 series, whose written papers run from 26 April to 11 June 2027 in Pakistan. That is about 15 weeks of preparation from results day.',
   },
   {
-    q: 'When does the October/November 2026 series run?',
-    a: 'Exams run from 28 September 2026 to 13 November 2026. Note that 13 November is when the exam window ends — it is not a registration deadline. Registration closes months earlier, on the dates listed above.',
+    q: 'When do May/June 2027 entries close in Pakistan?',
+    a: 'British Council Pakistan has not yet published its private-candidate deadlines for May/June 2027 (as of 15 November 2026). Its deadlines usually fall earlier than Cambridge\'s, so register as soon as entries open, and pay the fee by the deadline, because an unpaid registration is not an entry.',
   },
   {
     q: 'Can I retake just one subject?',
@@ -71,9 +71,9 @@ const faqs = [
 ];
 
 const courseSchema = course({
-  name: 'Cambridge, Edexcel, OxfordAQA & AQA Oct/Nov 2026 Retake Preparation',
+  name: 'Cambridge, Edexcel, OxfordAQA & AQA Retake and Resit Preparation',
   description:
-    'Focused online retake preparation for IGCSE, O Level and A Level students sitting the October/November 2026 series with Cambridge, Pearson Edexcel, OxfordAQA or AQA.',
+    'Focused online retake and resit preparation for IGCSE, O Level and A Level students after the October/November 2026 series, including May/June 2027 resits, with Cambridge, Pearson Edexcel, OxfordAQA or AQA.',
   url: '/november-2026-retakes/',
 });
 ---
@@ -89,12 +89,12 @@ const courseSchema = course({
   <PageHeader
     eyebrow="October/November 2026 series"
     crumb="Oct/Nov 2026 Retakes"
-    title="Retaking in October/November 2026?"
-    sub="Cambridge entries have closed. Edexcel and OxfordAQA are still open — Edexcel International A Level until 17 September, Edexcel IGCSE and OxfordAQA until 2 October."
+    title="Sat a retake in October/November 2026?"
+    sub="Results come out on 7 January (AS & A Level) and 14 January 2027 (IGCSE & O Level). If you need another attempt, May/June 2027 papers start on 26 April."
   />
 
   <LandingBody
-    lead="Results day rarely ends the story. Every year a large share of Pakistani students sit the October/November series to lift a grade for university applications, to move from AS into A2 on firmer ground, or simply to correct a paper that went wrong on the day. If you are planning a November retake right now, the first thing to get straight is which door is still open. Through British Council Pakistan, the Cambridge International late-entry deadline was 3 September 2026 and has passed. Pearson Edexcel International A Level late entries close on 17 September 2026. Pearson Edexcel GCSE/IGCSE and OxfordAQA International GCSE late entries both close on 2 October 2026. For every one of those stages British Council is explicit that you must have paid the fee by the deadline and not just registered on the online system — an unpaid registration is not an entry. Exams themselves run from 28 September to 13 November 2026; that November date is the end of the exam window, not a registration deadline, and mistaking the two is the single most common reason a Pakistani private candidate misses a series. Our retake classes are built around the job that remains: read the paper that produced the grade, isolate the component that cost the marks, and drill it under timed conditions with a teacher who knows the mark scheme."
+    lead="The October/November 2026 series finished on 13 November, and results follow in January: AS and A Level on 7 January 2027 and IGCSE and O Level on 14 January 2027, both at 11:00 am Pakistan time. Whatever the result, plan the next step that week. If the grade looks wrong, ask your exam centre about a remark straight away, because enquiries open on results day and the windows are short. If you need another attempt, the next Cambridge series is May/June 2027, with written papers from 26 April to 11 June 2027 in Pakistan. That gives about 15 weeks of preparation from results day, enough for a focused resit if you start immediately. Private candidates register through British Council Pakistan, which has not yet published its May/June 2027 deadlines; register as soon as entries open and pay the fee by the deadline. Our resit classes are built around the job that remains: read the paper that produced the grade, isolate the component that cost the marks, and drill it under timed conditions with a teacher who knows the mark scheme."
     pointsTitle="How our retake classes work"
     points={points}
     relatedTitle="Popular retake subjects"
@@ -110,5 +110,5 @@ const courseSchema = course({
 
   <Faq items={faqs} />
 
-  <CtaBand title="Entries close 17 September and 2 October. Book a free class and plan your retake." />
+  <CtaBand title="May/June 2027 papers start 26 April. Book a free class and plan your resit." />
 </HomeLayout>

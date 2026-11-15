@@ -4,12 +4,12 @@
  *  Astro renders the phase that is correct at BUILD time, then the small
  *  inline script at the bottom re-checks the date in the visitor's browser and
  *  rewrites the copy if the site has not been rebuilt since the phase changed.
- *  No manual deploy is needed on 18 Aug, 3 Sep or 13 Nov 2026 — the banner
- *  advances itself. With JavaScript disabled the build-time phase still shows,
+ *  No manual deploy is needed at a phase boundary — the banner advances
+ *  itself. With JavaScript disabled the build-time phase still shows,
  *  so the worst case is the old behaviour, never a blank banner.
  *
  *  Boundaries are UTC midnight (05:00 PKT), matching the original logic.
- *  Renders nothing after 13 Nov 2026. */
+ *  Renders nothing after 28 Jan 2027. */
 import Button from '../ui/Button.astro';
 
 /** [phase, exclusive end date]. Single source of truth — the build-time render
@@ -19,6 +19,9 @@ const PHASES = [
   ['aLevel', '2026-08-18'],
   ['igcse', '2026-09-03'],
   ['retakes', '2026-11-13'],
+  ['mj27', '2027-01-07'],
+  ['novALevel', '2027-01-14'],
+  ['novIgcse', '2027-01-28'],
 ] as const;
 
 type Phase = (typeof PHASES)[number][0];
@@ -55,6 +58,27 @@ const copy = {
     sub: 'Focused retake classes across 23 subjects, built around the paper that cost you the marks.',
     cta: 'See retake options',
     href: '/november-2026-retakes/',
+  },
+  mj27: {
+    eyebrow: 'May/June 2027 series',
+    title: 'Papers start 26 April. Start now and revise properly.',
+    sub: 'About five months to the first paper. New online groups for IGCSE, O Level and A Level across Cambridge, Edexcel and AQA. Your first class is free.',
+    cta: 'See the May/June 2027 guide',
+    href: '/blog/cambridge-may-june-2027-entries-pakistan/',
+  },
+  novALevel: {
+    eyebrow: 'November 2026 results',
+    title: 'AS & A Level results are out. IGCSE & O Level follow on 14 January.',
+    sub: 'Remarks, a May/June 2027 resit or A2 planning: each has a deadline, and May/June papers start on 26 April.',
+    cta: 'Read the results-day guide',
+    href: '/blog/cambridge-november-2026-results-day/',
+  },
+  novIgcse: {
+    eyebrow: 'November 2026 results',
+    title: 'Results in? Plan the next step this week.',
+    sub: 'May/June 2027 papers start on 26 April. That is enough time for a resit if you start now.',
+    cta: 'Read the results-day guide',
+    href: '/blog/cambridge-november-2026-results-day/',
   },
 } as const;
 

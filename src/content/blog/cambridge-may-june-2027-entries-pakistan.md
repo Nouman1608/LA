@@ -1,36 +1,43 @@
 ---
 title: "Cambridge May/June 2027 Entries: Pakistan Guide"
-description: "Planning for Cambridge May/June 2027 in Pakistan? What to do now, what is still unconfirmed, and how to prepare. Book a free demo class."
+description: "Cambridge May/June 2027 in Pakistan: written papers run 26 April to 11 June 2027, A Level results come 28 July. Entry deadlines, what to do now and a revision plan."
 pubDate: 2026-10-24
+updatedDate: 2026-11-15
 draft: false
 ---
 
-Oct/Nov 2026 exams are under way or about to start for many students, but those aiming for the May/June 2027 series should already be planning. This guide explains what is known, what is not yet confirmed, and how to use the next six months well.
+**Updated 15 November 2026.** Cambridge has now published the final May/June 2027 timetable. In Pakistan (administrative zone 4, which also covers the UAE and Oman), written papers run from **Monday 26 April 2027 to Friday 11 June 2027**. And from 2027, **AS and A Level June results come out on 28 July 2027**, almost two weeks earlier than before.
+
+With the Oct/Nov 2026 series finished, the May/June 2027 series is the next one for most students, and you have about 23 weeks until the first paper. This guide explains what is confirmed, what is still to come, and how to use the time well.
 
 ## What is confirmed and what is not
 
-Cambridge has not publicly released the May/June 2027 timetable. A provisional timetable exists only on Cambridge's school-facing portal. Based on past series, the usual pattern is:
+**Confirmed:**
 
-- **Exam window:** roughly late April to early June. For reference, the May/June 2026 series ran 23 April to 9 June 2026.
-- **Final entries deadline:** around February 2027 for Cambridge's international deadline (an estimate, not an official date). Private candidates in Pakistan register through the British Council, whose deadlines are earlier than the international ones, so expect a date before this and confirm it with them as soon as registration opens.
-- **Late entries:** around mid-April 2027 (an estimate; late fees normally apply).
-- **Results:** around mid-August. For reference, May/June 2026 results were released on 18–19 August 2026.
+- **Exam window (Pakistan, zone 4):** 26 April to 11 June 2027 for written papers. Check your own subjects on the timetable your school or centre gives you, because some components (practicals, speaking tests, coursework) run on separate dates.
+- **AS and A Level results:** **28 July 2027**. Cambridge moved the June results date almost two weeks earlier to give students more time for university confirmation, visas and travel. [What the earlier results date means for you](/blog/cambridge-a-level-results-28-july-2027/).
+- **IGCSE and O Level results:** the date is unchanged from previous years. For reference, May/June 2026 IGCSE/O Level results came out on 18 August 2026.
 
-Please treat all 2027 dates as provisional until your school or the British Council confirms them. Edexcel runs its own calendar and publishes its own dates, so Edexcel candidates should check Pearson's official information separately.
+**Not yet published (as of 15 November 2026):**
+
+- **British Council Pakistan private-candidate deadlines** for May/June 2027. British Council deadlines usually fall earlier than Cambridge's own, so register as soon as they open. For reference, Cambridge's June 2026 schedule had a final entries deadline of 21 February 2026 and late entries until 17 April 2026, with late fees.
+- **Cambridge's June 2027 key-dates document** for schools.
+
+Edexcel runs its own calendar and publishes its own dates, so Edexcel candidates should check Pearson's official information separately.
 
 ## School candidate or private candidate?
 
 How you register depends on your situation. School candidates are entered by their school's exams officer, so ask your school for their internal deadline, which is usually earlier than Cambridge's. Private candidates must register through an authorised centre in Pakistan, such as the British Council, and must book their own exam slots. Check the centre's current fees and deadlines directly, because they change each year.
 
-## A realistic six-month plan
+## A realistic five-month plan
 
-If your exam is in May/June, you have roughly six months from now. A simple structure:
+The first paper is on 26 April 2027, about 23 weeks from mid-November. A simple structure:
 
-**Now to December:** finish the syllabus. Any topic not yet taught should be covered by the end of the year, so that January onward is for practice, not first-time learning.
+**Now to the end of December:** finish the syllabus. Any topic not yet taught should be covered by the end of the year, so that January onward is for practice, not first-time learning.
 
-**January to February:** complete topic-by-topic past paper questions. Use the Oct/Nov 2026 results (due in January 2027) as a signal: if you sat a retake, adjust your plan accordingly.
+**January to February:** complete topic-by-topic past paper questions. Use the Oct/Nov 2026 results (out on 7 January for AS/A Level and 14 January for IGCSE/O Level) as a signal: if you sat a retake, adjust your plan accordingly.
 
-**March to April:** full timed papers, marked against official mark schemes. If you are weighing a March series, ask your centre whether it is offered to you in Pakistan.
+**March to mid-April:** full timed papers, marked against official mark schemes. If you are weighing a March series, ask your centre whether it is offered to you in Pakistan.
 
 **Final weeks:** error-log review, formula and definition recall, and exam-day logistics.
 
@@ -57,7 +64,7 @@ Many of our students are Pakistani families based in the Gulf, where exam centre
 
 ## Mistakes that cost students marks (and money)
 
-**Waiting for the timetable before planning.** The official timetable usually arrives only a few months before the series. Your preparation cannot wait for it; the syllabus and past papers are already available.
+**Waiting until spring to plan.** The final timetable is already out, and the syllabus and past papers have been available all along. There is no reason to wait.
 
 **Assuming every subject runs the same way.** Some subjects have separate papers, practical components or options. Ask your teacher for the syllabus PDF for each subject and read the assessment section, so you know exactly how many papers you will sit and how long each is.
 
@@ -65,11 +72,11 @@ Many of our students are Pakistani families based in the Gulf, where exam centre
 
 **Leaving weak topics until the end.** Be honest about your weakest two or three topics in each subject and book time for them now. A topic you fix in November takes a few hours; the same topic in April takes a panic.
 
-**Ignoring clashes.** When timetables are released, check for papers on the same day or consecutive days with heavy workload, and adjust your revision order accordingly. Cambridge arranges clash resolution through your centre, so tell them early.
+**Ignoring clashes.** Now that the timetable is out, check for papers on the same day or consecutive days with heavy workload, and adjust your revision order accordingly. Cambridge arranges clash resolution through your centre, so tell them early.
 
 ## A quick note for parents
 
-Your child's school or centre handles the formal entry, but you can help by keeping a single calendar for deadlines, fee payments and exam dates, and by confirming the exact syllabus codes in writing. Also keep your child's Oct/Nov 2026 results date (January 2027) in mind: if a retake is under consideration, the May/June entry deadline will arrive soon after results.
+Your child's school or centre handles the formal entry, but you can help by keeping a single calendar for deadlines, fee payments and exam dates, and by confirming the exact syllabus codes in writing. Also keep your child's Oct/Nov 2026 results dates (7 and 14 January 2027) in mind: if a retake is under consideration, the May/June entry deadline will arrive soon after results.
 
 ## Getting support
 
@@ -77,7 +84,7 @@ Learners Academy has taught British-curriculum students since 2016 from Bahria T
 
 ## Book a free demo class
 
-Want a six-month plan for your subjects? Book a free demo class and we will walk through the syllabus with you.
+Want a plan for your subjects between now and 26 April? Book a free demo class and we will walk through the syllabus with you.
 
 - Book online: [learnersacademy.com.pk/contact/](https://learnersacademy.com.pk/contact/)
 - WhatsApp: [+92 323 9149918](https://wa.me/923239149918)

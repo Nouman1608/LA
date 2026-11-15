@@ -1,11 +1,12 @@
 ---
 title: "A Level Biology (9700): The Complete Guide for Pakistani Students"
-description: "A Level Biology (9700) explained for Pakistani students — exam structure, core topics, AS vs full A Level, and how to prepare for Oct/Nov 2026."
+description: "A Level Biology (9700) explained for Pakistani students — exam structure, core topics, AS vs full A Level, and how to prepare for May/June 2027."
 pubDate: 2026-09-27
+updatedDate: 2026-11-15
 draft: false
 ---
 
-A Level Biology is one of the most commonly chosen sciences among Pakistani students heading toward medicine, pharmacy, biotechnology and related degrees — and it's also one of the subjects where students underestimate how different the jump from IGCSE actually is. With the Oct/Nov 2026 series approaching, this guide covers what Cambridge A Level Biology (9700) involves, how it's assessed, and what tends to separate a strong result from an average one.
+A Level Biology is one of the most commonly chosen sciences among Pakistani students heading toward medicine, pharmacy, biotechnology and related degrees — and it's also one of the subjects where students underestimate how different the jump from IGCSE actually is. With the May/June 2027 series starting on 26 April 2027 in Pakistan, this guide covers what Cambridge A Level Biology (9700) involves, how it's assessed, and what tends to separate a strong result from an average one.
 
 ## What is A Level Biology (9700)?
 
@@ -53,7 +54,7 @@ A few patterns show up repeatedly among students who underperform relative to th
 
 **Leaving practical papers until the last week.** Because they feel less like "content" to revise, practical and data-handling papers often get squeezed out of a revision plan entirely, even though they're a predictable source of marks when practised properly.
 
-## How to prepare for the Oct/Nov 2026 session
+## How to prepare for the May/June 2027 session
 
 Don't just memorise definitions — practise applying them, since A Level Biology examiners frequently reward application over recall, making past-paper structured questions more valuable revision time than re-reading notes. Treat the practical papers seriously, since they test specific skills like identifying variables, describing limitations and interpreting graphs that need deliberate practice, not general subject knowledge. Build topic-linked revision rather than purely chronological revision — genetics links to evolution, transport links to gas exchange — since Biology topics connect heavily and revising by theme close to the exam often helps more than working strictly syllabus-order. And use official mark schemes to learn examiner phrasing, since Biology answers are marked on specific keywords and logic chains, and getting familiar with that language early avoids losing marks on otherwise correct answers.
 
@@ -75,4 +76,4 @@ Our [Cambridge A Level Biology page](/a-levels/cambridge/biology/) has the full 
 
 Group classes for A Level Biology are Rs 24,000/month per subject, and 1-to-1 classes are Rs 4,000/class.
 
-**The first class is free.** [Book a demo class](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918) to see where you stand before the Oct/Nov 2026 papers.
+**The first class is free.** [Book a demo class](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918) to see where you stand before the May/June 2027 papers.

@@ -1,11 +1,12 @@
 ---
 title: "O Level Physics (5054): The Complete Guide for Pakistani Students"
-description: "A full breakdown of Cambridge O Level Physics 5054 — papers, topics, common mistakes and how Pakistani students should revise for Oct/Nov 2026."
+description: "A full breakdown of Cambridge O Level Physics 5054 — papers, topics, common mistakes and how Pakistani students should revise for May/June 2027."
 pubDate: 2026-09-21
+updatedDate: 2026-11-15
 draft: false
 ---
 
-With the Oct/Nov 2026 exam series close, O Level Physics is one of the subjects Pakistani students search for most — usually because it's the subject where marks slip fastest without a clear plan. This guide breaks down exactly what Cambridge O Level Physics (syllabus code **5054**) covers, how it's assessed, and how to revise it efficiently in the weeks before the exam.
+With the May/June 2027 series starting on 26 April 2027 in Pakistan, O Level Physics is one of the subjects Pakistani students search for most — usually because it's the subject where marks slip fastest without a clear plan. This guide breaks down exactly what Cambridge O Level Physics (syllabus code **5054**) covers, how it's assessed, and how to revise it efficiently in the weeks before the exam.
 
 ## What is Cambridge O Level Physics 5054?
 
@@ -43,7 +44,7 @@ Cambridge O Level Physics is built around six major topic groups. A realistic re
 
 Start with past papers, not notes. Cambridge's mark schemes reveal exactly how examiners award marks for wording — "the way examiners mark it" is often different from a textbook's phrasing. Build a definitions bank, since a large share of Paper 2 marks come from precisely worded definitions such as "density is mass per unit volume" — vague answers lose marks even when the concept is understood. If you're a private candidate, practise Paper 4 technique separately: Alternative to Practical questions follow predictable patterns — reading tables, plotting graphs, identifying sources of error — that improve quickly with targeted practice. And time yourself on Paper 2, because running out of time on the extended questions is one of the most common, and most avoidable, ways students lose marks they actually knew how to get.
 
-## A realistic six-week revision plan before Oct/Nov 2026
+## A realistic six-week revision plan before your exam
 
 A structured countdown works better than open-ended "revising everything." In weeks one and two, work through General Physics, Thermal Physics and Waves, Light and Sound, building the definitions bank as you go rather than leaving it for the end. In weeks three and four, focus on Electricity and Magnetism, since it carries the most weight in Paper 2's extended questions — pair every topic with at least two past-paper questions. In week five, cover Nuclear Physics and Space Physics; they're shorter topics, but don't skip them, since they're consistently tested and easy marks to secure. In week six, sit full past papers under timed conditions, including a dedicated Paper 4 session for private candidates, plus a final pass through the definitions bank.
 

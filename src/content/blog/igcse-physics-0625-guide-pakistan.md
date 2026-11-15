@@ -1,11 +1,12 @@
 ---
 title: "IGCSE Physics (0625): The Complete Guide for Pakistani Students"
-description: "Everything Pakistani students need on IGCSE Physics 0625 — exam structure, topics, Core vs Extended, and how to prepare for Oct/Nov 2026."
+description: "Everything Pakistani students need on IGCSE Physics 0625 — exam structure, topics, Core vs Extended, and how to prepare for May/June 2027."
 pubDate: 2026-09-27
+updatedDate: 2026-11-15
 draft: false
 ---
 
-If your Oct/Nov 2026 exam series is coming up, IGCSE Physics is probably one of the subjects on your mind right now. It's a core science for most Cambridge pathways in Pakistan, it feeds directly into A Level Physics, and it's one of the subjects where a clear understanding of the paper structure — not just the content — makes a real difference to the final grade.
+If you are sitting the May/June 2027 series (written papers from 26 April 2027 in Pakistan), IGCSE Physics is probably one of the subjects on your mind right now. It's a core science for most Cambridge pathways in Pakistan, it feeds directly into A Level Physics, and it's one of the subjects where a clear understanding of the paper structure — not just the content — makes a real difference to the final grade.
 
 This guide walks through what IGCSE Physics (0625) actually covers, how it's assessed, the Core vs Extended decision that trips up a lot of families, and how to use the time left before your exam wisely.
 
@@ -76,4 +77,4 @@ At Learners Academy, IGCSE Physics is taught live online by vetted teachers who 
 
 Group classes are Rs 19,000/month per subject, and 1-to-1 classes are Rs 3,500/class, taught live online with no long-term contracts.
 
-**The first class is free.** [Book a demo class](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918) to see where your revision stands before Oct/Nov 2026.
+**The first class is free.** [Book a demo class](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918) to see where your revision stands before May/June 2027.
