@@ -1,0 +1,160 @@
+---
+/**
+ * Homepage teacher strip: a hand-picked handful of faculty with a link to the
+ * full /teachers/ page, so parents who never open the menu still see who
+ * teaches. Data comes from src/data/teachers.ts — edit `featured` to change
+ * who appears (order here = order on the page).
+ */
+import Section from '../ui/Section.astro';
+import { teachers } from '../../data/teachers';
+
+const featured = [
+  'nouman-ahmed',
+  'salman-ahmad',
+  'hina-mogul',
+  'asif-iqbal',
+  'sajawal-zahid',
+  'azam-siddique',
+];
+
+const picks = featured
+  .map((slug) => teachers.find((t) => t.slug === slug))
+  .filter((t): t is (typeof teachers)[number] => Boolean(t));
+---
+<Section id="teachers" tone="bg">
+  <div class="ft__head">
+    <p class="eyebrow">Our teachers</p>
+    <h2 class="section-title">Taught by subject specialists, not generalist tutors.</h2>
+    <p class="ft__intro">
+      Every class is led by a teacher who knows the board, the paper and the mark scheme. Here are a
+      few of the faculty your child could learn from.
+    </p>
+  </div>
+
+  <div class="ft__grid">
+    {
+      picks.map((t) => (
+        <a class="ft__card" href={`/teachers/#${t.slug}`}>
+          <img
+            class="ft__photo"
+            src={t.photo}
+            width="640"
+            height="640"
+            alt={`${t.name}, ${t.subject} teacher at Learners Academy`}
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="ft__body">
+            <h3 class="ft__name">{t.name}</h3>
+            <p class="ft__subject">
+              {t.subject}
+              {t.years && <span class="ft__years">{t.years} yrs</span>}
+            </p>
+            {t.schools.length > 0 && (
+              <p class="ft__schools">Previously at {t.schools.slice(0, 3).join(' · ')}</p>
+            )}
+          </div>
+        </a>
+      ))
+    }
+  </div>
+
+  <div class="ft__more">
+    <a class="ft__all" href="/teachers/">Meet all {teachers.length} teachers &rarr;</a>
+  </div>
+</Section>
+
+<style>
+  .ft__head {
+    max-width: 680px;
+  }
+  .ft__intro {
+    margin: 18px 0 0;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  .ft__grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .ft__card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #fff;
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-md);
+    padding: 16px;
+    box-shadow: var(--shadow-card);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .ft__card:hover {
+    border-color: var(--c-border-strong);
+    transform: translateY(-2px);
+  }
+  .ft__photo {
+    flex: 0 0 88px;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center top;
+    background: #e9edf9;
+    border: 1px solid var(--c-border-strong);
+  }
+  .ft__body {
+    min-width: 0;
+  }
+  .ft__name {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--c-primary);
+  }
+  .ft__subject {
+    margin: 6px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+  }
+  .ft__years {
+    background: #e9edf9;
+    color: var(--c-primary-deep);
+    border-radius: 999px;
+    padding: 3px 9px;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+  .ft__schools {
+    margin: 8px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--c-muted);
+  }
+  .ft__more {
+    margin-top: 32px;
+    text-align: center;
+  }
+  .ft__all {
+    display: inline-block;
+    font-weight: 600;
+    color: var(--c-primary);
+    border: 1px solid var(--c-border-strong);
+    border-radius: 999px;
+    padding: 12px 24px;
+    background: #fff;
+  }
+  .ft__all:hover {
+    background: #e9edf9;
+  }
+</style>
