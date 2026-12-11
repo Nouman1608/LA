@@ -106,6 +106,7 @@ const SUBJECT_AFFINITY: Record<string, string[]> = {
   'world-history': ['sociology', 'english-language', 'law'],
   'english-language': ['world-history', 'urdu-language', 'sociology'],
   'urdu-language': ['english-language', 'world-history'],
+  'pakistan-studies': ['world-history', 'economics', 'english-language'],
 };
 const affinity = SUBJECT_AFFINITY[data.subject] ?? [];
 const affinityRank = (slug: string) => {

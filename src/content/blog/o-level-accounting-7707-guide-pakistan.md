@@ -123,7 +123,7 @@ If you are still deciding whether your child is ready to enter, our [Cambridge M
 
 ## Thinking ahead: IGCSE and A Level Accounting
 
-Cambridge IGCSE Accounting (0452) and O Level Accounting cover similar ground, so some families compare the two. If your child is weighing up the options, our [IGCSE Accounting page](/igcse/cambridge/accounting/) sets out that course. For students planning to continue the subject, see our [Cambridge A Level Accounting](/a-levels/cambridge/accounting/) page; a strong O Level foundation in double entry and financial statements makes the step up much smoother.
+For the full course outline, see our [O Level Accounting (7707) page](/o-levels/cambridge/accounting/). Cambridge IGCSE Accounting (0452) and O Level Accounting cover similar ground, so some families compare the two. If your child is weighing up the options, our [IGCSE Accounting page](/igcse/cambridge/accounting/) sets out that course. For students planning to continue the subject, see our [Cambridge A Level Accounting](/a-levels/cambridge/accounting/) page; a strong O Level foundation in double entry and financial statements makes the step up much smoother.
 
 ## How Learners Academy can help
 
