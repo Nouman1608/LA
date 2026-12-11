@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Logo from './Logo.astro';
+import { compareSubjects } from '../../data/subject-order';
 
 // Get all board pages to drive the dropdowns dynamically
 const boardPages = await getCollection('subjectBoards', ({ data }) => !data.draft);
@@ -16,10 +17,10 @@ for (const page of boardPages) {
   byLevel[levelSlug][board].push({ subject, subjectName, board, boardName, levelSlug, level });
 }
 
-// Sort subjects alphabetically within each board
+// Sort subjects within each board: fixed priority order, then the rest A–Z
 for (const level of Object.values(byLevel)) {
   for (const board of Object.values(level)) {
-    board.sort((a, b) => a.subjectName.localeCompare(b.subjectName));
+    board.sort(compareSubjects);
   }
 }
 

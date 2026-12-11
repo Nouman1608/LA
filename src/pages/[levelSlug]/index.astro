@@ -9,6 +9,7 @@ import JsonLd from '../../components/seo/JsonLd.astro';
 import Button from '../../components/ui/Button.astro';
 import { site } from '../../data/site';
 import { levelHubName } from '../../data/levels';
+import { compareSubjects } from '../../data/subject-order';
 
 export async function getStaticPaths() {
   const pages = await getCollection('subjectBoards', ({ data }) => !data.draft);
@@ -38,7 +39,7 @@ export async function getStaticPaths() {
 const { levelSlug } = Astro.params;
 const { levelName, priceFrom, oneToOne, items } = Astro.props;
 
-// Group subjects by board, alphabetical within each board.
+// Group subjects by board, in the shared subject order within each board.
 const boards = [...new Map(items.map((i) => [i.board, i.boardName])).entries()]
   .map(([board, boardName]) => ({
     board,
@@ -48,7 +49,7 @@ const boards = [...new Map(items.map((i) => [i.board, i.boardName])).entries()]
     qual: items.find((i) => i.board === board)?.level ?? levelName,
     subjects: items
       .filter((i) => i.board === board)
-      .sort((a, b) => a.subjectName.localeCompare(b.subjectName)),
+      .sort(compareSubjects),
   }))
   .sort((a, b) => a.boardName.localeCompare(b.boardName));
 

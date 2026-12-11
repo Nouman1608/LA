@@ -10,6 +10,7 @@ import JsonLd from '../../../components/seo/JsonLd.astro';
 import Button from '../../../components/ui/Button.astro';
 import Faq from '../../../components/sections/Faq.astro';
 import { boardIntros } from '../../../data/board-intros';
+import { compareSubjects } from '../../../data/subject-order';
 import { site, whatsappLink } from '../../../data/site';
 import { levelHubName } from '../../../data/levels';
 
@@ -43,7 +44,7 @@ export async function getStaticPaths() {
             syllabusCode: e.data.syllabusCode,
             topicCount: e.data.topics.length,
           }))
-          .sort((a, b) => a.subjectName.localeCompare(b.subjectName)),
+          .sort(compareSubjects),
       },
     };
   });
