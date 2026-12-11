@@ -136,7 +136,7 @@ If you plan to sit 9866 in May/June 2027, make sure your entry is in on time. Ou
 
 ## How Learners Academy can help
 
-Learners Academy has taught British-curriculum students since 2016 from our base in Bahria Town, Lahore. All our classes are **live and online**, with vetted teachers who mark your essays and give specific feedback against the exam criteria. You can find more on our [Urdu tuition page](/subjects/urdu-language/).
+Learners Academy has taught British-curriculum students since 2016 from our base in Bahria Town, Lahore. All our classes are **live and online**, with vetted teachers who mark your essays and give specific feedback against the exam criteria. See our [Cambridge A Level Urdu 9866 page](/a-levels/cambridge/urdu-language/) for the full paper breakdown, or our [Urdu tuition page](/subjects/urdu-language/) for all levels.
 
 **A Level fees:**
 
