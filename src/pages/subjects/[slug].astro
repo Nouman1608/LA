@@ -36,6 +36,7 @@ for (const bp of boardPages) {
 }
 const boardLevels = LEVEL_ORDER.filter((l) => grouped[l]?.length);
 const { data } = entry;
+const trialHref = `/contact/?${new URLSearchParams({ course: data.name })}`;
 const { Content } = await render(entry);
 
 const canonical = `/subjects/${entry.id}/`;
@@ -52,6 +53,7 @@ const seoDesc = data.seo?.description ?? data.subcopy;
 const wa = whatsappLink(`Hi! I'd like to ask about ${data.name} classes.`);
 ---
 <SubjectLayout
+  trialHref={trialHref}
   title={seoTitle}
   description={seoDesc}
   canonical={canonical}
@@ -71,7 +73,7 @@ const wa = whatsappLink(`Hi! I'd like to ask about ${data.name} classes.`);
       <h1 class="shero__title">{data.title}</h1>
       <p class="shero__sub">{data.subcopy}</p>
       <div class="shero__cta">
-        <Button href="/contact/" variant="white" size="lg">Book a free {data.name} demo</Button>
+        <Button href={trialHref} variant="white" size="lg">Book a free {data.name} demo</Button>
         <Button href="#syllabus" variant="outline" size="lg">See what we cover</Button>
       </div>
     </div>
@@ -128,7 +130,7 @@ const wa = whatsappLink(`Hi! I'd like to ask about ${data.name} classes.`);
             <dd>{data.priceFrom.currency} {data.priceFrom.amount} / {data.priceFrom.per}</dd>
           </div>
         </dl>
-        <Button href="/contact/" variant="primary" block class="glance__cta">Book free trial</Button>
+        <Button href={trialHref} variant="primary" block class="glance__cta">Book free trial</Button>
         <a href={wa} class="glance__ask" target="_blank" rel="noopener">Ask a question</a>
         {marlbridgeUrl && (
           <p class="glance__mb">
@@ -169,7 +171,7 @@ const wa = whatsappLink(`Hi! I'd like to ask about ${data.name} classes.`);
     <div class="container container--narrow cta__inner">
       <h2 class="cta__title">See if {data.name} online is right for your child.</h2>
       <p class="cta__sub">Your first class is free — no commitment, instant response.</p>
-      <Button href="/contact/" variant="white" size="lg">Book a free demo class</Button>
+      <Button href={trialHref} variant="white" size="lg">Book a free demo class</Button>
     </div>
   </section>
 </SubjectLayout>

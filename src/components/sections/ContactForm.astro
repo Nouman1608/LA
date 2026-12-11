@@ -40,7 +40,7 @@ const sitekey =
     data-contact-form
   >
     <h3 class="leadform__title">{heading}</h3>
-    <p class="leadform__note">* All fields are required</p>
+    <p class="leadform__note">Phone is required so we can arrange your trial. Email is optional.</p>
 
     <input type="hidden" name="source" value={source} />
     <input type="hidden" name="redirect" value="/contact/?sent=1" />
@@ -58,7 +58,7 @@ const sitekey =
       <div class="field-row">
         <label class="field">
           <span class="visually-hidden">Email</span>
-          <input name="email" type="email" placeholder="Email" autocomplete="email" required />
+          <input name="email" type="email" placeholder="Email (optional)" autocomplete="email" />
         </label>
         <label class="field">
           <span class="visually-hidden">Phone</span>
@@ -113,7 +113,7 @@ const sitekey =
     display: block;
     position: relative;
   }
-  .field::after {
+  .field:has([required])::after {
     content: '*';
     position: absolute;
     top: 12px;

@@ -2,7 +2,7 @@ export interface Board {
   name: string;
   tag: string;
   blurb: string;
-  levels: string[];
+  levels: { label: string; href: string }[];
 }
 
 export const boards: Board[] = [
@@ -10,18 +10,28 @@ export const boards: Board[] = [
     name: 'Cambridge',
     tag: 'CAIE',
     blurb: 'The most widely-followed international syllabus, with full IGCSE and A Level coverage.',
-    levels: ['IGCSE', 'A Level'],
+    levels: [
+      { label: 'IGCSE', href: '/igcse/cambridge/' },
+      { label: 'O Level', href: '/o-levels/cambridge/' },
+      { label: 'A Level', href: '/a-levels/cambridge/' },
+    ],
   },
   {
     name: 'Edexcel',
     tag: 'Pearson',
     blurb: 'IAL and IGCSE Edexcel specifications taught to the latest mark schemes.',
-    levels: ['IGCSE', 'A Level'],
+    levels: [
+      { label: 'IGCSE', href: '/igcse/edexcel/' },
+      { label: 'A Level', href: '/a-levels/edexcel/' },
+    ],
   },
   {
     name: 'AQA',
     tag: 'UK Board',
     blurb: 'AQA GCSE and A Level subjects with examiner-focused exam technique.',
-    levels: ['IGCSE', 'A Level'],
+    levels: [
+      { label: 'GCSE', href: '/igcse/aqa/' },
+      { label: 'A Level', href: '/a-levels/aqa/' },
+    ],
   },
 ];

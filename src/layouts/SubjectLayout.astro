@@ -7,6 +7,7 @@ import { course, breadcrumbList } from '../components/seo/schemas';
 import { site } from '../data/site';
 
 interface Props {
+  trialHref?: string;
   title: string;
   description: string;
   canonical: string;
@@ -34,7 +35,7 @@ const courseSchema = course({ name: courseName, description, url });
 >
   <JsonLd slot="head" data={courseSchema} />
   <JsonLd slot="head" data={breadcrumb} />
-  <Header />
+  <Header trialHref={Astro.props.trialHref} />
   <main id="main">
     <slot />
   </main>

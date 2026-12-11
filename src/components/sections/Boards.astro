@@ -16,16 +16,16 @@ import { boards } from '../../data/boards';
   <div class="boards__grid">
     {
       boards.map((b) => (
-        <a href="/contact/" class="board">
+        <article class="board">
           <div class="board__name">{b.name}</div>
           <div class="board__tag">{b.tag}</div>
           <p class="board__blurb">{b.blurb}</p>
           <div class="board__pills">
             {b.levels.map((lvl) => (
-              <Pill tone="outline-light">{lvl}</Pill>
+              <a href={lvl.href} aria-label={`Browse ${b.name} ${lvl.label} subjects`}><Pill tone="outline-light">{lvl.label} →</Pill></a>
             ))}
           </div>
-        </a>
+        </article>
       ))
     }
   </div>

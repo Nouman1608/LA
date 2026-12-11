@@ -76,7 +76,7 @@ export const onRequestPost: PagesFn = async ({ request, env }) => {
   if (honeypot) return wantsJson ? json({ ok: true }) : redirect();
 
   // 2) Basic validation.
-  if (!name || !email || !phone || !klass || !details) {
+  if (!name || !phone || !klass || !details) {
     return wantsJson
       ? json({ ok: false, error: 'Missing required fields.' }, 400)
       : redirectFail();
@@ -95,7 +95,7 @@ export const onRequestPost: PagesFn = async ({ request, env }) => {
     const html = `
       <h2>New trial request (${escapeHtml(source)})</h2>
       <p><strong>Name:</strong> ${escapeHtml(name)}</p>
-      <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+      <p><strong>Email:</strong> ${escapeHtml(email) || 'Not provided'}</p>
       <p><strong>Phone:</strong> ${escapeHtml(phone)}</p>
       <p><strong>Class/grade:</strong> ${escapeHtml(klass) || '—'}</p>
       <p><strong>Details:</strong><br>${escapeHtml(details).replace(/\n/g, '<br>') || '—'}</p>
@@ -109,7 +109,7 @@ export const onRequestPost: PagesFn = async ({ request, env }) => {
       body: JSON.stringify({
         from: env.CONTACT_FROM,
         to: [env.CONTACT_TO],
-        reply_to: email,
+        ...(email ? { reply_to: email } : {}),
         subject: `Trial request — ${name}`,
         html,
       }),
@@ -120,8 +120,11 @@ export const onRequestPost: PagesFn = async ({ request, env }) => {
         ? json({ ok: false, error: 'Could not send. Please WhatsApp or call us.' }, 502)
         : new Response(`Email failed: ${msg}`, { status: 502 });
     }
+  } else {
+    return wantsJson
+      ? json({ ok: false, error: 'Please WhatsApp or call us to book your trial.' }, 503)
+      : new Response('Please WhatsApp or call us to book your trial.', { status: 503 });
   }
-
   // 5) Success.
   return wantsJson ? json({ ok: true }) : redirect();
 };

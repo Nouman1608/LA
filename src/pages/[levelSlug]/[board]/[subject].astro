@@ -26,6 +26,7 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { data } = entry;
+const trialHref = `/contact/?${new URLSearchParams({ level: data.level, course: `${data.boardName} ${data.subjectName} (${data.syllabusCode})` })}`;
 const { Content } = await render(entry);
 
 const canonical = `/${data.levelSlug}/${data.board}/${data.subject}/`;
@@ -143,7 +144,7 @@ const hasSubjectHub = subjectHubs.some((h) => h.id === data.subject);
   <JsonLd data={breadcrumbJsonLd} />
   <JsonLd data={courseJsonLd} />
 
-  <Header />
+  <Header trialHref={trialHref} />
 
   <main id="main">
     <!-- Hero -->
@@ -160,7 +161,7 @@ const hasSubjectHub = subjectHubs.some((h) => h.id === data.subject);
         <h1 class="bhero__title">{data.title}</h1>
         <p class="bhero__sub">{data.subcopy}</p>
         <div class="bhero__cta">
-          <Button href="/contact/" variant="white" size="lg">Book a free demo class</Button>
+          <Button href={trialHref} variant="white" size="lg">Book a free demo class</Button>
           <Button href="#syllabus" variant="outline" size="lg">View syllabus</Button>
         </div>
       </div>
@@ -223,7 +224,7 @@ const hasSubjectHub = subjectHubs.some((h) => h.id === data.subject);
               <dt>1-to-1</dt><dd>₨ {data.oneToOne} / class</dd>
             </div>
           </dl>
-          <Button href="/contact/" variant="primary" block class="glance__cta">Book free trial</Button>
+          <Button href={trialHref} variant="primary" block class="glance__cta">Book free trial</Button>
           <a href={wa} class="glance__ask" target="_blank" rel="noopener">Ask on WhatsApp</a>
           {marlbridgeUrl && (
             <p class="glance__mb">
@@ -269,7 +270,7 @@ const hasSubjectHub = subjectHubs.some((h) => h.id === data.subject);
       <div class="container container--narrow cta__inner">
         <h2 class="cta__title">Ready to get started with {data.subjectName}?</h2>
         <p class="cta__sub">Your first class is free — no commitment, instant response.</p>
-        <Button href="/contact/" variant="white" size="lg">Book a free demo class</Button>
+        <Button href={trialHref} variant="white" size="lg">Book a free demo class</Button>
       </div>
     </section>
 
