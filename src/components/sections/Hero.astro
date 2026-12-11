@@ -5,6 +5,7 @@ import RatingBadge from '../ui/RatingBadge.astro';
 interface Stat {
   value: string;
   label: string;
+  href?: string;
 }
 interface Props {
   showStats?: boolean;
@@ -12,7 +13,7 @@ interface Props {
 const { showStats = true } = Astro.props;
 
 const stats: Stat[] = [
-  { value: '4,200+', label: 'A & A* grades since 2016' },
+  { value: '4,200+', label: 'Individual IGCSE and A Level subject grades at A or A* since 2016', href: '/results/' },
   { value: '9+', label: 'Years teaching' },
   { value: '23', label: 'Subjects offered' },
   { value: '3', label: 'Exam boards' },
@@ -45,7 +46,7 @@ const stats: Stat[] = [
           {stats.map((s) => (
             <div class="hero__stat">
               <dt class="hero__statval">{s.value}</dt>
-              <dd class="hero__statlabel">{s.label}</dd>
+              <dd class="hero__statlabel">{s.href ? <a href={s.href}>{s.label}</a> : s.label}</dd>
             </div>
           ))}
         </dl>
