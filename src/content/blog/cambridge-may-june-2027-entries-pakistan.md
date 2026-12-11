@@ -2,7 +2,7 @@
 title: "Cambridge May/June 2027 Entries: Pakistan Guide"
 description: "Cambridge May/June 2027 in Pakistan: written papers run 26 April to 11 June 2027, A Level results come 28 July. Entry deadlines, what to do now and a revision plan."
 pubDate: 2026-10-24
-updatedDate: 2026-11-15
+updatedDate: 2026-12-11
 draft: false
 ---
 
@@ -18,10 +18,15 @@ With the Oct/Nov 2026 series finished, the May/June 2027 series is the next one 
 - **AS and A Level results:** **28 July 2027**. Cambridge moved the June results date almost two weeks earlier to give students more time for university confirmation, visas and travel. [What the earlier results date means for you](/blog/cambridge-a-level-results-28-july-2027/).
 - **IGCSE and O Level results:** the date is unchanged from previous years. For reference, May/June 2026 IGCSE/O Level results came out on 18 August 2026.
 
-**Not yet published (as of 15 November 2026):**
+**British Council Pakistan private-candidate deadlines for May/June 2027** (checked 11 December 2026):
 
-- **British Council Pakistan private-candidate deadlines** for May/June 2027. British Council deadlines usually fall earlier than Cambridge's own, so register as soon as they open. For reference, Cambridge's June 2026 schedule had a final entries deadline of 21 February 2026 and late entries until 17 April 2026, with late fees.
-- **Cambridge's June 2027 key-dates document** for schools.
+| Board | Normal deadline | Late deadline (extra fee) |
+|---|---|---|
+| Cambridge International | Thursday 4 February 2027 | Wednesday 17 March 2027 (late stage 1) |
+| Pearson Edexcel | 12 March 2027 | Tuesday 13 April 2027 |
+| OxfordAQA | Monday 22 February 2027 | Wednesday 14 April 2027 (late stage 1) |
+
+The fee must be paid by the deadline, not just the registration submitted. For a step-by-step walkthrough, read our [private candidate registration guide for May/June 2027](/blog/private-candidate-registration-may-june-2027-pakistan/). Always confirm dates and fees on [britishcouncil.pk](https://www.britishcouncil.pk/exam/school/register) before paying.
 
 Edexcel runs its own calendar and publishes its own dates, so Edexcel candidates should check Pearson's official information separately.
 
