@@ -5,7 +5,7 @@ import { site } from '../data/site';
 ---
 <HomeLayout
   title={`Terms & Conditions | ${site.name}`}
-  description="The terms that apply when you use the Learners Academy website and book our online tuition services — fees, scheduling, cancellations and acceptable use."
+  description="The terms that apply when you use the Learners Academy website and book our online tuition services — fees, scheduling and free trial classes."
   canonical="/terms/"
   topBar={false}
 >
@@ -29,9 +29,6 @@ import { site } from '../data/site';
       <h2>Contact</h2>
       <p>
         Questions about these terms? Email <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.
-      </p>
-      <p class="legal__note">
-        This is a starter document and should be reviewed by a qualified professional before launch.
       </p>
     </div>
   </section>
@@ -57,11 +54,5 @@ import { site } from '../data/site';
   .legal a {
     color: var(--c-primary);
     font-weight: 600;
-  }
-  .legal__note {
-    margin-top: 28px;
-    font-size: 14px;
-    color: var(--c-muted);
-    font-style: italic;
   }
 </style>
