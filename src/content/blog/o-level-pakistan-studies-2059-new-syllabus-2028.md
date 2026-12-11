@@ -120,7 +120,7 @@ No. A November 2027 candidate stays on the current syllabus. Focus on the curren
 
 ## Get ready for the new syllabus with Learners Academy
 
-Learners Academy has taught Pakistani students for British curriculum exams since **2016**. We run **live online classes** with **vetted teachers** from our base in Bahria Town, Lahore. Our [Pakistan Studies classes](/subjects/pakistan-studies/) are being planned around the 2028 structure, including the new decision-making question.
+Learners Academy has taught Pakistani students for British curriculum exams since **2016**. We run **live online classes** with **vetted teachers** from our base in Bahria Town, Lahore. Our [O Level Pakistan Studies (2059) classes](/o-levels/cambridge/pakistan-studies/) are being planned around the 2028 structure, including the new decision-making question.
 
 - **Group classes:** Rs 19,000/month per subject (O Level)
 - **1-to-1 classes:** Rs 3,500/class (O Level)
