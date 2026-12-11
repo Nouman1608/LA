@@ -3,9 +3,10 @@ import HomeLayout from '../../layouts/HomeLayout.astro';
 import Button from '../../components/ui/Button.astro';
 import { getCollection } from 'astro:content';
 import { site } from '../../data/site';
+import { compareSubjectEntries } from '../../data/subject-order';
 
 const subjects = (await getCollection('subjects', ({ data }) => !data.draft)).sort(
-  (a, b) => a.data.order - b.data.order
+  compareSubjectEntries
 );
 
 const title = `All Subjects — IGCSE & A Level Online Tuition | ${site.name}`;

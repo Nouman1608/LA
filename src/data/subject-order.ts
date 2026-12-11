@@ -25,3 +25,14 @@ export function compareSubjects(
 ): number {
   return rank(a.subject) - rank(b.subject) || a.subjectName.localeCompare(b.subjectName);
 }
+
+/** Same order for entries of the `subjects` collection (slug = entry id). */
+export function compareSubjectEntries(
+  a: { id: string; data: { name: string } },
+  b: { id: string; data: { name: string } },
+): number {
+  return compareSubjects(
+    { subject: a.id, subjectName: a.data.name },
+    { subject: b.id, subjectName: b.data.name },
+  );
+}

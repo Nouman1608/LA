@@ -2,9 +2,10 @@
 import Section from '../ui/Section.astro';
 import Pill from '../ui/Pill.astro';
 import { getCollection } from 'astro:content';
+import { compareSubjectEntries } from '../../data/subject-order';
 
 const subjects = (await getCollection('subjects', ({ data }) => !data.draft)).sort(
-  (a, b) => a.data.order - b.data.order
+  compareSubjectEntries
 );
 const count = subjects.length;
 const juniors = ['Maths', 'Science', 'English', 'Computer Science'];
