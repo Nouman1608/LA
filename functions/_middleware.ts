@@ -85,6 +85,11 @@ interface MiddlewareContext {
 }
 
 export const onRequest = async ({ request, env, next }: MiddlewareContext): Promise<Response> => {
+  const url = new URL(request.url);
+  if ((request.method === 'GET' || request.method === 'HEAD') && url.pathname === '//') {
+    url.pathname = '/';
+    return Response.redirect(url.href, 301);
+  }
   const response = await next();
   if (response.status === 404 && (request.method === 'GET' || request.method === 'HEAD')) {
     const redirect = await wpLeftoverRedirect(request, env?.ASSETS);

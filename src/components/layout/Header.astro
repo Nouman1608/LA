@@ -3,6 +3,9 @@ import { getCollection } from 'astro:content';
 import Logo from './Logo.astro';
 import { compareSubjects } from '../../data/subject-order';
 
+interface Props { trialHref?: string }
+const { trialHref = '/contact/' } = Astro.props;
+
 // Get all board pages to drive the dropdowns dynamically
 const boardPages = await getCollection('subjectBoards', ({ data }) => !data.draft);
 
@@ -130,7 +133,7 @@ const boardOrder = ['cambridge', 'edexcel', 'aqa'];
       </div>
       <a href="/pricing/" class="header__link">Pricing</a>
       <a href="https://portal.learnersacademy.com.pk/login" class="header__login">Portal Login</a>
-      <a href="/contact/" class="header__cta">Free Trial Class</a>
+      <a href={trialHref} class="header__cta">Free Trial Class</a>
     </nav>
   </div>
 </header>

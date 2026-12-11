@@ -26,6 +26,12 @@ const trackLeadSubmit = (source: string) => {
 };
 
 if (form) {
+  const params = new URLSearchParams(window.location.search);
+  const grade = form.elements.namedItem('class') as HTMLInputElement;
+  const details = form.elements.namedItem('details') as HTMLTextAreaElement;
+  if (!grade.value) grade.value = (params.get('level') ?? '').slice(0, 80);
+  if (!details.value) details.value = (params.get('course') ?? '').slice(0, 240);
+
   const submit = form.querySelector<HTMLButtonElement>('[data-form-submit]');
   const errorEl = form.querySelector<HTMLElement>('[data-form-error]');
   const successEl = document.querySelector<HTMLElement>('[data-form-success]');
