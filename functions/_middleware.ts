@@ -101,7 +101,12 @@ export const onRequest = async ({ request, env, next }: MiddlewareContext): Prom
   }
   const response = await next();
   if (response.status === 404 && (request.method === 'GET' || request.method === 'HEAD')) {
-    const resource = psychologyResources.get(url.pathname.replace(/\/$/, ''));
+    const path = url.pathname.replace(/\/$/, '');
+    if (path === '/revolutionizing-legal-education-the-benefits-of-taking-law-online-classes') {
+      url.pathname = '/subjects/law/';
+      return Response.redirect(url.href, 301);
+    }
+    const resource = psychologyResources.get(path);
     if (resource) return Response.redirect(new URL(resource, 'https://marlbridge.com'), 302);
     const redirect = await wpLeftoverRedirect(request, env?.ASSETS);
     if (redirect) return redirect;
