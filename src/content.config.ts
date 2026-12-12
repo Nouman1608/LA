@@ -58,6 +58,7 @@ const subjectBoards = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/subject-boards' }),
   schema: z.object({
     subject: z.string(),
+    subjectHub: z.string().optional(),
     subjectName: z.string(),
     board: z.string(),
     boardName: z.string(),

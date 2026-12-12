@@ -24,7 +24,7 @@ const BOARD_LABELS: Record<string, string> = { cambridge: 'Cambridge', edexcel: 
 type BoardEntry = { subject: string; board: string; levelSlug: string; levelLabel: string; boardLabel: string; syllabusCode: string; subjectName: string; };
 const grouped: Record<string, BoardEntry[]> = {};
 for (const bp of boardPages) {
-  if (bp.data.subject !== subjectSlug) continue;
+  if ((bp.data.subjectHub ?? bp.data.subject) !== subjectSlug) continue;
   const ls = bp.data.levelSlug;
   if (!grouped[ls]) grouped[ls] = [];
   grouped[ls].push({

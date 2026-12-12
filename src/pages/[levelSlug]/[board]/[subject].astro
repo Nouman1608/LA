@@ -31,8 +31,9 @@ const { Content } = await render(entry);
 
 const canonical = `/${data.levelSlug}/${data.board}/${data.subject}/`;
 const marlbridgeUrl = marlbridgeUrlFor(canonical);
+const subjectHub = data.subjectHub ?? data.subject;
 const campusSubject = ['igcse', 'a-levels'].includes(data.levelSlug)
-  && ['chemistry', 'physics', 'mathematics', 'computer-science', 'english-language'].includes(data.subject);
+  && ['chemistry', 'physics', 'mathematics', 'computer-science', 'english-language'].includes(subjectHub);
 const url = new URL(canonical, site.domain).href;
 const wa = whatsappLink(`Hi! I'd like to ask about ${data.subjectName} ${data.level} ${data.boardName} classes.`);
 
@@ -85,7 +86,7 @@ const defaultFaqs = [
 const faqs = data.faqs ?? defaultFaqs;
 
 /* Subject specialists for this page — links through to /teachers/. */
-const subjectTeachers = teachersForSubject(data.subject);
+const subjectTeachers = teachersForSubject(subjectHub);
 
 /* Related classes — internal links across the 76 board pages.
    Same board + level: every other subject is listed (no cut-off, so late-alphabet
@@ -93,25 +94,24 @@ const subjectTeachers = teachersForSubject(data.subject);
    pairings first — e.g. Chemistry shows Biology, Physics, Mathematics before the rest. */
 const SUBJECT_AFFINITY: Record<string, string[]> = {
   chemistry: ['biology', 'physics', 'mathematics'],
-  biology: ['chemistry', 'physics', 'psychology'],
+  biology: ['chemistry', 'physics'],
   physics: ['mathematics', 'chemistry', 'computer-science'],
   mathematics: ['physics', 'statistics', 'economics', 'computer-science'],
-  statistics: ['mathematics', 'economics', 'psychology'],
+  statistics: ['mathematics', 'economics'],
   'computer-science': ['mathematics', 'ict', 'physics'],
   ict: ['computer-science', 'business', 'mathematics'],
   economics: ['business', 'accounting', 'mathematics'],
   business: ['economics', 'accounting', 'commerce'],
   accounting: ['business', 'economics', 'commerce'],
   commerce: ['accounting', 'business', 'economics'],
-  psychology: ['sociology', 'biology', 'law'],
-  sociology: ['psychology', 'law', 'world-history'],
-  law: ['sociology', 'psychology', 'business'],
+  sociology: ['law', 'world-history'],
+  law: ['sociology', 'business'],
   'world-history': ['sociology', 'english-language', 'law'],
   'english-language': ['world-history', 'urdu-language', 'sociology'],
   'urdu-language': ['english-language', 'world-history'],
   'pakistan-studies': ['world-history', 'economics', 'english-language'],
 };
-const affinity = SUBJECT_AFFINITY[data.subject] ?? [];
+const affinity = SUBJECT_AFFINITY[subjectHub] ?? [];
 const affinityRank = (slug: string) => {
   const i = affinity.indexOf(slug);
   return i === -1 ? affinity.length : i;
@@ -132,14 +132,14 @@ const sameBoard = allBoards
 const sameSubject = allBoards
   .filter(
     (e) =>
-      e.data.subject === data.subject &&
+      (e.data.subjectHub ?? e.data.subject) === subjectHub &&
       (e.data.board !== data.board || e.data.levelSlug !== data.levelSlug),
   )
   .sort((a, b) => (a.data.boardName + a.data.level).localeCompare(b.data.boardName + b.data.level));
 
 /* Subject hub (/subjects/<slug>/) — only linked when that hub page exists. */
 const subjectHubs = await getCollection('subjects', ({ data: d }) => !d.draft);
-const hasSubjectHub = subjectHubs.some((h) => h.id === data.subject);
+const hasSubjectHub = subjectHubs.some((h) => h.id === subjectHub);
 ---
 
 <BaseLayout title={data.seo.title} description={data.seo.description} canonical={canonical}>
@@ -234,6 +234,16 @@ const hasSubjectHub = subjectHubs.some((h) => h.id === data.subject);
               <a href="/blog/a-level-urdu-9866-new-syllabus-2027-pakistan/">Read our Cambridge A Level Urdu 9866 syllabus guide for 2027.</a>
             </p>
           )}
+          {data.syllabusCode === '9MA0' && (
+            <p class="glance__mb">
+              <a href="https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/mathematics-2017.html">Pearson UK A Level Maths specification</a>
+            </p>
+          )}
+          {data.syllabusCode === '7081' && (
+            <p class="glance__mb">
+              <a href="https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-o-level-business-7081/">Cambridge O Level Business 7081 syllabus</a>
+            </p>
+          )}
           {marlbridgeUrl && (
             <p class="glance__mb">
               Free syllabus guide and revision resources for this subject on
@@ -315,7 +325,7 @@ const hasSubjectHub = subjectHubs.some((h) => h.id === data.subject);
                   </a>
                 ))}
                 {hasSubjectHub && (
-                  <a class="related__pill" href={`/subjects/${data.subject}/`}>
+                  <a class="related__pill" href={`/subjects/${subjectHub}/`}>
                     All {data.subjectName} classes
                   </a>
                 )}
