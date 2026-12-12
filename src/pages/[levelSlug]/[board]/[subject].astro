@@ -31,6 +31,8 @@ const { Content } = await render(entry);
 
 const canonical = `/${data.levelSlug}/${data.board}/${data.subject}/`;
 const marlbridgeUrl = marlbridgeUrlFor(canonical);
+const campusSubject = ['igcse', 'a-levels'].includes(data.levelSlug)
+  && ['chemistry', 'physics', 'mathematics', 'computer-science', 'english-language'].includes(data.subject);
 const url = new URL(canonical, site.domain).href;
 const wa = whatsappLink(`Hi! I'd like to ask about ${data.subjectName} ${data.level} ${data.boardName} classes.`);
 
@@ -215,7 +217,8 @@ const hasSubjectHub = subjectHubs.some((h) => h.id === data.subject);
               <dt>Spec code</dt><dd>{data.syllabusCode}</dd>
             </div>
             <div class="glance__row">
-              <dt>Format</dt><dd>Live online</dd>
+              <dt>Format</dt>
+              <dd>{campusSubject ? 'Live online. Ask about Lahore availability.' : 'Live online'}</dd>
             </div>
             <div class="glance__row">
               <dt>Group classes</dt><dd>₨ {data.priceFrom} / month</dd>
@@ -226,6 +229,11 @@ const hasSubjectHub = subjectHubs.some((h) => h.id === data.subject);
           </dl>
           <Button href={trialHref} variant="primary" block class="glance__cta">Book free trial</Button>
           <a href={wa} class="glance__ask" target="_blank" rel="noopener">Ask on WhatsApp</a>
+          {data.syllabusCode === '9866' && (
+            <p class="glance__mb">
+              <a href="/blog/a-level-urdu-9866-new-syllabus-2027-pakistan/">Read our Cambridge A Level Urdu 9866 syllabus guide for 2027.</a>
+            </p>
+          )}
           {marlbridgeUrl && (
             <p class="glance__mb">
               Free syllabus guide and revision resources for this subject on
