@@ -1,19 +1,9 @@
-# Psychology currently has free resources only.
-/subjects/psychology/ https://marlbridge.com/subjects/psychology/ 302
-/subjects/psychology https://marlbridge.com/subjects/psychology/ 302
-/a-levels/cambridge/psychology/ https://marlbridge.com/boards/cambridge/a-level/psychology/ 302
-/a-levels/cambridge/psychology https://marlbridge.com/boards/cambridge/a-level/psychology/ 302
-/a-levels/aqa/psychology/ https://marlbridge.com/boards/aqa/a-level/psychology/ 302
-/a-levels/aqa/psychology https://marlbridge.com/boards/aqa/a-level/psychology/ 302
-/igcse/aqa/psychology/ https://marlbridge.com/boards/aqa/gcse/psychology/ 302
-/igcse/aqa/psychology https://marlbridge.com/boards/aqa/gcse/psychology/ 302
-
 # Cloudflare Pages redirects — WordPress → Astro 301 map
 # Built from the LIVE WP sitemaps (post-/page-/a_level-sitemap.xml), 2026-06-18.
 # Format: /source /destination 301 (most-specific first; first match wins)
 # Verify after deploy: BASE=<preview-url> ./scripts/check-redirects.sh
 #
-# LIMIT: Cloudflare Pages silently ignores rules past ~186. Currently 178.
+# LIMIT: Cloudflare Pages silently ignores rules past ~186. Keep a margin for new rules.
 # Count the rules before adding any.
 #
 # 8 Aug 2026: pruned 21 root-level 2022 WP blog slugs that Google no longer

@@ -78,6 +78,15 @@ async function wpLeftoverRedirect(
   return new Response(null, { status: 301, headers: { location: target } });
 }
 
+// Keep both slash variants out of the capped Pages redirect table.
+// Only retired tuition pages fall back to Marlbridge's free resources.
+const psychologyResources = new Map([
+  ['/subjects/psychology', '/subjects/psychology/'],
+  ['/a-levels/cambridge/psychology', '/boards/cambridge/a-level/psychology/'],
+  ['/a-levels/aqa/psychology', '/boards/aqa/a-level/psychology/'],
+  ['/igcse/aqa/psychology', '/boards/aqa/gcse/psychology/'],
+]);
+
 interface MiddlewareContext {
   request: Request & { cf?: { country?: string } };
   env: { ASSETS?: { fetch: (req: Request) => Promise<Response> } };
@@ -92,6 +101,8 @@ export const onRequest = async ({ request, env, next }: MiddlewareContext): Prom
   }
   const response = await next();
   if (response.status === 404 && (request.method === 'GET' || request.method === 'HEAD')) {
+    const resource = psychologyResources.get(url.pathname.replace(/\/$/, ''));
+    if (resource) return Response.redirect(new URL(resource, 'https://marlbridge.com'), 302);
     const redirect = await wpLeftoverRedirect(request, env?.ASSETS);
     if (redirect) return redirect;
   }
