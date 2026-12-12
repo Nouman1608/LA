@@ -1,3 +1,13 @@
+# Psychology currently has free resources only.
+/subjects/psychology/ https://marlbridge.com/subjects/psychology/ 302
+/subjects/psychology https://marlbridge.com/subjects/psychology/ 302
+/a-levels/cambridge/psychology/ https://marlbridge.com/boards/cambridge/a-level/psychology/ 302
+/a-levels/cambridge/psychology https://marlbridge.com/boards/cambridge/a-level/psychology/ 302
+/a-levels/aqa/psychology/ https://marlbridge.com/boards/aqa/a-level/psychology/ 302
+/a-levels/aqa/psychology https://marlbridge.com/boards/aqa/a-level/psychology/ 302
+/igcse/aqa/psychology/ https://marlbridge.com/boards/aqa/gcse/psychology/ 302
+/igcse/aqa/psychology https://marlbridge.com/boards/aqa/gcse/psychology/ 302
+
 # Cloudflare Pages redirects — WordPress → Astro 301 map
 # Built from the LIVE WP sitemaps (post-/page-/a_level-sitemap.xml), 2026-06-18.
 # Format: /source /destination 301 (most-specific first; first match wins)
@@ -32,7 +42,7 @@ https://www.learnersacademy.com.pk/* https://learnersacademy.com.pk/:splat 301!
 /accounting-online-classes-for-o-level-a-level/ /subjects/accounting/ 301
 /commerce-online-classes-for-o-level-a-level/ /subjects/commerce/ 301
 /sociology-online-classes-for-o-level-a-level/ /subjects/sociology/ 301
-/psychology-online-classes-for-o-level-a-level/ /subjects/psychology/ 301
+/psychology-online-classes-for-o-level-a-level/ https://marlbridge.com/subjects/psychology/ 302
 /law-online-classes-for-o-level-a-level/ /subjects/law/ 301
 /geography-online-classes-for-o-level-a-level/ /subjects/geography/ 301
 /world-history-online-classes-for-o-level-a-level/ /subjects/world-history/ 301
@@ -248,7 +258,7 @@ https://www.learnersacademy.com.pk/* https://learnersacademy.com.pk/:splat 301!
 /accounting-online-classes-for-o-level-a-level /subjects/accounting/ 301
 /commerce-online-classes-for-o-level-a-level /subjects/commerce/ 301
 /sociology-online-classes-for-o-level-a-level /subjects/sociology/ 301
-/psychology-online-classes-for-o-level-a-level /subjects/psychology/ 301
+/psychology-online-classes-for-o-level-a-level https://marlbridge.com/subjects/psychology/ 302
 /law-online-classes-for-o-level-a-level /subjects/law/ 301
 /geography-online-classes-for-o-level-a-level /subjects/geography/ 301
 /world-history-online-classes-for-o-level-a-level /subjects/world-history/ 301

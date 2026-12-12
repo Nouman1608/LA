@@ -111,15 +111,10 @@ The papers are only 90 minutes long. Practise writing a full evaluation answer t
 - **Vague answers.** Name the study and give specific details: the sample size, the procedure, the result.
 - **Using notes from the wrong syllabus.** Notes from older syllabuses may include core studies that have since been replaced. Always check against the current syllabus.
 
-## How Learners Academy can help
+## Free Psychology study resources
 
-Learners Academy has taught British-curriculum students from Bahria Town, Lahore, since 2016, with live online classes for students across Pakistan and abroad. Our vetted teachers teach the core studies, research methods and specialist options, with regular planning-question practice.
+Learners Academy and Marlbridge currently offer study resources only for Psychology. Choose your syllabus for free materials on Marlbridge.
 
-- **Group classes:** Rs 24,000 per month per subject (A Level)
-- **1-to-1 classes:** Rs 4,000 per class (A Level)
-
-See the course outline on our [Cambridge A Level Psychology page](/a-levels/cambridge/psychology/), or compare it with [AQA A Level Psychology](/a-levels/aqa/psychology/) if your school follows AQA.
-
-## Book a free demo class
-
-Whether you're starting AS this year or preparing for the 2028 syllabus, the earlier you build good habits, the easier the final year becomes. **[Book a free demo class](/contact/)** or message us on **[WhatsApp: +92 323 9149918](https://wa.me/923239149918)** to meet a Psychology teacher and get a revision plan.
+- [Cambridge A Level Psychology 9990](https://marlbridge.com/boards/cambridge/a-level/psychology/)
+- [AQA A Level Psychology 7182](https://marlbridge.com/boards/aqa/a-level/psychology/)
+- [AQA GCSE Psychology 8182](https://marlbridge.com/boards/aqa/gcse/psychology/)
