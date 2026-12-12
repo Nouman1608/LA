@@ -55,13 +55,13 @@ const boardOrder = ['cambridge', 'edexcel', 'aqa'];
 
     <nav class="header__nav" id="primary-nav" data-menu>
       <div class="header__dropdown">
-        <button class="header__link header__dropbtn" aria-expanded="false" aria-haspopup="true">
+        <button class="header__link header__dropbtn" aria-expanded="false" aria-controls="nav-about">
           About Us
           <svg class="header__chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
             <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
-        <div class="header__menu">
+        <div class="header__menu" id="nav-about">
           <div class="header__menu-inner">
             <div class="header__col">
               <p class="header__col-head">Learners Academy</p>
@@ -80,13 +80,13 @@ const boardOrder = ['cambridge', 'edexcel', 'aqa'];
         const boards = boardOrder.filter((b) => levelBoards[b]);
         return (
           <div class="header__dropdown">
-            <button class="header__link header__dropbtn" aria-expanded="false" aria-haspopup="true">
+            <button class="header__link header__dropbtn" aria-expanded="false" aria-controls={`nav-${levelSlug}`}>
               {levelLabels[levelSlug]}
               <svg class="header__chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                 <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </button>
-            <div class="header__menu">
+            <div class="header__menu" id={`nav-${levelSlug}`}>
               <div class="header__menu-inner">
                 {boards.map((board) => (
                   <div class="header__col">
@@ -109,13 +109,13 @@ const boardOrder = ['cambridge', 'edexcel', 'aqa'];
       <a href="/aitchison-test/" class="header__link">Aitchison Test Prep</a>
 
       <div class="header__dropdown">
-        <button class="header__link header__dropbtn" aria-expanded="false" aria-haspopup="true">
+        <button class="header__link header__dropbtn" aria-expanded="false" aria-controls="nav-expats">
           Overseas Families
           <svg class="header__chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
             <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
-        <div class="header__menu">
+        <div class="header__menu" id="nav-expats">
           <div class="header__menu-inner">
             <div class="header__col">
               <p class="header__col-head">By country</p>
@@ -139,37 +139,51 @@ const boardOrder = ['cambridge', 'edexcel', 'aqa'];
 </header>
 
 <script>
-  // Dropdown toggle (click) + close on outside click
-  document.querySelectorAll<HTMLButtonElement>('.header__dropbtn').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isOpen = btn.getAttribute('aria-expanded') === 'true';
-      // Close all
-      document.querySelectorAll<HTMLButtonElement>('.header__dropbtn').forEach((b) => {
-        b.setAttribute('aria-expanded', 'false');
-        b.closest('.header__dropdown')?.classList.remove('header__dropdown--open');
-      });
-      if (!isOpen) {
-        btn.setAttribute('aria-expanded', 'true');
-        btn.closest('.header__dropdown')?.classList.add('header__dropdown--open');
-      }
-    });
-  });
-  document.addEventListener('click', () => {
-    document.querySelectorAll<HTMLButtonElement>('.header__dropbtn').forEach((b) => {
-      b.setAttribute('aria-expanded', 'false');
-      b.closest('.header__dropdown')?.classList.remove('header__dropdown--open');
-    });
-  });
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
+  const menu = document.querySelector<HTMLElement>('[data-menu]')!;
+  const buttons = menu.querySelectorAll<HTMLButtonElement>('.header__dropbtn');
 
-  // Mobile hamburger
-  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
-  const menu   = document.querySelector<HTMLElement>('[data-menu]');
-  toggle?.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') === 'true';
-    toggle.setAttribute('aria-expanded', String(!open));
-    menu?.classList.toggle('header__nav--open', !open);
+  function setDropdown(active?: HTMLButtonElement) {
+    buttons.forEach((button) => {
+      button.setAttribute('aria-expanded', String(button === active));
+      button.closest('.header__dropdown')?.classList.toggle('header__dropdown--open', button === active);
+    });
+  }
+
+  function setMobileMenu(open: boolean) {
+    setDropdown();
+    toggle.setAttribute('aria-expanded', String(open));
+    menu.classList.toggle('header__nav--open', open);
+  }
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      setDropdown(button.getAttribute('aria-expanded') === 'true' ? undefined : button);
+    });
   });
+  toggle.addEventListener('click', () => setMobileMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+
+  function closeOutside(event: Event) {
+    const target = event.target;
+    if (!(target instanceof Element) || toggle.contains(target)) return;
+    if (!menu.contains(target)) setMobileMenu(false);
+    else if (!target.closest('.header__dropdown--open')) setDropdown();
+  }
+
+  document.addEventListener('focusin', closeOutside);
+  document.addEventListener('click', closeOutside);
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const active = menu.querySelector<HTMLButtonElement>('.header__dropbtn[aria-expanded="true"]');
+    if (active) {
+      setDropdown();
+      active.focus();
+    } else if (toggle.getAttribute('aria-expanded') === 'true') {
+      setMobileMenu(false);
+      toggle.focus();
+    }
+  });
+  window.matchMedia('(max-width: 900px)').addEventListener('change', () => setMobileMenu(false));
 </script>
 
 <style>
@@ -255,7 +269,11 @@ const boardOrder = ['cambridge', 'edexcel', 'aqa'];
       flex-direction: column; align-items: stretch; gap: 0; padding: 12px 0 20px;
       box-shadow: 0 8px 24px rgba(0,0,0,.1);
     }
-    .header__nav--open { display: flex; }
+    .header__nav--open {
+      display: flex;
+      max-height: calc(100dvh - 100%);
+      overflow-y: auto;
+    }
     .header__link, .header__dropbtn { padding: 12px 20px; border-radius: 0; justify-content: space-between; }
     .header__dropdown { width: 100%; }
     .header__menu {
