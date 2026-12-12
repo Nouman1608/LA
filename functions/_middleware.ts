@@ -95,12 +95,13 @@ interface MiddlewareContext {
 
 export const onRequest = async ({ request, env, next }: MiddlewareContext): Promise<Response> => {
   const url = new URL(request.url);
-  if ((request.method === 'GET' || request.method === 'HEAD') && url.pathname === '//') {
-    url.pathname = '/';
-    return Response.redirect(url.href, 301);
-  }
-  const response = await next();
-  if (response.status === 404 && (request.method === 'GET' || request.method === 'HEAD')) {
+  // Resolve retired URLs before a cached HTML response can advertise old classes.
+  const isRead = request.method === 'GET' || request.method === 'HEAD';
+  if (isRead) {
+    if (url.pathname === '//') {
+      url.pathname = '/';
+      return Response.redirect(url.href, 301);
+    }
     const path = url.pathname.replace(/\/$/, '');
     if (path === '/revolutionizing-legal-education-the-benefits-of-taking-law-online-classes') {
       url.pathname = '/subjects/law/';
@@ -108,6 +109,9 @@ export const onRequest = async ({ request, env, next }: MiddlewareContext): Prom
     }
     const resource = psychologyResources.get(path);
     if (resource) return Response.redirect(new URL(resource, 'https://marlbridge.com'), 302);
+  }
+  const response = await next();
+  if (isRead && response.status === 404) {
     const redirect = await wpLeftoverRedirect(request, env?.ASSETS);
     if (redirect) return redirect;
   }
