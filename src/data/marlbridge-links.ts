@@ -93,8 +93,6 @@ export const MARLBRIDGE_PAGES: Record<string, string> = {
   'subjects/economics': '/subjects/economics/',
   'subjects/english-literature': '/subjects/english-literature/',
   'subjects/environmental-management': '/subjects/environmental-management/',
-  'subjects/geography': '/subjects/geography/',
-  'subjects/global-perspectives': '/subjects/global-perspectives/',
   'subjects/islamiyat': '/subjects/islamiyat/',
   'subjects/law': '/subjects/law/',
   'subjects/mathematics': '/subjects/mathematics/',

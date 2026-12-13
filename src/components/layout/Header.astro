@@ -33,7 +33,7 @@ const levelLabels: Record<string, string> = {
   'igcse': 'IGCSE',
   'o-levels': 'O Levels',
 };
-const boardOrder = ['cambridge', 'edexcel', 'aqa'];
+const boardOrder = ['cambridge', 'edexcel', 'aqa', 'oxfordaqa'];
 ---
 
 <header class="header">
@@ -105,8 +105,9 @@ const boardOrder = ['cambridge', 'edexcel', 'aqa'];
         );
       })}
 
-      <a href="/junior-campus/" class="header__link">Junior Campus <span class="header__badge">Gr 2–8</span></a>
-      <a href="/aitchison-test/" class="header__link">Aitchison Test Prep</a>
+      <a href="/sat/" class="header__link">SAT</a>
+      <a href="/junior-campus/" class="header__link">Junior Campus</a>
+      <a href="/aitchison-test/" class="header__link">Aitchison Prep</a>
 
       <div class="header__dropdown">
         <button class="header__link header__dropbtn" aria-expanded="false" aria-controls="nav-expats">
@@ -183,7 +184,7 @@ const boardOrder = ['cambridge', 'edexcel', 'aqa'];
       toggle.focus();
     }
   });
-  window.matchMedia('(max-width: 900px)').addEventListener('change', () => setMobileMenu(false));
+  window.matchMedia('(max-width: 1199px)').addEventListener('change', () => setMobileMenu(false));
 </script>
 
 <style>
@@ -198,19 +199,15 @@ const boardOrder = ['cambridge', 'edexcel', 'aqa'];
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
   }
   .header__nav {
-    display: flex; align-items: center; gap: 4px;
-    font-size: 14.5px; font-weight: 500; color: var(--c-primary-ink);
+    display: flex; align-items: center; gap: 2px;
+    font-size: 14px; font-weight: 500; color: var(--c-primary-ink);
   }
   .header__link {
-    padding: 7px 10px; border-radius: 6px; white-space: nowrap;
+    padding: 7px 6px; border-radius: 6px; white-space: nowrap;
     display: flex; align-items: center; gap: 4px;
     background: none; border: none; cursor: pointer; font: inherit; color: inherit;
   }
   .header__link:hover { background: var(--c-panel); }
-  .header__badge {
-    font-size: 11px; font-weight: 700; background: var(--c-accent);
-    color: var(--c-primary); padding: 2px 6px; border-radius: 20px;
-  }
   .header__cta {
     background: var(--c-primary); color: #fff; font-weight: 700;
     padding: 10px 18px; border-radius: var(--r-pill);
@@ -235,7 +232,14 @@ const boardOrder = ['cambridge', 'edexcel', 'aqa'];
     transform: translateX(-50%);
     background: #fff; border: 1px solid var(--c-border);
     border-radius: var(--r-lg); box-shadow: 0 12px 40px rgba(0,0,0,.14);
-    padding: 20px; min-width: 480px; z-index: 200;
+    padding: 20px; min-width: 480px; max-height: calc(100dvh - 120px); overflow-y: auto; z-index: 200;
+  }
+  @media (min-width: 1200px) {
+    #nav-about, #nav-a-levels, #nav-igcse, #nav-o-levels { left: 0; transform: none; }
+    #nav-a-levels { width: 810px; }
+    #nav-igcse { width: 640px; }
+    #nav-expats { left: auto; right: 0; transform: none; }
+    #nav-a-levels .header__col { flex: 1 0 auto; }
   }
   .header__dropdown--open .header__menu { display: block; }
   .header__menu-inner { display: flex; gap: 28px; }
@@ -261,7 +265,7 @@ const boardOrder = ['cambridge', 'edexcel', 'aqa'];
     transition: .25s;
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1199px) {
     .header__toggle { display: flex; }
     .header__nav {
       display: none; position: absolute; top: 100%; left: 0; right: 0;
@@ -279,7 +283,7 @@ const boardOrder = ['cambridge', 'edexcel', 'aqa'];
     .header__menu {
       position: static; transform: none; box-shadow: none; border: none;
       border-top: 1px solid var(--c-border); border-radius: 0;
-      padding: 12px 20px; min-width: 0;
+      padding: 12px 20px; min-width: 0; max-height: none; overflow: visible;
     }
     .header__menu-inner { flex-direction: column; gap: 16px; }
     .header__cta { margin: 8px 16px 0; display: block; text-align: center; padding: 14px; }

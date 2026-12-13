@@ -21,7 +21,7 @@ export const site = {
   /** Approximate campus coordinates for LocalBusiness/Place schema. */
   geo: { lat: '31.3862971869072', lng: '74.1955190661404' },
   description:
-    'Online tutoring portal providing a Virtual Learning Environment for IGCSE, O & A Level (Cambridge CAIE, Edexcel, AQA) and SAT students. Based in Bahria Town, Lahore since 2016.',
+    'Online tutoring portal providing a Virtual Learning Environment for IGCSE, O & A Level (Cambridge CAIE, Edexcel, AQA, OxfordAQA) and SAT students. Based in Bahria Town, Lahore since 2016.',
   contact: {
     phone: '+92 323 9149918',
     phoneHref: 'tel:+923239149918',

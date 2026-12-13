@@ -62,8 +62,9 @@ const boardLabel = (name: string) => {
   const b = boards.find((x) => x.boardName === name);
   return b && b.qual !== levelName ? `${name} ${b.qual}` : name;
 };
-const seoTitle = `${levelName} Online Tuition Pakistan — Cambridge, Edexcel & ${boardLabel('AQA')} | ${site.name}`;
-const seoDescription = `Live online ${levelName} classes for Cambridge (CAIE), Edexcel and ${boardLabel('AQA')}: ${items.length} board-specific courses, group classes from ₨ ${priceFrom}/month. Free demo class.`;
+const boardNames = new Intl.ListFormat('en-GB').format(boards.map((b) => boardLabel(b.boardName)));
+const seoTitle = `${levelName} Online Tuition Pakistan — ${boardNames} | ${site.name}`;
+const seoDescription = `Live online ${levelName} classes for ${boardNames}: ${items.length} board-specific courses, group classes from ₨ ${priceFrom}/month. Free demo class.`;
 
 const breadcrumbJsonLd = {
   '@context': 'https://schema.org',

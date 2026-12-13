@@ -34,9 +34,9 @@ https://www.learnersacademy.com.pk/* https://learnersacademy.com.pk/:splat 301!
 /sociology-online-classes-for-o-level-a-level/ /subjects/sociology/ 301
 /psychology-online-classes-for-o-level-a-level/ https://marlbridge.com/subjects/psychology/ 302
 /law-online-classes-for-o-level-a-level/ /subjects/law/ 301
-/geography-online-classes-for-o-level-a-level/ /subjects/geography/ 301
+/geography-online-classes-for-o-level-a-level/ https://marlbridge.com/subjects/geography/ 302
 /world-history-online-classes-for-o-level-a-level/ /subjects/world-history/ 301
-/global-perspectives-online-classes-for-o-level-a-level/ /subjects/global-perspectives/ 301
+/global-perspectives-online-classes-for-o-level-a-level/ https://marlbridge.com/subjects/global-perspectives/ 302
 /pakistan-studies-online-classes-for-o-level-a-level/ /subjects/pakistan-studies/ 301
 /islamiyat-online-classes-for-o-level-a-level/ /subjects/islamiyat/ 301
 /environmental-management-online-classes-for-o-level-a-level/ /subjects/environmental-management/ 301
@@ -251,9 +251,9 @@ https://www.learnersacademy.com.pk/* https://learnersacademy.com.pk/:splat 301!
 /sociology-online-classes-for-o-level-a-level /subjects/sociology/ 301
 /psychology-online-classes-for-o-level-a-level https://marlbridge.com/subjects/psychology/ 302
 /law-online-classes-for-o-level-a-level /subjects/law/ 301
-/geography-online-classes-for-o-level-a-level /subjects/geography/ 301
+/geography-online-classes-for-o-level-a-level https://marlbridge.com/subjects/geography/ 302
 /world-history-online-classes-for-o-level-a-level /subjects/world-history/ 301
-/global-perspectives-online-classes-for-o-level-a-level /subjects/global-perspectives/ 301
+/global-perspectives-online-classes-for-o-level-a-level https://marlbridge.com/subjects/global-perspectives/ 302
 /pakistan-studies-online-classes-for-o-level-a-level /subjects/pakistan-studies/ 301
 /islamiyat-online-classes-for-o-level-a-level /subjects/islamiyat/ 301
 /environmental-management-online-classes-for-o-level-a-level /subjects/environmental-management/ 301

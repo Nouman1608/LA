@@ -80,7 +80,9 @@ async function wpLeftoverRedirect(
 
 // Keep both slash variants out of the capped Pages redirect table.
 // Only retired tuition pages fall back to Marlbridge's free resources.
-const psychologyResources = new Map([
+const retiredResources = new Map([
+  ['/subjects/geography', '/subjects/geography/'],
+  ['/subjects/global-perspectives', '/subjects/global-perspectives/'],
   ['/subjects/psychology', '/subjects/psychology/'],
   ['/a-levels/cambridge/psychology', '/boards/cambridge/a-level/psychology/'],
   ['/a-levels/aqa/psychology', '/boards/aqa/a-level/psychology/'],
@@ -107,7 +109,7 @@ export const onRequest = async ({ request, env, next }: MiddlewareContext): Prom
       url.pathname = '/subjects/law/';
       return Response.redirect(url.href, 301);
     }
-    const resource = psychologyResources.get(path);
+    const resource = retiredResources.get(path);
     if (resource) return Response.redirect(new URL(resource, 'https://marlbridge.com'), 302);
   }
   const response = await next();
