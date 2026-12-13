@@ -28,8 +28,8 @@ export const footerExplore: NavLink[] = [
 
 /** Curriculum & test-prep landing pages — kept internally linked so they aren't orphaned. */
 export const footerPrograms: NavLink[] = [
-  { label: 'A Level Tuition', href: '/a-level-online-tuition-classes-in-pakistan/' },
-  { label: 'IGCSE / O Level Tuition', href: '/igcse-online-tuition-classes-in-pakistan/' },
+  { label: 'A Level Tuition', href: '/a-levels/' },
+  { label: 'IGCSE / O Level Tuition', href: '/igcse/' },
   { label: 'Edexcel Tuition', href: '/edexcel-online-tuition-classes-in-pakistan/' },
   { label: 'AQA Tuition', href: '/aqa-online-tuition-classes-in-pakistan/' },
   { label: 'Retakes & Resits', href: '/november-2026-retakes/' },

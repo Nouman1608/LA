@@ -89,6 +89,16 @@ const retiredResources = new Map([
   ['/igcse/aqa/psychology', '/boards/aqa/gcse/psychology/'],
 ]);
 
+// Cloudflare's own address for this project serves the same site; send it to the real domain.
+// Exact match only, so hashed preview URLs (<hash>.learners-academy.pages.dev) keep working.
+const DUPLICATE_HOST = 'learners-academy.pages.dev';
+
+// Landing pages merged into the level hubs on 14 December 2026.
+const mergedPages = new Map([
+  ['/a-level-online-tuition-classes-in-pakistan', '/a-levels/'],
+  ['/igcse-online-tuition-classes-in-pakistan', '/igcse/'],
+]);
+
 interface MiddlewareContext {
   request: Request & { cf?: { country?: string } };
   env: { ASSETS?: { fetch: (req: Request) => Promise<Response> } };
@@ -100,11 +110,19 @@ export const onRequest = async ({ request, env, next }: MiddlewareContext): Prom
   // Resolve retired URLs before a cached HTML response can advertise old classes.
   const isRead = request.method === 'GET' || request.method === 'HEAD';
   if (isRead) {
+    if (url.hostname === DUPLICATE_HOST) {
+      return Response.redirect(`https://learnersacademy.com.pk${url.pathname}${url.search}`, 301);
+    }
     if (url.pathname === '//') {
       url.pathname = '/';
       return Response.redirect(url.href, 301);
     }
     const path = url.pathname.replace(/\/$/, '');
+    const merged = mergedPages.get(path);
+    if (merged) {
+      url.pathname = merged;
+      return Response.redirect(url.href, 301);
+    }
     if (path === '/revolutionizing-legal-education-the-benefits-of-taking-law-online-classes') {
       url.pathname = '/subjects/law/';
       return Response.redirect(url.href, 301);

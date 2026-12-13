@@ -130,15 +130,9 @@ const reviews = [
   },
 ];
 
-const orgSchema = educationalOrganization({
-  aggregateRating: { ratingValue: 4.6, reviewCount: 32 },
-  reviews: reviews.map((r) => ({
-    author: r.author,
-    reviewBody: r.quote,
-    ratingValue: r.rating,
-    datePublished: r.datePublished,
-  })),
-});
+// No aggregateRating or Review markup: these ratings were collected on Google, and
+// Google does not allow a site to mark them up as its own.
+const orgSchema = educationalOrganization();
 
 const breadcrumb = breadcrumbList([
   { name: 'Home', url: `${site.domain}/` },

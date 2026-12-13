@@ -19,7 +19,7 @@ export const retiredPosts = new Set([
   // -> /edexcel-online-tuition-classes-in-pakistan/
   'edexcel-online-tuition-in-pakistan-the-future-of-learning',
   'transform-your-study-habits-edexcel-online-tuitions-game-changing-techniques',
-  // -> /igcse-online-tuition-classes-in-pakistan/
+  // -> /igcse/
   '10-influential-tips-to-improve-your-igcse-online-tuition-scores',
   '10-key-reasons-why-you-should-consider-igcse-online-tuition-in-pakistan',
   '4-reasons-why-you-should-study-igcse-online-in-pakistan',
@@ -29,7 +29,7 @@ export const retiredPosts = new Set([
   'igcse-online-tuition-in-pakistan-11-effective-tips-to-boost-your-success',
   'take-igcse-online-tuition-in-pakistan-and-improve-your-grades-at-high-school-or-university',
   'why-igcse-online-tuitions-in-pakistan-is-the-best-for-your-child',
-  // -> /a-level-online-tuition-classes-in-pakistan/
+  // -> /a-levels/
   '11-reasons-a-level-tuition-in-pakistan-instead-of-home-school-system',
   '7-reasons-to-get-your-a-levels-online-classes-in-pakistan',
   'a-comprehensive-guide-to-leveling-up-your-studies-with-a-level-online-tuition',
