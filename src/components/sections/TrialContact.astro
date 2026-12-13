@@ -15,8 +15,9 @@ const { source = 'homepage' } = Astro.props;
       <p class="eyebrow eyebrow--on-primary">Free trial</p>
       <h2 class="section-title">Request a free trial class.</h2>
       <p class="trial__copy">
-        Tell us a little about the student and we'll get back to you with an instant response to
-        schedule your demo.
+        {source === 'sat'
+          ? 'Enter your current class and the SAT sections you want to practise. Include your test date if you have one.'
+          : 'Enter your class and the subjects you want to try. We’ll contact you to arrange your free lesson.'}
       </p>
       <div class="trial__links">
         <a href={site.contact.phoneHref} class="trial__link">

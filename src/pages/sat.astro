@@ -1,0 +1,19 @@
+---
+import HomeLayout from '../layouts/HomeLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import TrialContact from '../components/sections/TrialContact.astro';
+---
+<HomeLayout
+  title="Digital SAT Preparation Online | Learners Academy"
+  description="Book a free online SAT trial for Reading and Writing or Math. Share your test date and the questions you want to practise."
+  canonical="/sat/"
+  topBar={false}
+>
+  <PageHeader
+    eyebrow="Online test preparation"
+    crumb="SAT"
+    title="Digital SAT preparation"
+    sub="Choose Reading and Writing, Math or both. Bring a practice question to your free trial and work through it with a teacher."
+  />
+  <TrialContact source="sat" />
+</HomeLayout>

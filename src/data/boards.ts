@@ -34,4 +34,10 @@ export const boards: Board[] = [
       { label: 'A Level', href: '/a-levels/aqa/' },
     ],
   },
+  {
+    name: 'OxfordAQA',
+    tag: 'International',
+    blurb: 'International A Level Computer Science, following the OxfordAQA 9645 specification.',
+    levels: [{ label: 'A Level', href: '/a-levels/oxfordaqa/' }],
+  },
 ];
