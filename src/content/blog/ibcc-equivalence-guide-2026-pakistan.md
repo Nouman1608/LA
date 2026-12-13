@@ -2,6 +2,7 @@
 title: "IBCC Equivalence 2026: O & A Level Guide for Pakistan"
 description: "Just got your O Level or A Level results? Here's exactly how IBCC equivalence works in Pakistan — documents, process, timeline and mistakes to avoid."
 pubDate: 2026-08-08
+updatedDate: 2026-12-14
 draft: false
 ---
 
@@ -11,13 +12,13 @@ Here's exactly what IBCC equivalence is, how it works for O Level and A Level re
 
 ## What Is IBCC Equivalence, and Why Do You Need It?
 
-The Inter Board Committee of Chairmen (IBCC) is the federal body that converts international qualifications — Cambridge, Edexcel, AQA — into the local Matric and Intermediate (FA/FSc) equivalent. Pakistani universities, medical and engineering colleges, HEC-recognised institutions, and most government scholarship and job applications require this certificate — not your original Cambridge or Edexcel statement of results — to assess your merit position.
+The Inter Boards Coordination Commission (IBCC) is the federal body that converts international qualifications — Cambridge, Edexcel, AQA — into the local Matric and Intermediate (FA/FSc) equivalent. Pakistani universities, medical and engineering colleges, HEC-recognised institutions, and most government scholarship and job applications require this certificate — not your original Cambridge or Edexcel statement of results — to assess your merit position.
 
 In short: without an equivalence certificate, most local admission offices in Pakistan have no official way to place your O Level or A Level grades on their merit list.
 
 ## O Level Equivalence: Your Matric Equivalent
 
-O Level results are treated as equivalent to the Secondary School Certificate (SSC/Matric). IBCC generally expects a minimum number of subjects — including compulsory areas — passed at a satisfactory grade, alongside your elective subjects such as sciences, business, or humanities. If your O Levels covered a broad science group — for example [O Level Chemistry](/o-levels/cambridge/chemistry/) alongside Biology, Physics and Mathematics — that combination typically maps cleanly onto the science-group SSC equivalence.
+O Level results are treated as equivalent to the Secondary School Certificate (SSC/Matric). [IBCC requires](https://ibcc.edu.pk/equivalence-intro/british-system/) eight subjects for students examined in Pakistan: English, Mathematics, Urdu, Islamiyat and Pakistan Studies, plus three elective subjects, each passed at grade E or above. Students examined overseas need five: English, Mathematics and three electives. If your O Levels covered a broad science group — for example [O Level Chemistry](/o-levels/cambridge/chemistry/) alongside Biology, Physics and Mathematics — that combination typically maps cleanly onto the science-group SSC equivalence.
 
 Because exact subject-count and grade thresholds are reviewed periodically, always confirm the current requirement on IBCC's official portal or with your admission office before you assume you qualify — don't rely on last year's rules.
 

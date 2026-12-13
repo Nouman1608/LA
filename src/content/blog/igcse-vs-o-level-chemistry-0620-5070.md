@@ -19,7 +19,7 @@ That tiering is IGCSE's blessing and its trap. A student who finds chemistry hea
 
 ## Same chemistry, different feel
 
-Content overlap is large: both syllabuses run from states of matter, atomic structure and stoichiometry through energetics, acids and salts and the Periodic Table into organic chemistry — and 0620 was restructured for 2026, bringing the two closer than ever. The differences students actually feel:
+Content overlap is large: both syllabuses run from states of matter, atomic structure and stoichiometry through energetics, acids and salts and the Periodic Table into organic chemistry . The differences students actually feel:
 
 - **Question style.** 0620 leans a little more on data handling and application in unfamiliar contexts; 5070 rewards precise recall and structured written answers slightly more heavily.
 - **The practical dimension.** Both put real weight on experimental skills, and in both, the practical/Alternative to Practical paper is the most learnable component on the syllabus — pure technique, endlessly practisable.

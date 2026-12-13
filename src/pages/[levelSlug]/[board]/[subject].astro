@@ -11,6 +11,7 @@ import { marlbridgeUrlFor } from '../../../data/marlbridge-links';
 import { site, whatsappLink } from '../../../data/site';
 import { levelHubName } from '../../../data/levels';
 import { teachersForSubject } from '../../../data/teachers';
+import { AQA_RESTRICTIONS_URL, oxfordAqaEquivalent } from '../../../data/oxfordaqa-equivalents';
 
 export async function getStaticPaths() {
   const pages = await getCollection('subjectBoards', ({ data }) => !data.draft);
@@ -32,6 +33,7 @@ const { Content } = await render(entry);
 const canonical = `/${data.levelSlug}/${data.board}/${data.subject}/`;
 const marlbridgeUrl = marlbridgeUrlFor(canonical);
 const subjectHub = data.subjectHub ?? data.subject;
+const oxfordAqaCode = data.board === 'aqa' ? oxfordAqaEquivalent[data.syllabusCode] : undefined;
 const campusSubject = ['igcse', 'a-levels'].includes(data.levelSlug)
   && ['chemistry', 'physics', 'mathematics', 'computer-science', 'english-language'].includes(subjectHub);
 const url = new URL(canonical, site.domain).href;
@@ -229,6 +231,13 @@ const hasSubjectHub = subjectHubs.some((h) => h.id === subjectHub);
           </dl>
           <Button href={trialHref} variant="primary" block class="glance__cta">Book free trial</Button>
           <a href={wa} class="glance__ask" target="_blank" rel="noopener">Ask on WhatsApp</a>
+          {oxfordAqaCode && (
+            <p class="glance__mb">
+              Sitting outside the UK? AQA <a href={AQA_RESTRICTIONS_URL}>restricts some international centres</a> from
+              entering {data.syllabusCode} where OxfordAQA {oxfordAqaCode} is available. They are separate
+              specifications, so check the code on your statement of entry.
+            </p>
+          )}
           {data.syllabusCode === '9866' && (
             <p class="glance__mb">
               <a href="/blog/a-level-urdu-9866-new-syllabus-2027-pakistan/">Read our Cambridge A Level Urdu 9866 syllabus guide for 2027.</a>
