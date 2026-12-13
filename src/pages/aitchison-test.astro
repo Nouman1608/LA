@@ -24,69 +24,78 @@ const breadcrumb = breadcrumbList([
   { name: 'Aitchison Test Prep', url: `${site.domain}/aitchison-test/` },
 ]);
 
+const checkedOn = '14 December 2026';
+
 const glance = [
   { label: 'Written papers', value: 'English, Mathematics, Urdu' },
-  { label: 'After the papers', value: 'Interview before the final decision' },
+  { label: 'Boarding deadline', value: '31 December 2026 for 2027-28 entry' },
+  { label: 'After the papers', value: 'Interview, if required, before the final decision' },
   { label: 'Attempts allowed', value: 'One appearance per admission cycle' },
   { label: 'Age criteria', value: 'Strictly enforced — no waivers' },
   { label: 'Test venue', value: 'Aitchison College, Lahore (on campus)' },
-  { label: 'Results', value: 'Letters by courier — no public merit list' },
+  { label: 'Results', value: 'Letter from the Principal — no public merit list' },
 ];
 
 const subjects = [
   {
     title: 'English',
-    body: 'Reading comprehension, vocabulary, spelling, sentence construction and grammar. Younger applicants (K1/K2) are tested on words and simple sentences; older boys face full comprehension passages and guided writing.',
+    body: 'Reading comprehension, vocabulary, spelling, sentence construction and grammar. K1 applicants work with simple words and short sentences; from K2 the college&rsquo;s guide sets a reading comprehension passage and a creative writing task.',
   },
   {
     title: 'Mathematics',
-    body: 'For K1: pre-number concepts, sets, whole numbers and shapes. For higher classes: numbers, fractions, time, money, graphs and patterns — with the speed and accuracy a timed paper demands.',
+    body: 'For K1: pre-number concepts, whole numbers and shapes. For higher classes: numbers, fractions, time, money, graphs and patterns — with the speed and accuracy a timed paper demands.',
   },
   {
     title: 'Urdu',
-    body: 'Comprehension (tafheem), essay and letter writing (mazmoon), grammar and neat handwriting. Boys educated overseas, or in Pakistan for under two years, may qualify for an Urdu exemption with school records as proof.',
+    body: 'Comprehension (tafheem), essay and letter writing (mazmoon), grammar and neat handwriting. Only foreign passport holders schooled in Pakistan for six months or less can be exempted: parents apply in writing with the application, send documentary evidence, and the boy sits an additional English paper.',
   },
   {
     title: 'Interview',
-    body: 'Boys who clear the written papers are interviewed before the Principal makes the final decision. Confidence, spoken English and general awareness all count.',
+    body: 'Boys may be called to interview, based on their test results, before the Principal makes the final decision. Confidence, spoken English and general awareness all help.',
   },
 ];
 
 const timeline = [
   {
-    when: 'September – October 2026',
-    what: 'Application forms expected to be released on aitchison.edu.pk. Check age eligibility and seat availability before applying.',
+    when: 'From 1 October 2026',
+    what: 'Application forms for 2027-28 available on aitchison.edu.pk.',
   },
   {
-    when: 'Late November 2026',
-    what: 'Expected deadline for day scholar applications (last cycle: 30 November).',
+    when: '30 November 2026 (closed)',
+    what: 'Deadline for day scholar applications. This has now passed.',
   },
   {
-    when: 'Late December 2026',
-    what: 'Expected deadline for boarding applications (last cycle: 31 December).',
+    when: '31 December 2026',
+    what: 'Deadline for boarding applications, including the international boarding form. Completed documents and the fee must reach the Admission Office by courier no later than 5.00 p.m.',
   },
   {
-    when: 'A few weeks before the test',
-    what: 'Roll number slips arrive by courier with the test date and venue for your child’s class.',
+    when: 'March 2027 (tentative)',
+    what: 'Medical and age testing.',
   },
   {
-    when: 'Test dates (per class)',
-    what: 'Written papers in English, Mathematics and Urdu, held on campus. Each boy sits the test once per cycle.',
+    when: 'First week of June 2027',
+    what: 'Written tests for all age groups, held at Aitchison College.',
   },
   {
-    when: 'After testing',
-    what: 'Shortlisted boys are interviewed; acceptance or regret letters follow by courier within weeks.',
+    when: 'June 2027',
+    what: 'Interviews if required (international interviews may be held on Zoom), offer letters and the deadline to accept.',
+  },
+  {
+    when: 'July – August 2027',
+    what: 'Fees are submitted in July and regular school starts in August.',
   },
 ];
 
 const documents = [
   'Completed application form (from aitchison.edu.pk)',
+  'Birth certificate from the hospital (attested or original)',
+  'NADRA birth certificate or family registration certificate (original)',
   'Three photographs of your son',
   'Last school report and games record',
   'Photocopies of both parents’ CNICs',
   'Copies of income tax return or land revenue challans',
   'School declaration form, filled and signed by the current school',
-  'Bank draft for the application fee (last cycle: Rs 55,000 day scholars, Rs 27,500 boarding)',
+  'Bank draft or banker’s cheque for the non-refundable application fee (2027-28: Rs 60,000 day, Rs 30,000 boarding)',
 ];
 
 const points = [
@@ -111,31 +120,31 @@ const points = [
 const faqs = [
   {
     q: 'What subjects are on the Aitchison College entry test?',
-    a: 'Every applicant sits written papers in English, Mathematics and Urdu, matched to the class he is applying for. Boys educated overseas, or in Pakistan for less than two years, may qualify for an Urdu exemption — verified against school records. Shortlisted boys are then interviewed.',
+    a: 'Written papers in English, Mathematics and Urdu, matched to the class he is applying for. Only foreign passport holders schooled in Pakistan for six months or less can be exempted from Urdu; they apply in writing with the application and sit an additional English paper. Boys may then be called to interview based on their test results.',
   },
   {
     q: 'When do Aitchison admissions open for 2027-28?',
-    a: 'Aitchison has not announced 2027-28 dates yet. In the last cycle, forms were released in September–October, with deadlines of 30 November for day scholars and 31 December for boarding. Watch aitchison.edu.pk — and start preparation well before the forms come out.',
+    a: `They are open for boarding applicants until 31 December 2026. Forms became available on 1 October 2026 and the day scholar deadline passed on 30 November 2026. Medical and age testing is due in March 2027 (tentative) and the written tests in the first week of June 2027. Checked on ${checkedOn}.`,
   },
   {
     q: 'Which classes can my son apply to?',
-    a: 'The main entry points are in Junior School (K1 and K2), with places in higher classes — Prep School and Senior School, up to A Level/FSc (H1) — offered when seats are available. Check seat availability for your son’s class on the Aitchison website before applying.',
+    a: 'For 2027-28: K1 (boarders only), K2 (day and boarding), K3 to K6 (boarders only), E2 / Grade 7 (day and boarding), and M1 and M2 / Grades 8 and 9 (boarders only). So day places are offered only at K2 and E2. Admission to H1, A Level or FSc is considered separately, on external results. Boys schooled in Lahore for more than six months cannot apply for a boarding place.',
   },
   {
     q: 'How strict are the age criteria?',
-    a: 'Very. Aitchison follows its published age guidelines rigorously and grants no waivers. Boys suspected of being over-age undergo a medical assessment, and an offer is withdrawn if a boy is found over-age for his entry year. Confirm your son’s eligibility before paying the application fee.',
+    a: 'Very. Aitchison observes its published date-of-birth ranges strictly, grants no waivers and does not consider over-age applicants. The college doctor verifies age, and a boy later found to be outside the range loses his place. Confirm your son’s eligibility before paying the application fee.',
   },
   {
     q: 'Can my son retake the test if he does not pass?',
-    a: 'Not in the same cycle — each boy is allowed one appearance per testing cycle. He can apply again in a future cycle if he still meets the age criteria for the next entry class, which is why focused preparation before the first attempt matters so much.',
+    a: 'Not for the same year level: no boy may appear more than once in a testing cycle or sit twice for the same year level. He can apply in a later cycle only for a higher entry class whose age range he meets, which is why focused preparation before the first attempt matters so much.',
   },
   {
     q: 'What does the application cost?',
-    a: 'In the 2026-27 cycle the non-refundable application fee was Rs 55,000 for day scholar applications and Rs 27,500 for boarding, paid by bank draft to Aitchison College, Lahore. Expect similar figures for 2027-28 once official forms are released.',
+    a: `For 2027-28 the non-refundable application fee is Rs 60,000 for day applications and Rs 30,000 for boarding, paid by bank draft or banker’s cheque to Aitchison College, Lahore. Checked on ${checkedOn}.`,
   },
   {
     q: 'My son studies overseas — can he still apply?',
-    a: 'Yes. Overseas boys apply through the same process, travel to Lahore for testing on the scheduled dates, and may qualify for the Urdu exemption. Our live online classes are built for exactly this — your son prepares from anywhere on a schedule that fits your time zone.',
+    a: 'Yes. There is an international application form for boarding places, due by 31 December 2026. Testing takes place only at Aitchison College on the scheduled dates, although international interviews may be held on Zoom. Our live online classes are built for exactly this — your son prepares from anywhere on a schedule that fits your time zone.',
   },
   {
     q: 'Are your preparation classes online or in person?',
@@ -154,7 +163,7 @@ const faqs = [
     eyebrow="Test preparation"
     crumb="Aitchison Test Prep"
     title="Aitchison College entry test: the complete 2027-28 guide."
-    sub="What the test covers, how the admission cycle runs, and how to prepare — from teachers who have coached Aitchison entrants since 2016."
+    sub="Boarding applications close on 31 December 2026. What the test covers, how the admission cycle runs, and how to prepare — from teachers who have coached Aitchison entrants since 2016."
   />
 
   <section class="guide">
@@ -165,8 +174,7 @@ const faqs = [
         exception, and each boy gets exactly one attempt per admission cycle. The good news: the
         test rewards preparation. It examines a defined set of skills in English, Mathematics and
         Urdu — and a child who has practised those skills under timed conditions walks in with a
-        real advantage. This guide covers everything parents ask us, based on the most recent
-        admission cycle.
+        real advantage. This guide covers what parents ask us about the 2027-28 cycle.
       </p>
 
       <h2 class="guide__h2">The test at a glance</h2>
@@ -193,12 +201,11 @@ const faqs = [
         }
       </div>
 
-      <h2 class="guide__h2">How the 2027-28 admission cycle will run</h2>
+      <h2 class="guide__h2">2027-28 admission dates</h2>
       <p class="guide__note">
-        Aitchison has not yet published 2027-28 dates. The timeline below reflects the most recent
-        cycle — confirm exact dates on
-        <a href="https://www.aitchison.edu.pk/" rel="nofollow noopener" target="_blank">aitchison.edu.pk</a>
-        once forms are released.
+        Checked on {checkedOn} against Aitchison College&rsquo;s
+        <a href="https://aitchison.edu.pk/admission/important-dates-admission" rel="nofollow noopener" target="_blank">published important dates</a>.
+        The college can change them, so confirm before you rely on them.
       </p>
       <ol class="timeline">
         {
@@ -219,10 +226,9 @@ const faqs = [
       <h2 class="guide__h2">What it takes to get in</h2>
       <p class="guide__text">
         Three things decide the outcome: the written papers, the interview, and eligibility. Recent
-        school reports matter — boys applying to higher classes are expected to show consistently
-        strong marks — and the medical team verifies age and general fitness as part of the
-        process. There is no published merit list; families receive an acceptance or regret letter
-        by courier. Because there is only one attempt per cycle, most families we work with treat
+        school reports are part of the application, and the college doctor verifies age. There is no
+        published merit list; families are told the outcome by letter from the Principal before the
+        end of June 2027. Because there is only one attempt per cycle, most families we work with treat
         preparation as a months-long project rather than a last-minute sprint.
       </p>
     </div>
