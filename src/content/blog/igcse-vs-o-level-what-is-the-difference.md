@@ -2,6 +2,7 @@
 title: "IGCSE vs O Level: What Is the Difference?"
 description: "IGCSE and O Level compared — grading, coursework, IBCC equivalence in Pakistan and which suits your child. A clear answer to the most-asked question we get."
 pubDate: 2026-07-16
+updatedDate: 2026-12-14
 draft: false
 ---
 
@@ -43,7 +44,7 @@ Two of these deserve a closer look:
 
 ## IBCC equivalence in Pakistan: identical
 
-For families planning Pakistani university admission, this is the question that matters — and the answer is unambiguous. The IBCC applies the **same conversion to IGCSE and O Level grades**: A* converts to 90, A to 85, B to 75, C to 65, D to 55 and E to 45. The equivalence is calculated from your child's **eight best subjects**, which must include English, Urdu, Islamiat, Pakistan Studies, Mathematics and a science.
+For families planning Pakistani university admission, this is the question that matters — and the answer is unambiguous. The IBCC applies the **same conversion to IGCSE and O Level grades**: A* converts to 90, A to 85, B to 75, C to 65, D to 55 and E to 45. For students examined in Pakistan, [IBCC requires **eight subjects**](https://ibcc.edu.pk/equivalence-intro/british-system/): English, Mathematics, Urdu, Islamiyat and Pakistan Studies, plus three elective subjects, each passed at grade E or above. Students examined overseas need five (English, Mathematics and three electives). The Science group needs Physics, Chemistry and Biology or Computer Science as the electives.
 
 In other words: a child with straight As on IGCSE and a child with straight As on O Level receive the same matric-equivalent marks. Neither route is penalised.
 

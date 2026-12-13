@@ -1,11 +1,14 @@
 ---
-title: "O Level Statistics 4040: November-Only Guide (Pakistan)"
-description: "Cambridge O Level Statistics 4040 is examined only in November. Papers, topics, how to pair it with Maths 4024 and a study plan for Pakistani students."
+title: "O Level Statistics 4040: Final Series November 2027"
+description: "Cambridge O Level Statistics 4040 ends after November 2027. Papers, topics, how to pair it with Maths 4024 and a study plan for Pakistani students."
 pubDate: 2026-12-11
+updatedDate: 2026-12-14
 draft: false
 ---
 
-O Level Statistics is one of the most practical subjects a Cambridge student in Pakistan can take. It is also one of the easiest to get wrong in planning. **Cambridge O Level Statistics (4040) is examined only in the October/November series.** There is no May/June sitting. If your other O Levels are in May/June, Statistics needs a different plan.
+O Level Statistics is one of the most practical subjects a Cambridge student in Pakistan can take. It is also one of the easiest to get wrong in planning. **Cambridge O Level Statistics (4040) is examined only in the October/November series.** There is no May/June sitting.
+
+**Cambridge is withdrawing 4040: the last series is November 2027.** It is being replaced by [Cambridge IGCSE Statistics (0479)](#what-replaces-4040), first examined in June 2027. Source: [Cambridge's O Level Statistics page](https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-o-level-statistics-4040/), checked on 14 December 2026.
 
 This guide covers how the 4040 exam is set up, what the syllabus includes, how it fits with O Level Mathematics, and how to plan for the November 2027 series.
 
@@ -14,6 +17,10 @@ This guide covers how the 4040 exam is set up, what the syllabus includes, how i
 Statistics teaches you to collect data, present it, analyse it and draw conclusions from it. That skill is used in economics, business, psychology, biology, medicine and computer science. Students who go on to A Level Mathematics also find that the statistics part of the course feels familiar.
 
 For Pakistani students, Statistics is often taken as an extra O Level alongside Mathematics (4024), commonly by students heading towards commerce, business or social-science routes. It shows a university or employer that you can do more than textbook calculations: you can read and interpret real data.
+
+## What replaces 4040
+
+Cambridge IGCSE Statistics (0479) is examined in the June series, starting in June 2027, and appears in Cambridge's June 2027 timetable for administrative zone 4, which covers Pakistan. It is a different syllabus, so check that your school or exam centre will enter you for it, and do not assume 4040 preparation covers all of it.
 
 ## How the 4040 exam is set up
 
@@ -33,12 +40,11 @@ Two other points matter:
 
 ### What this means for your timeline
 
-Most Pakistani O Level students sit their final exams in May/June. Because Statistics is November-only, you have two common options:
+November 2027 is the only 4040 series still to come.
 
-1. **Sit Statistics in November, before your main May/June session.** For example, sit 4040 in November 2027 and the rest of your O Levels in May/June 2028. This spreads your workload, and your Statistics grade is already in hand by January.
-2. **Sit it in the November after your main session.** This works, but it delays a complete set of results. That can matter for A Level admissions or for IBCC equivalence (see our [IBCC equivalence guide](/blog/ibcc-equivalence-guide-2026-pakistan/)).
-
-Option 1 is usually easier, because the November exam doesn't clash with revision for your other subjects.
+1. **If your main O Levels are in May/June 2028,** you can sit 4040 in November 2027, before them. Your Statistics grade is then in hand by January 2028.
+2. **If your main O Levels are in May/June 2027,** November 2027 comes afterwards. That delays a complete set of results, which can matter for A Level admissions or IBCC equivalence (see our [IBCC equivalence guide](/blog/ibcc-equivalence-guide-2026-pakistan/)).
+3. **If you will not be ready by November 2027,** ask your centre about IGCSE Statistics 0479 instead.
 
 ## What the 4040 syllabus covers
 
@@ -101,7 +107,7 @@ If you're aiming for the November 2027 series, you have about eleven months. Her
 - **Leaving out units and context.** "Mean = 12.4" is weaker than "mean waiting time = 12.4 minutes".
 - **Confusing sample types.** Know the difference between random, stratified, systematic and quota sampling, and be able to say when each one suits a situation.
 - **Plotting cumulative frequency at midpoints.** Cumulative frequency goes at the upper class boundary.
-- **Treating the November date casually.** Because there is only one sitting a year, missing it costs you a full year.
+- **Treating the November date casually.** November 2027 is the last series, so there is no later 4040 sitting and no 4040 resit.
 
 ## How Learners Academy can help
 

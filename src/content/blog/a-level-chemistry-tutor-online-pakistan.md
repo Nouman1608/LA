@@ -5,7 +5,7 @@ pubDate: 2026-07-20
 draft: false
 ---
 
-A Level Chemistry has a reputation, and it has earned it. Whether your child sits Cambridge (9701), Edexcel (YCH11) or AQA (7405), they face physical, inorganic and organic chemistry examined across multiple papers — including dedicated practical and data-analysis components — and the difference between a B and an A* is usually technique, not intelligence. It is also the grade that medicine, pharmacy, dentistry and engineering admissions look at hardest.
+A Level Chemistry has a reputation, and it has earned it. Whether your child sits Cambridge (9701), Edexcel (YCH11) or AQA (7405, or OxfordAQA 9620 at many international centres), they face physical, inorganic and organic chemistry examined across multiple papers — including dedicated practical and data-analysis components — and the difference between a B and an A* is usually technique, not intelligence. It is also the grade that medicine, pharmacy, dentistry and engineering admissions look at hardest.
 
 So most families look for a tutor. The problem: search "A Level chemistry tutor online Pakistan" and you'll find everything from cheap hourly freelancers to directory sites listing hundreds of unvetted names. Here's how to choose well.
 
