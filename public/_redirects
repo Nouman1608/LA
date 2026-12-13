@@ -108,17 +108,17 @@ https://www.learnersacademy.com.pk/* https://learnersacademy.com.pk/:splat 301!
 # They redirect straight to the final consolidated hub page, skipping the
 # now-content-less /blog/<slug>/ hop.
 # ============================================================
-/top-reasons-to-choose-a-level-online-classes-in-pakistan/ /a-level-online-tuition-classes-in-pakistan/ 301
+/top-reasons-to-choose-a-level-online-classes-in-pakistan/ /a-levels/ 301
 /10-myths-about-aqa-online-tuition-in-pakistan/ /aqa-online-tuition-classes-in-pakistan/ 301
-/online-a-level-tuition-your-path-to-academic-excellence/ /a-level-online-tuition-classes-in-pakistan/ 301
-/how-can-a-level-online-classes-in-pakistan-help-you-succeed-in-the-future/ /a-level-online-tuition-classes-in-pakistan/ 301
-/a-comprehensive-guide-to-leveling-up-your-studies-with-a-level-online-tuition/ /a-level-online-tuition-classes-in-pakistan/ 301
+/online-a-level-tuition-your-path-to-academic-excellence/ /a-levels/ 301
+/how-can-a-level-online-classes-in-pakistan-help-you-succeed-in-the-future/ /a-levels/ 301
+/a-comprehensive-guide-to-leveling-up-your-studies-with-a-level-online-tuition/ /a-levels/ 301
 /edexcel-online-tuition-in-pakistan-the-future-of-learning/ /edexcel-online-tuition-classes-in-pakistan/ 301
-/10-influential-tips-to-improve-your-igcse-online-tuition-scores/ /igcse-online-tuition-classes-in-pakistan/ 301
+/10-influential-tips-to-improve-your-igcse-online-tuition-scores/ /igcse/ 301
 /get-online-tuition-in-pakistan-for-hassle-free-learning/ / 301
 /transform-your-study-habits-edexcel-online-tuitions-game-changing-techniques/ /edexcel-online-tuition-classes-in-pakistan/ 301
-/10-key-reasons-why-you-should-consider-igcse-online-tuition-in-pakistan/ /igcse-online-tuition-classes-in-pakistan/ 301
-/igcse-online-tuition-in-pakistan-11-effective-tips-to-boost-your-success/ /igcse-online-tuition-classes-in-pakistan/ 301
+/10-key-reasons-why-you-should-consider-igcse-online-tuition-in-pakistan/ /igcse/ 301
+/igcse-online-tuition-in-pakistan-11-effective-tips-to-boost-your-success/ /igcse/ 301
 /how-online-tuition-in-pakistan-can-improve-your-grades/ / 301
 
 # ============================================================
@@ -147,13 +147,13 @@ https://www.learnersacademy.com.pk/* https://learnersacademy.com.pk/:splat 301!
 /locations/* /pakistani-expats/ 301
 
 # Old short landing slugs
-/a-level/ /a-level-online-tuition-classes-in-pakistan/ 301
+/a-level/ /a-levels/ 301
 /aqa-online/ /aqa-online-tuition-classes-in-pakistan/ 301
 
 # WP entry point + feeds
 /index.php / 301
 /law/feed/ /subjects/law/ 301
-/igcse/feed/ /igcse-online-tuition-classes-in-pakistan/ 301
+/igcse/feed/ /igcse/ 301
 /feed/ /blog/ 301
 # /<anything>/feed/ (and /amp/, /page/N/ ...) is handled in functions/_middleware.ts
 
@@ -177,7 +177,7 @@ https://www.learnersacademy.com.pk/* https://learnersacademy.com.pk/:splat 301!
 /law/ /subjects/law/ 301
 /online-tution/ / 301
 /2026/* /blog/ 301
-/a-level/page/* /a-level-online-tuition-classes-in-pakistan/ 301
+/a-level/page/* /a-levels/ 301
 /:slug/page2/ /:slug/ 301
 
 # ============================================================
@@ -197,28 +197,28 @@ https://www.learnersacademy.com.pk/* https://learnersacademy.com.pk/:splat 301!
 /blog/edexcel-online-tuition-in-pakistan-the-future-of-learning/ /edexcel-online-tuition-classes-in-pakistan/ 301
 /blog/transform-your-study-habits-edexcel-online-tuitions-game-changing-techniques/ /edexcel-online-tuition-classes-in-pakistan/ 301
 
-/blog/10-influential-tips-to-improve-your-igcse-online-tuition-scores/ /igcse-online-tuition-classes-in-pakistan/ 301
-/blog/10-key-reasons-why-you-should-consider-igcse-online-tuition-in-pakistan/ /igcse-online-tuition-classes-in-pakistan/ 301
-/blog/4-reasons-why-you-should-study-igcse-online-in-pakistan/ /igcse-online-tuition-classes-in-pakistan/ 301
-/blog/8-benefits-of-igcse-online-tuition-in-pakistan-during-covid-19/ /igcse-online-tuition-classes-in-pakistan/ 301
-/blog/8-ways-to-score-well-in-igcse-online-tuition-in-pakistan/ /igcse-online-tuition-classes-in-pakistan/ 301
-/blog/igcse-online-classes-a-gateway-to-global-education/ /igcse-online-tuition-classes-in-pakistan/ 301
-/blog/igcse-online-tuition-in-pakistan-11-effective-tips-to-boost-your-success/ /igcse-online-tuition-classes-in-pakistan/ 301
-/blog/take-igcse-online-tuition-in-pakistan-and-improve-your-grades-at-high-school-or-university/ /igcse-online-tuition-classes-in-pakistan/ 301
-/blog/why-igcse-online-tuitions-in-pakistan-is-the-best-for-your-child/ /igcse-online-tuition-classes-in-pakistan/ 301
+/blog/10-influential-tips-to-improve-your-igcse-online-tuition-scores/ /igcse/ 301
+/blog/10-key-reasons-why-you-should-consider-igcse-online-tuition-in-pakistan/ /igcse/ 301
+/blog/4-reasons-why-you-should-study-igcse-online-in-pakistan/ /igcse/ 301
+/blog/8-benefits-of-igcse-online-tuition-in-pakistan-during-covid-19/ /igcse/ 301
+/blog/8-ways-to-score-well-in-igcse-online-tuition-in-pakistan/ /igcse/ 301
+/blog/igcse-online-classes-a-gateway-to-global-education/ /igcse/ 301
+/blog/igcse-online-tuition-in-pakistan-11-effective-tips-to-boost-your-success/ /igcse/ 301
+/blog/take-igcse-online-tuition-in-pakistan-and-improve-your-grades-at-high-school-or-university/ /igcse/ 301
+/blog/why-igcse-online-tuitions-in-pakistan-is-the-best-for-your-child/ /igcse/ 301
 
-/blog/11-reasons-a-level-tuition-in-pakistan-instead-of-home-school-system/ /a-level-online-tuition-classes-in-pakistan/ 301
-/blog/7-reasons-to-get-your-a-levels-online-classes-in-pakistan/ /a-level-online-tuition-classes-in-pakistan/ 301
-/blog/a-comprehensive-guide-to-leveling-up-your-studies-with-a-level-online-tuition/ /a-level-online-tuition-classes-in-pakistan/ 301
-/blog/a-level-online-tuition-in-pakistan-the-best-tactics-for-online-learning/ /a-level-online-tuition-classes-in-pakistan/ 301
-/blog/embarking-on-your-online-a-level-journey-a-comprehensive-guide/ /a-level-online-tuition-classes-in-pakistan/ 301
-/blog/how-can-a-level-online-classes-in-pakistan-help-you-succeed-in-the-future/ /a-level-online-tuition-classes-in-pakistan/ 301
-/blog/how-to-get-started-with-a-level-online-classes-in-pakistan/ /a-level-online-tuition-classes-in-pakistan/ 301
-/blog/online-a-level-tuition-your-path-to-academic-excellence/ /a-level-online-tuition-classes-in-pakistan/ 301
-/blog/top-reasons-to-choose-a-level-online-classes-in-pakistan/ /a-level-online-tuition-classes-in-pakistan/ 301
-/blog/why-is-a-level-online-tuition-in-pakistan-a-good-option-for-your-future-career/ /a-level-online-tuition-classes-in-pakistan/ 301
-/blog/why-taking-your-a-level-online-classes-in-pakistan-is-better-than-regular-school/ /a-level-online-tuition-classes-in-pakistan/ 301
-/blog/why-you-should-think-about-taking-a-level-online-classes-in-pakistan/ /a-level-online-tuition-classes-in-pakistan/ 301
+/blog/11-reasons-a-level-tuition-in-pakistan-instead-of-home-school-system/ /a-levels/ 301
+/blog/7-reasons-to-get-your-a-levels-online-classes-in-pakistan/ /a-levels/ 301
+/blog/a-comprehensive-guide-to-leveling-up-your-studies-with-a-level-online-tuition/ /a-levels/ 301
+/blog/a-level-online-tuition-in-pakistan-the-best-tactics-for-online-learning/ /a-levels/ 301
+/blog/embarking-on-your-online-a-level-journey-a-comprehensive-guide/ /a-levels/ 301
+/blog/how-can-a-level-online-classes-in-pakistan-help-you-succeed-in-the-future/ /a-levels/ 301
+/blog/how-to-get-started-with-a-level-online-classes-in-pakistan/ /a-levels/ 301
+/blog/online-a-level-tuition-your-path-to-academic-excellence/ /a-levels/ 301
+/blog/top-reasons-to-choose-a-level-online-classes-in-pakistan/ /a-levels/ 301
+/blog/why-is-a-level-online-tuition-in-pakistan-a-good-option-for-your-future-career/ /a-levels/ 301
+/blog/why-taking-your-a-level-online-classes-in-pakistan-is-better-than-regular-school/ /a-levels/ 301
+/blog/why-you-should-think-about-taking-a-level-online-classes-in-pakistan/ /a-levels/ 301
 
 /blog/revolutionizing-legal-education-the-benefits-of-taking-law-online-classes/ /subjects/law/ 301
 /blog/top-7-legal-subjects-covered-in-law-online-classes-in-pakistan/ /subjects/law/ 301
@@ -272,7 +272,7 @@ https://www.learnersacademy.com.pk/* https://learnersacademy.com.pk/:splat 301!
 /locations /pakistani-expats/ 301
 /terms-and-conditions /terms/ 301
 /privacy-policy /privacy/ 301
-/a-level /a-level-online-tuition-classes-in-pakistan/ 301
+/a-level /a-levels/ 301
 /aqa-online /aqa-online-tuition-classes-in-pakistan/ 301
 /law /subjects/law/ 301
 /online-tution / 301
