@@ -97,23 +97,11 @@ const reviews = [
     datePublished: '2026-08-12',
   },
   {
-    author: 'Shaikh Azam Siddique',
-    rating: 5,
-    quote: 'Learners Academy is the best place for all the subjects.',
-    datePublished: '2026-08-12',
-  },
-  {
     author: 'Musa Toor',
     rating: 5,
     quote:
       'I had a great experience at Learners Academy Lahore. The teachers are professional, friendly, and explain concepts in a simple way. The classes are well-organized, and the learning environment is positive. They provide excellent guidance for O Level. I highly recommend this academy to anyone looking for quality education.',
     datePublished: '2026-07-24',
-  },
-  {
-    author: 'Hina Mogul',
-    rating: 5,
-    quote: "The best academy for IGCSE O'Levels and A'levels.",
-    datePublished: '2026-07-17',
   },
   {
     author: 'Students Resource',
@@ -130,15 +118,9 @@ const reviews = [
   },
 ];
 
-const orgSchema = educationalOrganization({
-  aggregateRating: { ratingValue: 4.6, reviewCount: 32 },
-  reviews: reviews.map((r) => ({
-    author: r.author,
-    reviewBody: r.quote,
-    ratingValue: r.rating,
-    datePublished: r.datePublished,
-  })),
-});
+// No aggregateRating or Review markup: these ratings were collected on Google, and
+// Google does not allow a site to mark them up as its own.
+const orgSchema = educationalOrganization();
 
 const breadcrumb = breadcrumbList([
   { name: 'Home', url: `${site.domain}/` },
@@ -156,7 +138,7 @@ const faqs = [
   },
   {
     q: 'Are the reviews below real Google reviews?',
-    a: "Yes — pulled directly from our Google Business Profile and shown with the same name and rating the reviewer posted publicly. We haven't removed or hidden any review to inflate the average — the 4.6 above is our real rating from all 32 reviews.",
+    a: "Yes — they are a selection from our Google Business Profile, shown with the same name and rating the reviewer posted publicly. The 4.6 above is the rating across all 32 reviews, not only the ones shown here.",
   },
   {
     q: 'How do I leave a review?',

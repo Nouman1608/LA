@@ -5,6 +5,9 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/layout/Header.astro';
 import Footer from '../../components/layout/Footer.astro';
+import LandingBody from '../../components/sections/LandingBody.astro';
+import Faq from '../../components/sections/Faq.astro';
+import { levelCopy } from '../../data/level-copy';
 import JsonLd from '../../components/seo/JsonLd.astro';
 import Button from '../../components/ui/Button.astro';
 import { site } from '../../data/site';
@@ -54,6 +57,7 @@ const boards = [...new Map(items.map((i) => [i.board, i.boardName])).entries()]
   .sort((a, b) => a.boardName.localeCompare(b.boardName));
 
 const canonical = `/${levelSlug}/`;
+const copy = levelCopy[levelSlug ?? ''];
 const url = new URL(canonical, site.domain).href;
 
 // e.g. "Cambridge, Edexcel & AQA GCSE" on the IGCSE hub: a board whose courses
@@ -148,6 +152,19 @@ const itemListJsonLd = {
         ))}
       </div>
     </section>
+
+    {copy && (
+      <>
+        <LandingBody
+          lead={copy.lead}
+          pointsTitle={copy.pointsTitle}
+          points={copy.points}
+          relatedTitle={copy.relatedTitle}
+          related={copy.related}
+        />
+        <Faq items={copy.faqs} />
+      </>
+    )}
 
     <section class="rates">
       <div class="container container--narrow rates__inner">

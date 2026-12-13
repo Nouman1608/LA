@@ -41,7 +41,7 @@ Some students find one board's questions more structured and another's more open
 
 ### 4. Exam series and timing
 
-Cambridge exams in Pakistan run mainly in the May/June and October/November series. Pearson Edexcel offers a January series for A Level entries as well as the summer and autumn series. OxfordAQA also lists a January series for IGCSE. If you need flexibility, for example to retake one subject quickly, the series available matter as much as the syllabus.
+Cambridge exams in Pakistan run mainly in the May/June and October/November series. Pearson Edexcel International GCSE runs May/June and November series, and Edexcel International A Level also has a January series. OxfordAQA runs a November series for International GCSE and a January series for International AS and A Level. If you need flexibility, for example to retake one subject quickly, the series available matter as much as the syllabus.
 
 Registration deadlines move each year, and late fees may apply. Each board and series has its own deadline on the British Council's registration pages for private candidates, and the January 2027 deadlines have already passed. Never rely on last year's dates.
 

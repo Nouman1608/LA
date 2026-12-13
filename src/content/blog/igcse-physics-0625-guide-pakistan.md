@@ -2,7 +2,7 @@
 title: "IGCSE Physics (0625): The Complete Guide for Pakistani Students"
 description: "Everything Pakistani students need on IGCSE Physics 0625 — exam structure, topics, Core vs Extended, and how to prepare for May/June 2027."
 pubDate: 2026-09-27
-updatedDate: 2026-11-15
+updatedDate: 2026-12-14
 draft: false
 ---
 
@@ -48,7 +48,7 @@ Mechanics, electricity and waves tend to carry the most marks and the most calcu
 
 This is one of the most common questions parents ask us. Core tier is designed for students targeting grades up to a C, while Extended tier covers the full grade range up to an A*. Extended includes everything in Core plus additional, more challenging content and calculation-based questions.
 
-The right choice depends on where the student is realistically performing in mock exams and class tests — not on ambition alone, since being entered for Extended and scoring below the Core grade boundary can mean an ungraded result. This is worth discussing directly with your child's physics teacher well before entry deadlines, since tier decisions are usually locked in months ahead of the exam.
+The right choice depends on where the student is realistically performing in mock exams and class tests — not on ambition alone. Core candidates can be awarded grades C to G; Extended candidates can be awarded grades A* to G. On either route, a result below grade G is ungraded. This is worth discussing directly with your child's physics teacher well before entry deadlines, since tier decisions are usually locked in months ahead of the exam.
 
 ## How to prepare in the time you have left
 
