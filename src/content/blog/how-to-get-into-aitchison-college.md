@@ -2,67 +2,94 @@
 title: "How to Get Into Aitchison College: Complete 2027-28 Guide"
 description: "Every step of Aitchison College admission — age rules, documents, deadlines, the entry test and interview — explained for parents planning the 2027-28 cycle."
 pubDate: 2026-07-16
+updatedDate: 2026-12-14
 draft: false
 ---
 
 Every year, thousands of families across Pakistan — and Pakistani families abroad — set their sights on Aitchison College, Lahore. Founded in 1886 and now past its 140th year, it remains the most sought-after boys' school in the country, and its admission process is famously exacting: strict age rules, competitive written papers, an interview, and exactly one attempt per admission cycle.
 
-The good news is that the process is predictable. Families who understand each stage and prepare early give their sons a genuine advantage. This guide walks through every step, based on the most recent admission cycle.
+The good news is that the process is predictable. Families who understand each stage and prepare early give their sons a genuine advantage. This guide walks through every step for 2027-28 entry.
+
+**Checked on 14 December 2026** against Aitchison College's [important dates](https://aitchison.edu.pk/admission/important-dates-admission), [points of entry](https://aitchison.edu.pk/admission/points-of-entry-into-aitchison), [fee structure](https://aitchison.edu.pk/admission/fee-structure), application forms and admissions FAQs. Day scholar applications closed on 30 November 2026. **Boarding applications close on 31 December 2026.**
 
 ## Step 1: Check the age guidelines first
 
-Before anything else, check your son's date of birth against Aitchison's published age guidelines for his intended entry class. This matters more than most parents realise: **age criteria are enforced rigorously and no waivers are granted**. Boys suspected of being over-age undergo a medical assessment — and if a boy is found over-age for his entry year, an admission offer is withdrawn even after it has been made.
+Before anything else, check your son's date of birth against Aitchison's [age guidelines](https://aitchison.edu.pk/admission/age-guidelines-for-admissions). This matters more than most parents realise: **age criteria are strictly observed, no waivers are given and over-age applicants are not considered**. The college doctor verifies age, and a boy later found to be outside the range loses his place.
 
-If your son is comfortably within the age band, proceed. If he is borderline, contact the admissions office before paying any fee.
+| Entry class | Date of birth (both dates inclusive) |
+| --- | --- |
+| K1 | 1 June 2021 to 31 May 2022 |
+| K2 | 1 June 2020 to 31 May 2021 |
+| K3 | 1 June 2019 to 31 May 2020 |
+| K4 | 1 June 2018 to 31 May 2019 |
+| K5 | 1 June 2017 to 31 May 2018 |
+| K6 | 1 June 2016 to 31 May 2017 |
+| E2 (Grade 7) | 1 June 2015 to 31 May 2016 |
+| M1 (Grade 8) | 1 June 2014 to 31 May 2015 |
+| M2 (Grade 9) | 1 June 2013 to 31 May 2014 |
+
+If your son is borderline, contact the admissions office before paying any fee.
 
 ## Step 2: Understand the points of entry
 
-Aitchison's main entry points are in Junior School — **K1 and K2** — with places in higher classes offered when seats fall vacant. There is also a separate admission cycle for **A Level and FSc (H1)** at the senior end. Seat availability by class is published on [aitchison.edu.pk](https://www.aitchison.edu.pk/), and it is worth checking before you apply: if no seats are listed for your son's class, the application fee will not buy him a test.
+For 2027-28 the college lists these entry points:
+
+* **K1** — boarders only
+* **K2** — day and boarding
+* **K3 to K6** — boarders only
+* **E2** (Grade 7) — day and boarding
+* **M1 and M2** (Grades 8 and 9) — boarders only
+
+So day places are offered only at K2 and E2. Admission to H1, A Level or FSc is handled separately, on external results. Boys who have been schooled in Lahore for more than six months cannot apply for a boarding place. The college also publishes its [estimated available seats](https://aitchison.edu.pk/admission/available-seats) by class.
 
 ## Step 3: Gather the documents
 
-The application requires more paperwork than most schools. Based on the last cycle, you will need:
+The application requires more paperwork than most schools. The 2027-28 form asks for:
 
-* The completed application form (released on the Aitchison website)
+* The completed application form (from the Aitchison website)
+* The hospital birth certificate (attested or original)
+* The NADRA birth certificate or family registration certificate (original)
 * Three photographs of your son
 * His last school report and games record
 * Photocopies of both parents' CNICs
 * Copies of income tax returns or land revenue challans
 * A school declaration form, filled and signed by his current school
-* A bank draft for the application fee — in the 2026-27 cycle this was **Rs 55,000 for day scholars and Rs 27,500 for boarding applicants**, payable to Aitchison College, Lahore
+* A bank draft or banker's cheque for the non-refundable application fee — **Rs 60,000 for day applications and Rs 30,000 for boarding applications** — payable to Aitchison College, Lahore
 
 ## Step 4: Apply before the deadline
 
-Forms are typically released in **September–October**, and the last cycle's deadlines were **30 November for day scholar applications and 31 December for boarding**. Applications go by post or courier to the admissions office, and the college sends an acknowledgement letter once your file is accepted. Aitchison has not yet announced 2027-28 dates, so treat these as a guide and confirm on the official website once forms are out.
+Forms for 2027-28 became available on 1 October 2026. The day scholar deadline, **30 November 2026, has passed**. Boarding applications, including the international boarding form, must reach the admissions office **by courier no later than 5.00 p.m. on 31 December 2026**. You apply for a day place or a boarding place, not both.
 
 ## Step 5: Prepare for the written test — early
 
 This is the stage that decides most outcomes. Every applicant sits written papers in **English, Mathematics and Urdu**, pitched at the level of the class he is applying for:
 
-* **English** — comprehension, vocabulary, spelling, sentence construction and grammar. Younger boys (K1/K2) are tested on words and simple sentences.
-* **Mathematics** — for K1, pre-number concepts, sets, whole numbers and shapes; for higher classes, numbers, fractions, time, money, graphs and patterns, with real time pressure.
-* **Urdu** — comprehension (tafheem) and writing (mazmoon). Boys educated overseas, or in Pakistan for under two years, may qualify for an Urdu exemption, verified against school records.
+* **English** — comprehension, vocabulary, spelling, sentence construction and grammar. K1 boys work with simple words and short sentences; from K2 there is a reading passage and a creative writing task.
+* **Mathematics** — for K1, pre-number concepts, whole numbers and shapes; for higher classes, numbers, fractions, time, money, graphs and patterns, with real time pressure.
+* **Urdu** — comprehension (tafheem) and writing (mazmoon). Only foreign passport holders who have been schooled in Pakistan for six months or less can be exempted. Parents apply in writing with the application, documentary evidence is required, and the boy sits an additional English paper.
 
-Remember: **each boy is allowed one appearance per testing cycle**. There is no resit in the same year, which is why families who treat preparation as a months-long project — rather than a final-week sprint — consistently do better. Our [Aitchison entry test preparation](/aitchison-test/) covers all three papers plus interview practice, online from anywhere.
+The college's [guide to syllabus and admission testing](https://aitchison.edu.pk/admission/guide-to-syllabus-and-admission-testing) sets out the topics for each class.
 
-## Step 6: The test day
+Remember: **no boy may appear more than once in a testing cycle**, or sit twice for the same year level, which is why families who treat preparation as a months-long project — rather than a final-week sprint — consistently do better. Our [Aitchison entry test preparation](/aitchison-test/) covers all three papers plus interview practice, online from anywhere.
 
-A few weeks before the test, a roll number slip arrives by courier with your son's test date and venue. Testing takes place **on campus at Aitchison College** on specified dates for each class. Bring the slip, arrive early, and keep the morning calm — a composed child performs measurably better on timed papers.
+## Step 6: Medical and age testing
 
-## Step 7: The interview
+This comes **before** the written test: it is scheduled for **March 2027** (tentative). There is nothing to prepare beyond honesty in the application. False information or documents lead to disqualification.
 
-Boys who clear the written papers are interviewed before the Principal makes the final decision. Panels look for confidence, clear spoken expression and general awareness — not rehearsed answers. Mock interviews help enormously here, especially for boys who have never been questioned by unfamiliar adults.
+## Step 7: The test day
 
-## Step 8: Medical and age verification
+Written tests for all age groups are due in the **first week of June 2027**, at Aitchison College only, on specified dates for each class. Arrive early and keep the morning calm.
 
-As part of selection, the medical team verifies age and general fitness — including height, weight, vision and hearing. This is also where age documentation is scrutinised. There is nothing to prepare here beyond honesty in the application: discrepancies at this stage end candidacies.
+## Step 8: The interview
+
+Boys may be called to interview on the strength of their test results, and international interviews may be held on Zoom. Interviews also help the college judge whether a boy is ready for school life, particularly boarding. Mock interviews help here, especially for boys who have never been questioned by unfamiliar adults.
 
 ## Step 9: The result
 
-Aitchison does not publish a merit list. Families receive an **acceptance or regret letter by courier**, typically within weeks of the final stage. Successful boys join at the start of the new academic session.
+Aitchison does not publish marks or a merit list. Families are told the outcome **by letter from the Principal before the end of June 2027**. Fees are due in July and regular school starts in August 2027.
 
 ## When should preparation start?
 
-Work backwards from the timeline: forms out in September–October, deadlines in November–December, tests on per-class dates after that. A boy starting structured preparation in the summer has months of weekly practice before he sits the paper; a boy starting after the form is submitted has weeks. For the 2027-28 cycle, **now is the right time to start**.
+Work backwards from the dates: boarding applications close on 31 December 2026 and the written tests are in the first week of June 2027. That leaves under six months of preparation from today's check, so **now is the right time to start**.
 
 If you would like a structured plan — live classes in English, Maths and Urdu, marked written work, timed mocks and interview rehearsal — see our [Aitchison test preparation programme](/aitchison-test/) or [talk to us](/contact/) about a free trial class. Preparing for cadet colleges instead? We cover those too in our [cadet college test preparation guide](/cadet-colleges-test/).

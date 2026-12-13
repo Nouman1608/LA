@@ -24,12 +24,14 @@ const breadcrumb = breadcrumbList([
   { name: 'Cadet College Test Prep', url: `${site.domain}/cadet-colleges-test/` },
 ]);
 
+const checkedOn = '14 December 2026';
+
 const glance = [
   { label: 'Main entry point', value: 'Class 7 or 8 (some colleges also admit at O Level / 1st Year)' },
   { label: 'Written papers', value: 'English, Urdu, Maths + intelligence/reasoning' },
   { label: 'After the papers', value: 'Interview, medical & physical evaluation' },
   { label: 'Typical ages', value: 'Roughly 11–14, strictly checked per college' },
-  { label: 'Test season', value: 'December – February for the 2027 session' },
+  { label: 'Test season', value: 'Varies by college: September 2026 to January 2027 for 2027 entry' },
   { label: 'Selection basis', value: 'Open merit — seats are limited and competitive' },
 ];
 
@@ -56,33 +58,33 @@ const colleges = [
   {
     name: 'Cadet College Hasan Abdal',
     detail:
-      'The flagship. Around 120 boys inducted into Class 8 each year on an All-Pakistan open merit, need-blind basis. One three-hour booklet paper covering Maths, English, intelligence and general awareness, then medical, psychological assessment and interview. For entry 2027: applications close early December 2026, with the exam in late December — confirm on cch.edu.pk.',
+      'The flagship, with an intake of 120. For 2027 entry to Class 8 (O Level) the college gives 15 December 2026 as the last date to apply and 27 December 2026 as the entry test. One three-hour written test booklet covers Mathematics, English with Islamiat, and Urdu with General Science; successful boys are then called for interview and medical examination. Ages: at least 12 and not over 14 on 1 August of the year of entry (another page on cch.edu.pk still says 1 April, so confirm with the college).',
   },
   {
     name: 'Cadet College Petaro',
     detail:
-      'Entry at Class 7 and 8 (plus O Level). Written papers in English, Sindhi/Urdu and Mathematics. Last cycle: registration closed mid-January with the test in early February. Ages roughly 11–13 for Class 7 entry.',
+      'Entry at Class 7 (Sindh domicile only), Class 8 and O-I. For 2027-28, apply online by 31 December 2026; the written test is on 17 January 2027. It covers English, Urdu or Sindhi, Mathematics, General Science, Islamiat and IQ (O-I candidates take Urdu). Ages on 31 March 2027: 11–13 for Class 7 and 12–14 for Class 8 and O-I, with three months’ relaxation at either end.',
   },
   {
     name: 'Cadet College Kohat',
     detail:
-      'Class 8 entry for boys aged 12–14 (on 1 April of the admission year; Hafiz-e-Quran candidates get six months upper-age relaxation). The test covers Maths, English, Urdu, intelligence and Islamic Studies, with exam centres in cities across Pakistan.',
+      'Class 8 entry for boys aged 12–14 on 31 March 2027. Registration for this entry closed on 20 October 2026 and the written test was on 25 October 2026. The test covers Maths, English, Urdu, intelligence and Islamic Studies, with exam centres in cities across Pakistan.',
   },
   {
     name: 'PAF College Sargodha',
     detail:
-      'Class 8 entry, ages over 11.5 and under 13.5 on 1 January — no relaxation. Written academic test first; shortlisted boys then face an intelligence test, initial medical and interview, with final clearance by the PAF Central Medical Board.',
+      'Class 8 entry, ages over 11.5 and under 13.5 on 1 January 2027 — no relaxation. Boys first take a computer-based intelligence test; those who pass take an academic e-test (Mathematics, General Science, English and Urdu), then initial medical and interview, with a final medical by the PAF Central Medical Board. Registration for 2027 entry has closed.',
   },
 ];
 
 const stages = [
   {
     when: 'Stage 1 — Registration',
-    what: 'Apply online or by form at each college. Windows for the 2027 session open from autumn 2026; registration fees are modest (Kohat charged Rs 1,600 last cycle).',
+    what: 'Apply online or by form at each college. Windows differ widely — some for 2027 entry have already closed. Registration fees vary: for 2027 entry, Kohat charged Rs 5,000 and Hasan Abdal charges Rs 7,000 plus bank charges.',
   },
   {
     when: 'Stage 2 — Written test',
-    what: 'English, Urdu, Maths and reasoning at your son’s current class level. This is the big filter — most candidates are eliminated here.',
+    what: 'English, Urdu, Maths and, depending on the college, reasoning or general science, at your son’s current class level. This is the big filter — most candidates are eliminated here.',
   },
   {
     when: 'Stage 3 — Interview',
@@ -94,7 +96,7 @@ const stages = [
   },
   {
     when: 'Final — Merit list & joining',
-    what: 'Offers follow the combined merit of all stages. Successful boys join at the start of the new academic session in spring.',
+    what: 'Offers follow the combined merit of all stages. Successful boys join at the start of the new academic session.',
   },
 ];
 
@@ -128,15 +130,15 @@ const faqs = [
   },
   {
     q: 'Which class is best for cadet college entry?',
-    a: 'Class 8 is the main national entry point — Hasan Abdal, Kohat and Sargodha all induct at Class 8, and Petaro also admits at Class 7. Some colleges take a smaller intake at O Level or 1st Year. The Class 7/8 window is where most seats are.',
+    a: 'Class 8 is the main national entry point — Hasan Abdal, Kohat and Sargodha all induct at Class 8, and Petaro also admits at Class 7 (Sindh domicile only). Some colleges take a smaller intake at O Level or 1st Year. The Class 7/8 window is where most seats are.',
   },
   {
     q: 'What are the age limits?',
-    a: 'They vary by college and are strictly enforced: Kohat requires 12–14 on 1 April of the admission year, PAF Sargodha over 11.5 and under 13.5 on 1 January with no relaxation, and Petaro roughly 11–13 for Class 7. Always check your target college’s exact cutoff before applying.',
+    a: `They vary by college. For 2027 entry: Hasan Abdal 12–14 on 1 August (confirm, as another of its pages says 1 April); Petaro 11–13 for Class 7 and 12–14 for Class 8 on 31 March, with three months’ relaxation; Kohat 12–14 on 31 March; PAF Sargodha over 11.5 and under 13.5 on 1 January with no relaxation. Checked on ${checkedOn}.`,
   },
   {
     q: 'When should we apply for the 2027 session?',
-    a: 'Registration windows open from autumn 2026. Hasan Abdal has announced an early-December 2026 deadline with its exam in late December; Petaro ran mid-January registration and an early-February test last cycle. Apply early and confirm dates on each college’s website.',
+    a: `Now, for the colleges still open. Hasan Abdal’s last date is 15 December 2026 (test 27 December 2026) and Petaro’s is 31 December 2026 (test 17 January 2027). Kohat and PAF Sargodha registration for 2027 entry has closed, so prepare for their next cycle. Checked on ${checkedOn}; confirm on each college’s website.`,
   },
   {
     q: 'What happens after the written test?',
@@ -152,7 +154,7 @@ const faqs = [
   },
   {
     q: 'How early should preparation start?',
-    a: 'For a December–February test season, starting a few months earlier — ideally by late summer — gives time to cover the syllabus, build speed and sit full mock papers. Closer to the test we run focused crash preparation. Start with a free trial class either way.',
+    a: 'Test dates range from September to January, so starting several months earlier — ideally by spring or early summer — gives time to cover the syllabus, build speed and sit full mock papers. Closer to the test we run focused crash preparation. Start with a free trial class either way.',
   },
 ];
 ---
@@ -203,8 +205,12 @@ const faqs = [
 
       <h2 class="guide__h2">College-by-college snapshot</h2>
       <p class="guide__note">
-        Details reflect each college&rsquo;s most recent announced cycle — always confirm dates and
-        age cutoffs on the college&rsquo;s own website before applying.
+        Checked on {checkedOn} against each college&rsquo;s own website:
+        <a href="https://cch.edu.pk/admission-to-class-viii-o-level/" rel="nofollow noopener" target="_blank">Hasan Abdal</a>,
+        <a href="https://newentry.ccpetaro.edu.pk/" rel="nofollow noopener" target="_blank">Petaro</a>,
+        <a href="https://admissions.cck.edu.pk/" rel="nofollow noopener" target="_blank">Kohat</a> and
+        <a href="https://pafcollegesargodha.edu.pk/admission-process/" rel="nofollow noopener" target="_blank">PAF College Sargodha</a>.
+        Dates can change, so confirm before applying.
       </p>
       <div class="guide__stack">
         {
@@ -236,8 +242,8 @@ const faqs = [
         and written marked English and Urdu answers walks in with a genuine edge over equally
         bright classmates seeing it all for the first time. Age eligibility is checked strictly at
         every college, so verify your son&rsquo;s date of birth against the cutoff before paying
-        any fee — and because test season runs December to February, the families who start
-        preparing in summer and autumn are the ones with time on their side.
+        any fee — and because some tests are held as early as September, the families who start
+        preparing early are the ones with time on their side.
       </p>
     </div>
   </section>
@@ -288,6 +294,10 @@ const faqs = [
     margin-bottom: 20px;
     color: var(--c-muted);
     font-size: 15px;
+  }
+  .guide__note a {
+    color: var(--c-primary);
+    text-decoration: underline;
   }
 
   .glance {
