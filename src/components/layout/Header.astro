@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Logo from './Logo.astro';
 import { compareSubjects } from '../../data/subject-order';
+import { portals } from '../../data/site';
 
 interface Props { trialHref?: string }
 const { trialHref = '/contact/' } = Astro.props;
@@ -133,7 +134,22 @@ const boardOrder = ['cambridge', 'edexcel', 'aqa', 'oxfordaqa'];
         </div>
       </div>
       <a href="/pricing/" class="header__link">Pricing</a>
-      <a href="https://portal.learnersacademy.com.pk/login" class="header__login">Portal Login</a>
+      <div class="header__dropdown">
+        <button class="header__login header__dropbtn" aria-expanded="false" aria-controls="nav-portal">
+          Portal Login
+          <svg class="header__chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="header__menu" id="nav-portal">
+          <div class="header__menu-inner">
+            <div class="header__col">
+              <p class="header__col-head">Sign in to your portal</p>
+              {portals.map((portal) => <a href={portal.href} class="header__item">{portal.label}</a>)}
+            </div>
+          </div>
+        </div>
+      </div>
       <a href={trialHref} class="header__cta">Free Trial Class</a>
     </nav>
   </div>
@@ -215,13 +231,19 @@ const boardOrder = ['cambridge', 'edexcel', 'aqa', 'oxfordaqa'];
     margin-left: 6px;
   }
   .header__cta:hover { transform: translateY(-1px); }
-  /* Portal login — admins, teachers and students all sign in at the same page */
+  /* Portal login — opens a short menu: the Senior and Junior campuses have separate portals */
   .header__login {
     border: 1.5px solid var(--c-primary); color: var(--c-primary); font-weight: 700;
     padding: 8.5px 16px; border-radius: var(--r-pill); white-space: nowrap;
     margin-left: 6px;
+    display: flex; align-items: center; gap: 6px;
+    background: none; cursor: pointer; font: inherit; font-weight: 700;
   }
-  .header__login:hover { background: var(--c-primary); color: #fff; }
+  .header__login[aria-expanded="true"] { background: var(--c-primary); color: #fff; }
+  /* Hover only where there is a pointer: on a phone the tapped button would stay filled. */
+  @media (hover: hover) {
+    .header__login:hover { background: var(--c-primary); color: #fff; }
+  }
   .header__chevron { transition: transform .18s; flex-shrink: 0; }
   .header__dropbtn[aria-expanded="true"] .header__chevron { transform: rotate(180deg); }
 
@@ -238,7 +260,8 @@ const boardOrder = ['cambridge', 'edexcel', 'aqa', 'oxfordaqa'];
     #nav-about, #nav-a-levels, #nav-igcse, #nav-o-levels { left: 0; transform: none; }
     #nav-a-levels { width: 810px; }
     #nav-igcse { width: 640px; }
-    #nav-expats { left: auto; right: 0; transform: none; }
+    #nav-expats, #nav-portal { left: auto; right: 0; transform: none; }
+    #nav-portal { min-width: 250px; }
     #nav-a-levels .header__col { flex: 1 0 auto; }
   }
   .header__dropdown--open .header__menu { display: block; }
@@ -287,6 +310,9 @@ const boardOrder = ['cambridge', 'edexcel', 'aqa', 'oxfordaqa'];
     }
     .header__menu-inner { flex-direction: column; gap: 16px; }
     .header__cta { margin: 8px 16px 0; display: block; text-align: center; padding: 14px; }
-    .header__login { margin: 8px 16px 0; display: block; text-align: center; padding: 13px; }
+    .header__login {
+      margin: 8px 16px 0; width: calc(100% - 32px); padding: 13px;
+      justify-content: center; border-radius: var(--r-pill);
+    }
   }
 </style>

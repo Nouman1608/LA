@@ -7,7 +7,7 @@ import Button from '../components/ui/Button.astro';
 import JsonLd from '../components/seo/JsonLd.astro';
 import { Image } from 'astro:assets';
 import { breadcrumbList } from '../components/seo/schemas';
-import { site, juniorCampus as jc, whatsappLink } from '../data/site';
+import { site, juniorCampus as jc, portals, whatsappLink } from '../data/site';
 
 import imgScrabble from '../assets/junior-campus/scrabble-classroom.jpg';
 import imgLava from '../assets/junior-campus/science-experiment-lava-lamp.jpg';
@@ -305,6 +305,7 @@ const waMsg = 'Hi! I would like to ask about admission at the Junior Campus (Gra
           WhatsApp us about admission
         </Button>
         <a class="guide__plink" href="/junior-classes/">Looking for online classes? Grade 6–8 online →</a>
+        <a class="guide__plink" href={portals[1].href}>Already enrolled? Sign in to the Junior Campus portal →</a>
       </div>
     </div>
   </section>

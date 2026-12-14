@@ -65,6 +65,15 @@ export const juniorCampus = {
   subjects: ['Maths', 'English', 'Science', 'Urdu'],
 } as const;
 
+/**
+ * Where enrolled families sign in. The two campuses have separate portals, and an account on one
+ * does not open the other, so every "Portal Login" offers both.
+ */
+export const portals = [
+  { label: 'IGCSE, O & A Level', href: 'https://portal.learnersacademy.com.pk/login' },
+  { label: 'Junior Campus (Grade 2–8)', href: 'https://junior.learnersacademy.com.pk/login' },
+] as const;
+
 /** Pre-built WhatsApp deep link with a default message. */
 export function whatsappLink(message = "Hi! I'd like to ask about classes at Learners Academy."): string {
   return `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(message)}`;
