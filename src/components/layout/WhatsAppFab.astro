@@ -1,6 +1,11 @@
 ---
-import { whatsappLink } from '../../data/site';
-const href = whatsappLink("Hi! I'd like to ask about classes at Learners Academy.");
+import { whatsappLink, whatsappMessageFor } from '../../data/site';
+
+interface Props {
+  /** The opening message, when the page has one of its own (course pages name the subject). */
+  message?: string;
+}
+const href = whatsappLink(Astro.props.message ?? whatsappMessageFor(Astro.url.pathname));
 ---
 <a
   href={href}

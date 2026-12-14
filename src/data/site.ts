@@ -74,9 +74,27 @@ export const portals = [
   { label: 'Junior Campus (Grade 2–8)', href: 'https://junior.learnersacademy.com.pk/login' },
 ] as const;
 
+/** The general opening message, for pages with nothing more specific to say. */
+const GENERAL_WHATSAPP_MESSAGE = "Hi! I'd like to ask about classes at Learners Academy.";
+
 /** Pre-built WhatsApp deep link with a default message. */
-export function whatsappLink(message = "Hi! I'd like to ask about classes at Learners Academy."): string {
+export function whatsappLink(message = GENERAL_WHATSAPP_MESSAGE): string {
   return `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(message)}`;
+}
+
+/**
+ * The message WhatsApp opens with from a page that does not set its own: the floating button on
+ * every page, and the "Ask on WhatsApp" button in a page header. It is the first thing the office
+ * reads, so it should say what the family was looking at.
+ *
+ * `path` is the page's address, e.g. '/pricing/' or '/blog/some-guide/'. Course and subject pages
+ * pass their own message to the layout (naming the subject, level and board) and never reach this.
+ */
+export function whatsappMessageFor(path: string): string {
+  if (path.startsWith('/pricing/')) return 'Hi! I have a question about your fees.';
+  if (path.startsWith('/results/')) return "Hi! I've seen your results and would like to ask about classes.";
+  // TODO(owner): your wording for the other pages that matter, one line each like the two above.
+  return GENERAL_WHATSAPP_MESSAGE;
 }
 
 export type Site = typeof site;

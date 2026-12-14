@@ -15,8 +15,10 @@ interface Props {
   noindex?: boolean;
   /** Show the contact top bar (homepage only by default). */
   topBar?: boolean;
+  /** What the floating WhatsApp button opens with, when the page has its own message. */
+  whatsapp?: string;
 }
-const { title, description, canonical, ogImage, ogType, noindex, topBar = true } = Astro.props;
+const { title, description, canonical, ogImage, ogType, noindex, topBar = true, whatsapp } = Astro.props;
 ---
 <BaseLayout
   title={title}
@@ -25,6 +27,7 @@ const { title, description, canonical, ogImage, ogType, noindex, topBar = true }
   ogImage={ogImage}
   ogType={ogType}
   noindex={noindex}
+  whatsapp={whatsapp}
 >
   <JsonLd slot="head" data={educationalOrganization()} />
   <slot name="head" slot="head" />

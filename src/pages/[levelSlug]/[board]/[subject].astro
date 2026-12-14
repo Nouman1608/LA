@@ -37,7 +37,8 @@ const oxfordAqaCode = data.board === 'aqa' ? oxfordAqaEquivalent[data.syllabusCo
 const campusSubject = ['igcse', 'a-levels'].includes(data.levelSlug)
   && ['chemistry', 'physics', 'mathematics', 'computer-science', 'english-language'].includes(subjectHub);
 const url = new URL(canonical, site.domain).href;
-const wa = whatsappLink(`Hi! I'd like to ask about ${data.subjectName} ${data.level} ${data.boardName} classes.`);
+const waMessage = `Hi! I'd like to ask about ${data.subjectName} ${data.level} ${data.boardName} classes.`;
+const wa = whatsappLink(waMessage);
 
 const breadcrumbJsonLd = {
   '@context': 'https://schema.org',
@@ -144,7 +145,7 @@ const subjectHubs = await getCollection('subjects', ({ data: d }) => !d.draft);
 const hasSubjectHub = subjectHubs.some((h) => h.id === subjectHub);
 ---
 
-<BaseLayout title={data.seo.title} description={data.seo.description} canonical={canonical}>
+<BaseLayout title={data.seo.title} description={data.seo.description} canonical={canonical} whatsapp={waMessage}>
   <JsonLd data={breadcrumbJsonLd} />
   <JsonLd data={courseJsonLd} />
 

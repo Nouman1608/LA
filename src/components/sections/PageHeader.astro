@@ -1,5 +1,7 @@
 ---
 import RatingBadge from '../ui/RatingBadge.astro';
+import Button from '../ui/Button.astro';
+import { whatsappLink, whatsappMessageFor } from '../../data/site';
 
 interface Props {
   eyebrow: string;
@@ -8,8 +10,10 @@ interface Props {
   crumb: string;
   /** Show the "★ 4.6 · 32 Google reviews" trust badge under the sub copy. */
   rating?: boolean;
+  /** Put the two ways to enquire, a free trial class and WhatsApp, at the top of the page. */
+  enquire?: boolean;
 }
-const { eyebrow, title, sub, crumb, rating = false } = Astro.props;
+const { eyebrow, title, sub, crumb, rating = false, enquire = false } = Astro.props;
 ---
 <section class="phead">
   <div class="phead__glow" aria-hidden="true"></div>
@@ -22,6 +26,14 @@ const { eyebrow, title, sub, crumb, rating = false } = Astro.props;
     <h1 class="phead__title">{title}</h1>
     {sub && <p class="phead__sub">{sub}</p>}
     {rating && <div class="phead__rating"><RatingBadge tone="on-dark" /></div>}
+    {enquire && (
+      <div class="phead__actions">
+        <Button href="/contact/" variant="white" size="lg">Book a free trial class</Button>
+        <Button href={whatsappLink(whatsappMessageFor(Astro.url.pathname))} variant="outline" size="lg" target="_blank" rel="noopener">
+          Ask on WhatsApp
+        </Button>
+      </div>
+    )}
   </div>
 </section>
 
@@ -80,5 +92,11 @@ const { eyebrow, title, sub, crumb, rating = false } = Astro.props;
   }
   .phead__rating {
     margin-top: 22px;
+  }
+  .phead__actions {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
   }
 </style>

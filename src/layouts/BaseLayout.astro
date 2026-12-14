@@ -12,9 +12,11 @@ interface Props {
   ogType?: 'website' | 'article';
   noindex?: boolean;
   narrow?: boolean;
+  /** What the floating WhatsApp button opens with. Default: by page, see whatsappMessageFor. */
+  whatsapp?: string;
 }
 
-const { title, description, canonical, ogImage, ogType, noindex } = Astro.props;
+const { title, description, canonical, ogImage, ogType, noindex, whatsapp } = Astro.props;
 ---
 
 <!doctype html>
@@ -116,7 +118,7 @@ const { title, description, canonical, ogImage, ogType, noindex } = Astro.props;
   <body>
     <a href="#main" class="skip-link">Skip to content</a>
     <slot />
-    <WhatsAppFab />
+    <WhatsAppFab message={whatsapp} />
       <ConsentBar />
   </body>
 </html>

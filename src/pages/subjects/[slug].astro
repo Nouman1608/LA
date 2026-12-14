@@ -50,9 +50,11 @@ const levelsLabel =
       : lvls.slice(0, -1).join(', ') + ' & ' + lvls[lvls.length - 1];
 const seoTitle = `${data.name} Online Tuition in Pakistan — ${levelsLabel} | ${site.name}`;
 const seoDesc = data.seo?.description ?? data.subcopy;
-const wa = whatsappLink(`Hi! I'd like to ask about ${data.name} classes.`);
+const waMessage = `Hi! I'd like to ask about ${data.name} classes.`;
+const wa = whatsappLink(waMessage);
 ---
 <SubjectLayout
+  whatsapp={waMessage}
   trialHref={trialHref}
   title={seoTitle}
   description={seoDesc}

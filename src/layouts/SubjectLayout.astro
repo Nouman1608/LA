@@ -15,8 +15,10 @@ interface Props {
   subjectName: string;
   courseName: string;
   ogImage?: string;
+  /** What the floating WhatsApp button opens with. */
+  whatsapp?: string;
 }
-const { title, description, canonical, subjectName, courseName, ogImage } = Astro.props;
+const { title, description, canonical, subjectName, courseName, ogImage, whatsapp } = Astro.props;
 const url = new URL(canonical, site.domain).href;
 
 const breadcrumb = breadcrumbList([
@@ -32,6 +34,7 @@ const courseSchema = course({ name: courseName, description, url });
   canonical={canonical}
   ogImage={ogImage}
   ogType="article"
+  whatsapp={whatsapp}
 >
   <JsonLd slot="head" data={courseSchema} />
   <JsonLd slot="head" data={breadcrumb} />
