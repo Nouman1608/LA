@@ -103,6 +103,6 @@ Learners Academy has been teaching British curriculum students since 2016. We ar
 
 One-to-one classes suit students who need to repair specific topics found in a mock. Group classes suit those who want steady, structured revision through to the exam. You can browse subject pages such as [A Level Chemistry](/a-levels/cambridge/chemistry/) and [O Level Mathematics](/o-levels/cambridge/mathematics/) to see exactly what each course covers.
 
-## Book a free demo class
+## Book a free trial class
 
-Bring your marked mock paper to a free demo class and we will go through where the marks went and what to work on first. [Book your free demo](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918).
+Bring your marked mock paper to a free trial class and we will go through where the marks went and what to work on first. [Book your free demo](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918).

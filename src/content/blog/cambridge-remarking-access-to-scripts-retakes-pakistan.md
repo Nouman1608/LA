@@ -102,9 +102,9 @@ Learners Academy has taught British-curriculum students since 2016 from Bahria T
 
 Our teachers can review a student's marks and past papers with you and suggest a realistic plan, with no obligation.
 
-### Book a free demo class
+### Book a free trial class
 
-Meet a teacher and see our live online format first-hand. [Book a free demo through our contact page](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918).
+Meet a teacher and see our live online format first-hand. [Book a free trial class through our contact page](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918).
 
 ---
 

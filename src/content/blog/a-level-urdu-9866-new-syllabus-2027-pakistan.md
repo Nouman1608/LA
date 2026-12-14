@@ -143,8 +143,8 @@ Learners Academy has taught British-curriculum students since 2016 from our base
 - Group classes: **Rs 24,000/month** per subject
 - 1-to-1 classes: **Rs 4,000/class**
 
-## Book a free demo class
+## Book a free trial class
 
-Not sure whether 9866 or 9UR0 suits you, or need a resit plan after your November 2026 result? Book a **free demo class** and talk it through with a teacher.
+Not sure whether 9866 or 9UR0 suits you, or need a resit plan after your November 2026 result? Book a **free trial class** and talk it through with a teacher.
 
-👉 [Book your free demo class](/contact/) or message us on WhatsApp at **[+92 323 9149918](https://wa.me/923239149918)**.
+👉 [Book your free trial class](/contact/) or message us on WhatsApp at **[+92 323 9149918](https://wa.me/923239149918)**.

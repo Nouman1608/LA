@@ -1,6 +1,6 @@
 ---
 title: "A Level Chemistry Tutor Online in Pakistan: How to Choose the Right One"
-description: "Looking for an online A Level chemistry tutor in Pakistan? What to check before you pay: board expertise, class format, real costs and demo-class questions."
+description: "Looking for an online A Level chemistry tutor in Pakistan? What to check before you pay: board expertise, class format, real costs and trial-class questions."
 pubDate: 2026-07-20
 draft: false
 ---
@@ -31,7 +31,7 @@ Structured academies sit in between. At Learners Academy, A Level chemistry grou
 
 Online tuition from Pakistan is often the best-kept secret for overseas Pakistani families: teachers who know CAIE and Edexcel inside out, at Pakistani rates rather than Gulf tutoring prices. Gulf time zones run one to two hours behind Pakistan, so evening classes align naturally with after-school hours.
 
-## Questions to ask in any demo class
+## Questions to ask in any trial class
 
 Which syllabus code will you teach my child, and what changed in it recently? How often is homework set and who marks it? When do past papers start? What happens if my child is struggling with a topic — what does the follow-up look like? Can I see a progress report format?
 
@@ -49,4 +49,4 @@ Or start from our [chemistry tuition overview](/subjects/chemistry/) to compare 
 
 **Before you book, try a quick check:** the [free Cambridge A Level Chemistry 9701 diagnostic](https://marlbridge.com/practice/9701/) on our sister site Marlbridge shows which AS or A Level topics need work.
 
-**[Book a free demo class](/contact/)** — your child sits a real lesson with the actual teacher before you commit to anything.
+**[Book a free trial class](/contact/)** — your child sits a real lesson with the actual teacher before you commit to anything.

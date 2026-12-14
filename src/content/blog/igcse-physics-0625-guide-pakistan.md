@@ -77,4 +77,4 @@ At Learners Academy, IGCSE Physics is taught live online by vetted teachers who 
 
 Group classes are Rs 19,000/month per subject, and 1-to-1 classes are Rs 3,500/class, taught live online with no long-term contracts.
 
-**The first class is free.** [Book a demo class](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918) to see where your revision stands before May/June 2027.
+**The first class is free.** [Book a free trial class](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918) to see where your revision stands before May/June 2027.

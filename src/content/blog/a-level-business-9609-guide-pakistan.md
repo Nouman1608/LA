@@ -111,9 +111,9 @@ Learners Academy has been teaching British curriculum students since 2016 from B
 
 For Business, a good teacher will not just cover the content: they will make you write answers, mark them against the mark scheme and show you exactly where the marks went.
 
-## Book a free demo class
+## Book a free trial class
 
-Not sure whether Business is the right subject, or struggling with evaluation answers? Come to a free demo class and see how we teach.
+Not sure whether Business is the right subject, or struggling with evaluation answers? Come to a free trial class and see how we teach.
 
 - Book online: [learnersacademy.com.pk/contact/](/contact/)
 - WhatsApp: [+92 323 9149918](https://wa.me/923239149918)

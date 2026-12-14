@@ -10,7 +10,7 @@ const subjects = (await getCollection('subjects', ({ data }) => !data.draft)).so
 );
 
 const title = `All Subjects — IGCSE & A Level Online Tuition | ${site.name}`;
-const description = `Browse all ${subjects.length} IGCSE and O & A Level subjects taught live online at Learners Academy — Cambridge, Edexcel, AQA and OxfordAQA. Book a free demo class in any subject.`;
+const description = `Browse all ${subjects.length} IGCSE and O & A Level subjects taught live online at Learners Academy — Cambridge, Edexcel, AQA and OxfordAQA. Book a free trial class in any subject.`;
 ---
 <HomeLayout title={title} description={description} canonical="/subjects/" topBar={false}>
   <section class="hub-hero">

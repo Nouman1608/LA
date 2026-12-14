@@ -82,7 +82,7 @@ const defaultFaqs = [
   },
   {
     q: 'How do we start?',
-    a: `Book a free demo class for ${data.level} ${data.subjectName}. Your child meets the teacher and sits a real lesson before you commit — message us on WhatsApp or use the contact form.`,
+    a: `Book a free trial class for ${data.level} ${data.subjectName}. Your child meets the teacher and sits a real lesson before you commit — message us on WhatsApp or use the contact form.`,
   },
 ];
 const faqs = data.faqs ?? defaultFaqs;
@@ -165,7 +165,7 @@ const hasSubjectHub = subjectHubs.some((h) => h.id === subjectHub);
         <h1 class="bhero__title">{data.title}</h1>
         <p class="bhero__sub">{data.subcopy}</p>
         <div class="bhero__cta">
-          <Button href={trialHref} variant="white" size="lg">Book a free demo class</Button>
+          <Button href={trialHref} variant="white" size="lg">Book a free trial class</Button>
           <Button href="#syllabus" variant="outline" size="lg">View syllabus</Button>
         </div>
       </div>
@@ -297,7 +297,7 @@ const hasSubjectHub = subjectHubs.some((h) => h.id === subjectHub);
       <div class="container container--narrow cta__inner">
         <h2 class="cta__title">Ready to get started with {data.subjectName}?</h2>
         <p class="cta__sub">Your first class is free — no commitment, instant response.</p>
-        <Button href={trialHref} variant="white" size="lg">Book a free demo class</Button>
+        <Button href={trialHref} variant="white" size="lg">Book a free trial class</Button>
       </div>
     </section>
 

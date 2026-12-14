@@ -1,6 +1,6 @@
 ---
 title: "O Level Maths (4024) Guide for Pakistan 2026-27"
-description: "Cambridge O Level Mathematics 4024 explained: two 2-hour papers, what changed, how to revise and when to get a tutor. Free demo class."
+description: "Cambridge O Level Mathematics 4024 explained: two 2-hour papers, what changed, how to revise and when to get a tutor. Free trial class."
 pubDate: 2026-10-24
 draft: false
 ---
@@ -83,9 +83,9 @@ Many students manage Maths on their own until the problem-solving questions appe
 
 At Learners Academy (established 2016, based in Bahria Town, Lahore), we teach live online classes with vetted teachers. See the [O Level Mathematics page](/o-levels/cambridge/mathematics/) for what we cover. Fees are Rs 19,000 per month for group classes per subject, or Rs 3,500 per class for one-to-one lessons.
 
-## Book a free demo class
+## Book a free trial class
 
-Not sure whether group or one-to-one is right? Try a free demo class with one of our teachers and see how we work.
+Not sure whether group or one-to-one is right? Try a free trial class with one of our teachers and see how we work.
 
 - Book online: [learnersacademy.com.pk/contact/](https://learnersacademy.com.pk/contact/)
 - WhatsApp: [+92 323 9149918](https://wa.me/923239149918)

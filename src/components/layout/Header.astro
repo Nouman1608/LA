@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Logo from './Logo.astro';
 import { compareSubjects } from '../../data/subject-order';
+import { site } from '../../data/site';
 
 interface Props { trialHref?: string }
 const { trialHref = '/contact/' } = Astro.props;
@@ -133,7 +134,7 @@ const boardOrder = ['cambridge', 'edexcel', 'aqa', 'oxfordaqa'];
         </div>
       </div>
       <a href="/pricing/" class="header__link">Pricing</a>
-      <a href="https://portal.learnersacademy.com.pk/login" class="header__login">Portal Login</a>
+      <a href={site.portal.seniorLogin} class="header__login">Portal Login</a>
       <a href={trialHref} class="header__cta">Free Trial Class</a>
     </nav>
   </div>

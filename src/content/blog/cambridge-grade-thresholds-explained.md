@@ -140,8 +140,8 @@ Learners Academy has helped Pakistani students prepare for Cambridge, Edexcel an
 | A Level | Rs 24,000/month | Rs 4,000/class |
 | IGCSE / O Level | Rs 19,000/month | Rs 3,500/class |
 
-## Book a free demo class
+## Book a free trial class
 
-Want to know how far you are from an A — and how to close the gap before May/June 2027? Book a **free demo class** with one of our teachers.
+Want to know how far you are from an A — and how to close the gap before May/June 2027? Book a **free trial class** with one of our teachers.
 
-👉 [Book your free demo class](/contact/) or message us on WhatsApp at **[+92 323 9149918](https://wa.me/923239149918)**.
+👉 [Book your free trial class](/contact/) or message us on WhatsApp at **[+92 323 9149918](https://wa.me/923239149918)**.

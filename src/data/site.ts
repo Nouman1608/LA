@@ -33,6 +33,11 @@ export const site = {
     email: 'nouman.ahmed@learnersacademy.pk',
     whatsapp: '923239149918',
   },
+  /** Sign-in pages of the school portal: Senior for the main academy, Junior for the Junior Campus */
+  portal: {
+    seniorLogin: 'https://portal.learnersacademy.com.pk/login',
+    juniorLogin: 'https://junior.learnersacademy.com.pk/login',
+  },
   social: {
     facebook: 'https://www.facebook.com/Learnersacademy.com.pk',
     instagram: 'https://www.instagram.com/learnersacademy.com.pk/',

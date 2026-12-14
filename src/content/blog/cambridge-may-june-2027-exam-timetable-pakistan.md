@@ -94,9 +94,9 @@ Learners Academy has taught British-curriculum students since 2016 from Bahria T
 
 We can build a paper-by-paper revision calendar around your child's actual entry slip.
 
-### Book a free demo class
+### Book a free trial class
 
-Try a class before you decide. [Book a free demo through our contact page](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918).
+Try a class before you decide. [Book a free trial class through our contact page](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918).
 
 ---
 

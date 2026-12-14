@@ -67,5 +67,5 @@ Usually yes, for one or two subjects, if you start immediately and focus on the 
 
 Learners Academy has taught Cambridge, Edexcel and AQA students since 2016, live online from Bahria Town, Lahore, to families in Pakistan, the Gulf and the UK. Send us your grades and target and we will suggest a plan for free.
 
-- Book a free demo class: [learnersacademy.com.pk/contact/](https://learnersacademy.com.pk/contact/)
+- Book a free trial class: [learnersacademy.com.pk/contact/](https://learnersacademy.com.pk/contact/)
 - WhatsApp: [+92 323 9149918](https://wa.me/923239149918)

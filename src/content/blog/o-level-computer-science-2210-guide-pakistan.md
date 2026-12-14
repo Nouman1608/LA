@@ -126,6 +126,6 @@ Learners Academy has been teaching British curriculum students since 2016. We ar
 
 You can see the full topic list and assessment details on our [O Level Computer Science page](/o-levels/cambridge/computer-science/), or the [IGCSE Computer Science page](/igcse/cambridge/computer-science/) if your school follows 0478.
 
-## Book a free demo class
+## Book a free trial class
 
-The best way to judge a teacher is to sit in a class. [Book a free demo class](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918), and we will arrange a session that fits your timetable.
+The best way to judge a teacher is to sit in a class. [Book a free trial class](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918), and we will arrange a session that fits your timetable.

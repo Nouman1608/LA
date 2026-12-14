@@ -62,4 +62,4 @@ Our [O Level Physics (5054) classes](/o-levels/cambridge/physics/) are built aro
 
 **Check where you stand in 10 minutes:** our sister site Marlbridge has a [free O Level Physics 5054 diagnostic](https://marlbridge.com/practice/5054/) with worked answers.
 
-**The first class is free.** [Book a demo class](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918) to start revising with a teacher who knows exactly how 5054 is marked.
+**The first class is free.** [Book a free trial class](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918) to start revising with a teacher who knows exactly how 5054 is marked.

@@ -87,9 +87,9 @@ Your child's school or centre handles the formal entry, but you can help by keep
 
 Learners Academy has taught British-curriculum students since 2016 from Bahria Town, Lahore, with live online classes and vetted teachers. Group classes are Rs 24,000 per month per subject at A Level and Rs 19,000 per month at IGCSE and O Level. One-to-one lessons are Rs 4,000 per class (A Level) and Rs 3,500 per class (IGCSE/O Level).
 
-## Book a free demo class
+## Book a free trial class
 
-Want a plan for your subjects between now and 26 April? Book a free demo class and we will walk through the syllabus with you.
+Want a plan for your subjects between now and 26 April? Book a free trial class and we will walk through the syllabus with you.
 
 - Book online: [learnersacademy.com.pk/contact/](https://learnersacademy.com.pk/contact/)
 - WhatsApp: [+92 323 9149918](https://wa.me/923239149918)

@@ -80,4 +80,4 @@ Official Cambridge O Level Biology (5090) past papers and mark schemes are avail
 
 Our O Level Biology classes are built around the current 5090 syllabus, with regular past-paper practice and marking against the official Cambridge scheme rather than generic model answers. Group classes for O Level run at Rs 19,000/month per subject, with 1-to-1 sessions available at Rs 3,500/class for students who want a fully personalised pace — all delivered live online, so you can join from anywhere.
 
-**Book a free demo class** to see how our teachers approach Biology 5090 — [get in touch here](/contact/) or message us on [WhatsApp: +92 323 9149918](https://wa.me/923239149918?text=Hi!%20I'd%20like%20to%20ask%20about%20O%20Level%20Biology%20classes.).
+**Book a free trial class** to see how our teachers approach Biology 5090 — [get in touch here](/contact/) or message us on [WhatsApp: +92 323 9149918](https://wa.me/923239149918?text=Hi!%20I'd%20like%20to%20ask%20about%20O%20Level%20Biology%20classes.).

@@ -84,6 +84,6 @@ Our fees are the same whichever board you choose:
 - **A Level:** group classes Rs 24,000 per month per subject; 1-to-1 classes Rs 4,000 per class
 - **IGCSE / O Level:** group classes Rs 19,000 per month per subject; 1-to-1 classes Rs 3,500 per class
 
-## Book a free demo class
+## Book a free trial class
 
-Not sure which board suits you? Book a free demo class and we will look at your subjects, your school or private-candidate situation and your target series, and help you compare specifications side by side. [Book your free demo class](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918).
+Not sure which board suits you? Book a free trial class and we will look at your subjects, your school or private-candidate situation and your target series, and help you compare specifications side by side. [Book your free trial class](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918).

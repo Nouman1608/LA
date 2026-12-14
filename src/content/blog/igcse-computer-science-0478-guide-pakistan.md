@@ -116,6 +116,6 @@ Learners Academy has been teaching British curriculum students since 2016. We ar
 - **Group classes:** Rs 19,000 per month per subject
 - **One-to-one classes:** Rs 3,500 per class
 
-## Book a free demo class
+## Book a free trial class
 
-Want to see how a Computer Science lesson works before you commit? [Book a free demo class](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918) and we will arrange a session that suits your timetable.
+Want to see how a Computer Science lesson works before you commit? [Book a free trial class](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918) and we will arrange a session that suits your timetable.

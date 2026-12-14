@@ -60,5 +60,5 @@ Enquiries about results open on results day, so for June 2027 AS and A Level tha
 
 Learners Academy teaches Cambridge, Edexcel and AQA A Levels live online from Bahria Town, Lahore, to students in Pakistan, the Gulf and the UK. Group classes are Rs 24,000 per subject per month at A Level, and your first class is free.
 
-- Book a free demo class: [learnersacademy.com.pk/contact/](https://learnersacademy.com.pk/contact/)
+- Book a free trial class: [learnersacademy.com.pk/contact/](https://learnersacademy.com.pk/contact/)
 - WhatsApp: [+92 323 9149918](https://wa.me/923239149918)

@@ -78,7 +78,7 @@ Try this simple test with a recent piece of your child's writing and one unfamil
 
 If most answers are a confident yes, First Language is realistic. If the answers are "mostly", then English as a Second Language is a sensible target, and a strong grade there is worth far more than a weak grade in the harder paper.
 
-A good teacher can run this assessment properly in a single lesson, which is one reason a demo class is useful at this stage.
+A good teacher can run this assessment properly in a single lesson, which is one reason a trial class is useful at this stage.
 
 ## How to prepare for either paper in Pakistan
 
@@ -107,6 +107,6 @@ Learners Academy has been teaching British curriculum students since 2016. We ar
 - **Group classes:** Rs 19,000 per month per subject for IGCSE and O Level
 - **One-to-one classes:** Rs 3,500 per class for IGCSE and O Level
 
-## Book a free demo class
+## Book a free trial class
 
-Not sure whether your child should aim for First or Second Language? Come to a free demo class and let a teacher listen to them read, write and speak. [Book your free demo class](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918). You can also see our [current fees](/pricing/).
+Not sure whether your child should aim for First or Second Language? Come to a free trial class and let a teacher listen to them read, write and speak. [Book your free trial class](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918). You can also see our [current fees](/pricing/).
