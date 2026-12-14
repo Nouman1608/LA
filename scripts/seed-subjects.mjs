@@ -58,7 +58,7 @@ for (const s of subjects) {
     `order: ${s.order}`,
     `seo:`,
     `  title: ${JSON.stringify(`${s.name} Online Classes for ${s.levels.join(' & ')} | Learners Academy`)}`,
-    `  description: ${JSON.stringify(`Live online ${s.name} classes for ${s.levels.join(' and ')} (${s.boards.join(', ')}). Examiner-focused tuition, past papers and progress reports. Book a free ${s.name} demo class.`)}`,
+    `  description: ${JSON.stringify(`Live online ${s.name} classes for ${s.levels.join(' and ')} (${s.boards.join(', ')}). Examiner-focused tuition, past papers and progress reports. Book a free ${s.name} trial class.`)}`,
     '---',
     '',
     `${s.name} ${s.hook.replace(/^reward /, 'rewards ')}. Our live, examiner-focused classes pair clear teaching with constant past-paper practice, so technique becomes second nature.`,

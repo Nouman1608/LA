@@ -105,4 +105,4 @@ One-to-one classes suit students who need to repair specific topics found in a m
 
 ## Book a free trial class
 
-Bring your marked mock paper to a free trial class and we will go through where the marks went and what to work on first. [Book your free demo](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918).
+Bring your marked mock paper to a free trial class and we will go through where the marks went and what to work on first. [Book your free trial class](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918).
