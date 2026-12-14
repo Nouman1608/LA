@@ -44,6 +44,10 @@ const sitekey =
 
     <input type="hidden" name="source" value={source} />
     <input type="hidden" name="redirect" value="/contact/?sent=1" />
+    <!-- Filled in by the page script: which page and campaign the visitor came from -->
+    <input type="hidden" name="page" value="" />
+    <input type="hidden" name="referrer" value="" />
+    <input type="hidden" name="campaign" value="" />
 
     <!-- Honeypot: hidden from users; bots fill it and get rejected. The name must not look
          like anything a browser autofills: "company" was filled, and real enquiries were dropped. -->

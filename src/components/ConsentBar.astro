@@ -29,9 +29,9 @@
         inset-inline: 0;
         bottom: 0;
         z-index: 90;
-        background: #0E2145;
-        border-top: 1px solid #2A3F66;
-        color: #C9D2E0;
+        background: var(--c-footer);
+        border-top: 1px solid var(--c-primary);
+        color: #fff;
         padding: 1.15rem 1.5rem;
     }
     .consent-bar[hidden] { display: none; }
@@ -55,7 +55,7 @@
     .consent-bar__text a {
         color: inherit;
         text-decoration: underline;
-        text-decoration-color: #E3B341;
+        text-decoration-color: var(--c-accent);
         text-underline-offset: 2px;
     }
 
@@ -72,17 +72,17 @@
     }
     .consent-bar__btn--ghost {
         background: transparent;
-        border: 1px solid #3A4A63;
-        color: #C9D2E0;
+        border: 1px solid var(--c-accent-soft);
+        color: #fff;
     }
-    .consent-bar__btn--ghost:hover { background: #16294B; }
+    .consent-bar__btn--ghost:hover { background: var(--c-primary); }
 
     .consent-bar__btn--solid {
-        background: #E3B341;
-        border: 1px solid #E3B341;
-        color: #0E2145;
+        background: #fff;
+        border: 1px solid #fff;
+        color: var(--c-primary-deep);
     }
-    .consent-bar__btn--solid:hover { background: #D4A32F; }
+    .consent-bar__btn--solid:hover { background: var(--c-accent); }
 
     @media (max-width: 640px) {
         .consent-bar__inner { flex-direction: column; align-items: stretch; }

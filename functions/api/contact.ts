@@ -75,6 +75,10 @@ export const onRequestPost: PagesFn = async (context) => {
   const requested = get('redirect');
   const redirectTo = /^\/(?![\/\\])[^\s]*$/.test(requested) ? requested : '/contact/?sent=1';
   const token = get('cf-turnstile-response');
+  // Where the visitor came from (only ever shown in the staff email, always escaped)
+  const page = get('page').slice(0, 300);
+  const referrer = get('referrer').slice(0, 300);
+  const campaign = get('campaign').slice(0, 300);
 
   const redirect = () =>
     new Response(null, { status: 303, headers: { location: redirectTo } });
@@ -116,6 +120,7 @@ export const onRequestPost: PagesFn = async (context) => {
       <p><strong>Phone:</strong> ${escapeHtml(phone)}</p>
       <p><strong>Class/grade:</strong> ${escapeHtml(klass) || '—'}</p>
       <p><strong>Details:</strong><br>${escapeHtml(details).replace(/\n/g, '<br>') || '—'}</p>
+      <p><strong>Came from:</strong> page ${escapeHtml(page) || '—'} · referrer ${escapeHtml(referrer) || 'direct'} · campaign ${escapeHtml(campaign) || '—'}</p>
     `;
     const resp = await fetch('https://api.resend.com/emails', {
       method: 'POST',
