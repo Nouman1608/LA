@@ -112,6 +112,6 @@ Learners Academy has been teaching British curriculum students since 2016 from B
 - **Group classes:** Rs 24,000 per month per subject (A Level)
 - **One-to-one classes:** Rs 4,000 per class (A Level)
 
-## Book a free demo class
+## Book a free trial class
 
-Want to see how our teachers explain double entry, financial statements or costing? Try a free demo class. [Book your free demo class](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918).
+Want to see how our teachers explain double entry, financial statements or costing? Try a free trial class. [Book your free trial class](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918).

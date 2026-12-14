@@ -130,4 +130,4 @@ Since **2016**, Learners Academy has helped Pakistani students prepare for Cambr
 - **Group classes:** Rs 19,000/month per subject (O Level)
 - **1-to-1 classes:** Rs 3,500/class (O Level)
 
-**Book a free demo class** on our [contact page](/contact/) or message us on **WhatsApp at +92 323 9149918**.
+**Book a free trial class** on our [contact page](/contact/) or message us on **WhatsApp at +92 323 9149918**.

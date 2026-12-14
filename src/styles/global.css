@@ -66,6 +66,8 @@ h4 {
   outline: 2px solid var(--c-primary);
   outline-offset: 2px;
   border-radius: 4px;
+  /* A white halo keeps the ring visible on the indigo sections too */
+  box-shadow: 0 0 0 5px #fff;
 }
 
 @media (prefers-reduced-motion: reduce) {

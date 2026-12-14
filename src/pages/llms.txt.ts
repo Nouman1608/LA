@@ -31,7 +31,7 @@ ${site.campuses.map((c) => `- ${c.name}: ${c.address}`).join('\n')}
 - [Past papers](${u('/past-papers/')}): links to each exam board's official past papers, mark schemes and examiner reports
 - [Pakistani expats](${u('/pakistani-expats/')}): online classes for Pakistani families in the Gulf, the UK and beyond
 - [Blog](${u('/blog/')}): exam, subject-choice and results-day guidance
-- [Contact](${u('/contact/')}): book a free demo class
+- [Contact](${u('/contact/')}): book a free trial class
 
 ## Related
 - [Marlbridge](https://marlbridge.com/): our sister site with free syllabus guides, revision notes and 10-minute diagnostics

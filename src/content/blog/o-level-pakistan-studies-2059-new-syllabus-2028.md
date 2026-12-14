@@ -125,4 +125,4 @@ Learners Academy has taught Pakistani students for British curriculum exams sinc
 - **Group classes:** Rs 19,000/month per subject (O Level)
 - **1-to-1 classes:** Rs 3,500/class (O Level)
 
-**Book a free demo class** through our [contact page](/contact/) or message us on **WhatsApp at +92 323 9149918**. Tell us your child's exam year and we will match them with the right teacher.
+**Book a free trial class** through our [contact page](/contact/) or message us on **WhatsApp at +92 323 9149918**. Tell us your child's exam year and we will match them with the right teacher.

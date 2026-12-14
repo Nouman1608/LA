@@ -76,4 +76,4 @@ Our [Cambridge A Level Biology page](/a-levels/cambridge/biology/) has the full 
 
 Group classes for A Level Biology are Rs 24,000/month per subject, and 1-to-1 classes are Rs 4,000/class.
 
-**The first class is free.** [Book a demo class](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918) to see where you stand before the May/June 2027 papers.
+**The first class is free.** [Book a free trial class](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918) to see where you stand before the May/June 2027 papers.

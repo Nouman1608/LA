@@ -4,7 +4,7 @@ interface Props {
   /** Tag identifying which page/section the lead came from. */
   source?: string;
 }
-const { heading = 'Book your demo', source = 'homepage' } = Astro.props;
+const { heading = 'Book your free trial class', source = 'homepage' } = Astro.props;
 
 // Cloudflare Turnstile sitekey. Falls back to the public test key so the form
 // renders in dev/preview before real keys are set in the Pages dashboard.
@@ -29,7 +29,7 @@ const sitekey =
     <div class="thanks__check" aria-hidden="true">✓</div>
     <h3 class="thanks__title">Thank you!</h3>
     <p class="thanks__body">
-      We've received your request and will respond shortly to schedule your free demo class.
+      We've received your request and will respond shortly to schedule your free trial class.
     </p>
   </div>
 
@@ -44,6 +44,10 @@ const sitekey =
 
     <input type="hidden" name="source" value={source} />
     <input type="hidden" name="redirect" value="/contact/?sent=1" />
+    <!-- Filled in by the page script: which page and campaign the visitor came from -->
+    <input type="hidden" name="page" value="" />
+    <input type="hidden" name="referrer" value="" />
+    <input type="hidden" name="campaign" value="" />
 
     <!-- Honeypot: hidden from users; bots fill it and get rejected. The name must not look
          like anything a browser autofills: "company" was filled, and real enquiries were dropped. -->

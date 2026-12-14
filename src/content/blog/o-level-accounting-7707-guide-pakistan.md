@@ -134,4 +134,4 @@ For O Level Accounting we offer:
 - **Group classes:** Rs 19,000 per month per subject
 - **1-to-1 classes:** Rs 3,500 per class
 
-Not sure which option suits your child? **Book a free demo class** through our [contact page](/contact/) or message us on WhatsApp at **+92 323 9149918**. We will talk through your child's current level, the new 7707 syllabus and a plan to get them exam-ready.
+Not sure which option suits your child? **Book a free trial class** through our [contact page](/contact/) or message us on WhatsApp at **+92 323 9149918**. We will talk through your child's current level, the new 7707 syllabus and a plan to get them exam-ready.

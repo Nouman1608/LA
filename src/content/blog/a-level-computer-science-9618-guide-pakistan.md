@@ -134,4 +134,4 @@ For A Level Computer Science we offer:
 
 1-to-1 sessions are especially useful for Paper 4 practice, where a teacher can review your child's code line by line.
 
-**Book a free demo class** through our [contact page](/contact/) or message us on WhatsApp at **+92 323 9149918**. We will look at where your child is now and suggest a plan for AS and A Level.
+**Book a free trial class** through our [contact page](/contact/) or message us on WhatsApp at **+92 323 9149918**. We will look at where your child is now and suggest a plan for AS and A Level.

@@ -115,6 +115,6 @@ Learners Academy has been teaching British curriculum students since 2016 from B
 - **Group classes:** Rs 19,000 per month per subject (IGCSE and O Level)
 - **One-to-one classes:** Rs 3,500 per class (IGCSE and O Level)
 
-## Book a free demo class
+## Book a free trial class
 
-Not sure whether your child's Economics notes match the new syllabus? Come to a free demo class and a teacher will check where they stand. [Book your free demo class](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918).
+Not sure whether your child's Economics notes match the new syllabus? Come to a free trial class and a teacher will check where they stand. [Book your free trial class](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918).

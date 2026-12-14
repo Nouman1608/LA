@@ -22,7 +22,7 @@
 
   /* Text */
   --c-text: #586189;           /* body */
-  --c-muted: #8a93b5;          /* muted labels */
+  --c-muted: #5f6a92;          /* muted labels (4.7:1 on the page background) */
   --c-on-primary: #ffffff;
   --c-on-primary-soft: rgba(255, 255, 255, 0.78);
   --c-on-primary-faint: rgba(255, 255, 255, 0.62);

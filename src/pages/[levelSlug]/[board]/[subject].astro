@@ -82,7 +82,7 @@ const defaultFaqs = [
   },
   {
     q: 'How do we start?',
-    a: `Book a free demo class for ${data.level} ${data.subjectName}. Your child meets the teacher and sits a real lesson before you commit — message us on WhatsApp or use the contact form.`,
+    a: `Book a free trial class for ${data.level} ${data.subjectName}. Your child meets the teacher and sits a real lesson before you commit — message us on WhatsApp or use the contact form.`,
   },
 ];
 const faqs = data.faqs ?? defaultFaqs;
@@ -142,9 +142,24 @@ const sameSubject = allBoards
 /* Subject hub (/subjects/<slug>/) — only linked when that hub page exists. */
 const subjectHubs = await getCollection('subjects', ({ data: d }) => !d.draft);
 const hasSubjectHub = subjectHubs.some((h) => h.id === subjectHub);
+
+// Our own exam guides for this syllabus: any blog post with the syllabus code in its address
+const codes = data.syllabusCode.split('/').map((c) => c.trim());
+const guides = (await getCollection('blog', ({ data: d }) => !d.draft)).filter((post) =>
+  codes.some((code) => post.id.includes(`-${code.toLowerCase()}-`)),
+);
+
+// Lead with the syllabus code in the page title ("Physics IGCSE Cambridge 0625 Online Tuition…"),
+// which is what students search for. Left alone when the code is already there or the
+// board name is not in the title.
+const [titleMain, ...titleRest] = data.seo.title.split(' | ');
+const seoTitle =
+  titleMain.includes(data.syllabusCode) || !titleMain.includes(data.boardName)
+    ? data.seo.title
+    : [titleMain.replace(data.boardName, `${data.boardName} ${data.syllabusCode}`), ...titleRest].join(' | ');
 ---
 
-<BaseLayout title={data.seo.title} description={data.seo.description} canonical={canonical}>
+<BaseLayout title={seoTitle} description={data.seo.description} canonical={canonical}>
   <JsonLd data={breadcrumbJsonLd} />
   <JsonLd data={courseJsonLd} />
 
@@ -165,7 +180,7 @@ const hasSubjectHub = subjectHubs.some((h) => h.id === subjectHub);
         <h1 class="bhero__title">{data.title}</h1>
         <p class="bhero__sub">{data.subcopy}</p>
         <div class="bhero__cta">
-          <Button href={trialHref} variant="white" size="lg">Book a free demo class</Button>
+          <Button href={trialHref} variant="white" size="lg">Book a free trial class</Button>
           <Button href="#syllabus" variant="outline" size="lg">View syllabus</Button>
         </div>
       </div>
@@ -238,11 +253,11 @@ const hasSubjectHub = subjectHubs.some((h) => h.id === subjectHub);
               specifications, so check the code on your statement of entry.
             </p>
           )}
-          {data.syllabusCode === '9866' && (
+          {guides.map((post) => (
             <p class="glance__mb">
-              <a href="/blog/a-level-urdu-9866-new-syllabus-2027-pakistan/">Read our Cambridge A Level Urdu 9866 syllabus guide for 2027.</a>
+              <a href={`/blog/${post.id}/`}>Read our guide: {post.data.title}</a>
             </p>
-          )}
+          ))}
           {data.syllabusCode === '9MA0' && (
             <p class="glance__mb">
               <a href="https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/mathematics-2017.html">Pearson UK A Level Maths specification</a>
@@ -297,7 +312,7 @@ const hasSubjectHub = subjectHubs.some((h) => h.id === subjectHub);
       <div class="container container--narrow cta__inner">
         <h2 class="cta__title">Ready to get started with {data.subjectName}?</h2>
         <p class="cta__sub">Your first class is free — no commitment, instant response.</p>
-        <Button href={trialHref} variant="white" size="lg">Book a free demo class</Button>
+        <Button href={trialHref} variant="white" size="lg">Book a free trial class</Button>
       </div>
     </section>
 

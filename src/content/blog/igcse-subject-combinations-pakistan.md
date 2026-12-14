@@ -86,4 +86,4 @@ A combination that looks impressive on paper but overwhelms the student usually 
 
 Since 2016, Learners Academy has taught Cambridge, Edexcel and AQA students across [IGCSE Biology (0610)](/igcse/cambridge/biology/), [IGCSE Physics (0625)](/igcse/cambridge/physics/), Computer Science and every major IGCSE subject from our base in Bahria Town, Lahore — live online classes with vetted teachers who see every year where subject choices lead. Group classes are Rs 19,000/month per subject, or Rs 3,500/class for 1-to-1 sessions, so families can mix group learning for stronger subjects with individual support where one subject needs more attention.
 
-**The first class is free.** [Book a demo class](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918) to talk through subject choices before your child's timetable is locked in.
+**The first class is free.** [Book a free trial class](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918) to talk through subject choices before your child's timetable is locked in.

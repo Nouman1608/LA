@@ -38,6 +38,6 @@ If you are retaking a subject, have your previous candidate number, centre numbe
 
 ## Retaking a subject?
 
-Read our guides on [retakes and resits](/november-2026-retakes/) and on [remarking, access to scripts and retakes](/blog/cambridge-remarking-access-to-scripts-retakes-pakistan/). If you want a structured plan to 26 April, [book a free demo class](/contact/) and we will assess where you stand, subject by subject.
+Read our guides on [retakes and resits](/november-2026-retakes/) and on [remarking, access to scripts and retakes](/blog/cambridge-remarking-access-to-scripts-retakes-pakistan/). If you want a structured plan to 26 April, [book a free trial class](/contact/) and we will assess where you stand, subject by subject.
 
 *Deadlines checked against [British Council Pakistan](https://www.britishcouncil.pk/exam/school/register) on 11 December 2026. Always confirm the dates and fees on the British Council site before paying.*

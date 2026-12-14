@@ -74,4 +74,4 @@ This is where structured teaching makes the difference between repeating the exa
 
 Whatever 11 or 18 August brings, you have options — a remark if the grade looks wrong, a November retake if it needs improving, and a clear runway into the next stage if it does not. The only real mistake is sitting on a disappointing result until the deadlines pass.
 
-**Thinking about a November retake or planning your next academic year? Book a free demo class with Learners Academy** — meet the teacher, see how our live online classes work, and get an honest assessment of what is achievable before the October/November session. [Book your free demo class here](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918).
+**Thinking about a November retake or planning your next academic year? Book a free trial class with Learners Academy** — meet the teacher, see how our live online classes work, and get an honest assessment of what is achievable before the October/November session. [Book your free trial class here](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918).

@@ -67,4 +67,4 @@ This is where a structured class helps, especially in a tight retake window. At 
 
 **Short on time to diagnose?** Marlbridge, our sister site, has [free 10-minute diagnostics](https://marlbridge.com/diagnostics/) for 19 Cambridge and Edexcel syllabuses: a few exam-style questions with worked answers that show which topics to practise first.
 
-**Want your past-paper practice reviewed by a teacher who knows exactly what your board is looking for? Book a free demo class with Learners Academy.** [Book your free demo class here](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918).
+**Want your past-paper practice reviewed by a teacher who knows exactly what your board is looking for? Book a free trial class with Learners Academy.** [Book your free trial class here](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918).

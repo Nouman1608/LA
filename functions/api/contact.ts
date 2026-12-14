@@ -71,8 +71,14 @@ export const onRequestPost: PagesFn = async (context) => {
   const klass = get('class');
   const details = get('details');
   const source = get('source') || 'website';
-  const redirectTo = get('redirect') || '/contact/?sent=1';
+  // A hidden field the visitor can change: only ever a path on this site, never another address
+  const requested = get('redirect');
+  const redirectTo = /^\/(?![\/\\])[^\s]*$/.test(requested) ? requested : '/contact/?sent=1';
   const token = get('cf-turnstile-response');
+  // Where the visitor came from (only ever shown in the staff email, always escaped)
+  const page = get('page').slice(0, 300);
+  const referrer = get('referrer').slice(0, 300);
+  const campaign = get('campaign').slice(0, 300);
 
   const redirect = () =>
     new Response(null, { status: 303, headers: { location: redirectTo } });
@@ -114,6 +120,7 @@ export const onRequestPost: PagesFn = async (context) => {
       <p><strong>Phone:</strong> ${escapeHtml(phone)}</p>
       <p><strong>Class/grade:</strong> ${escapeHtml(klass) || '—'}</p>
       <p><strong>Details:</strong><br>${escapeHtml(details).replace(/\n/g, '<br>') || '—'}</p>
+      <p><strong>Came from:</strong> page ${escapeHtml(page) || '—'} · referrer ${escapeHtml(referrer) || 'direct'} · campaign ${escapeHtml(campaign) || '—'}</p>
     `;
     const resp = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -134,10 +141,11 @@ export const onRequestPost: PagesFn = async (context) => {
     });
     await toPortal(!resp.ok);
     if (!resp.ok) {
-      const msg = await resp.text();
+      // The mail provider's own error text is for the log, not the visitor
+      console.error('contact email failed', resp.status);
       return wantsJson
         ? json({ ok: false, error: 'Could not send. Please WhatsApp or call us.' }, 502)
-        : new Response(`Email failed: ${msg}`, { status: 502 });
+        : new Response('Sorry, we could not send your request. Please WhatsApp or call us.', { status: 502 });
     }
   } else {
     return wantsJson

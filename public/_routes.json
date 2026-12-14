@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": [
+    "/_astro/*",
+    "/teachers/*",
+    "/og/*",
+    "/favicon.svg",
+    "/apple-touch-icon.png",
+    "/logo-indigo.png",
+    "/logo-white.png",
+    "/robots.txt",
+    "/site.webmanifest",
+    "/BingSiteAuth.xml"
+  ]
+}

@@ -10,7 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "node --experimental-strip-types --test scripts/test-portal-intake.mjs",
+    "test": "node --experimental-strip-types --test scripts/test-portal-intake.mjs && node --experimental-strip-types scripts/check-prices.mjs",
     "astro": "astro"
   },
   "dependencies": {

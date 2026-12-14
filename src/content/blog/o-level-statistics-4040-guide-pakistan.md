@@ -118,6 +118,6 @@ Learners Academy has taught Cambridge, Edexcel and AQA students from Bahria Town
 
 See the full course outline on our [Cambridge O Level Statistics page](/o-levels/cambridge/statistics/), or look at [Cambridge O Level Mathematics](/o-levels/cambridge/mathematics/) if you plan to take both.
 
-## Book a free demo class
+## Book a free trial class
 
-Planning to sit O Level Statistics in November 2027? Start now, while the exam is still far off. **[Book a free demo class](/contact/)** or message us on **[WhatsApp: +92 323 9149918](https://wa.me/923239149918)**, and we will help you plan your Statistics timeline around your other O Levels.
+Planning to sit O Level Statistics in November 2027? Start now, while the exam is still far off. **[Book a free trial class](/contact/)** or message us on **[WhatsApp: +92 323 9149918](https://wa.me/923239149918)**, and we will help you plan your Statistics timeline around your other O Levels.
