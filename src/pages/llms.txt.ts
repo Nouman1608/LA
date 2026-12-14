@@ -18,7 +18,10 @@ export const GET: APIRoute = async () => {
 
   const body = `# ${site.name}
 
-> ${site.tagline}. Live online IGCSE, O Level and A Level classes (exam boards: ${boardList}), taught from ${site.location} since ${site.founded}. First class free. WhatsApp ${site.contact.phone}.
+> ${site.tagline}. Live online IGCSE, O Level and A Level classes (exam boards: ${boardList}), taught from ${site.location} since ${site.founded}. For families in Pakistan and Pakistani families abroad. Class recordings are included. First class free. WhatsApp ${site.contact.phone}.
+
+## Campuses in Lahore
+${site.campuses.map((c) => `- ${c.name}: ${c.address}`).join('\n')}
 
 ## Key pages
 - [Subjects](${u('/subjects/')}): ${subjects.length} subjects, each with its board and level class pages (${boardPages.length} in total)
@@ -26,7 +29,7 @@ export const GET: APIRoute = async () => {
 - [Teachers](${u('/teachers/')}): named teachers, with their schools and teaching experience
 - [Results](${u('/results/')}): students' grades and Google reviews
 - [Past papers](${u('/past-papers/')}): links to each exam board's official past papers, mark schemes and examiner reports
-- [Pakistani expats](${u('/pakistani-expats/')}): online classes for families in the Gulf and the UK
+- [Pakistani expats](${u('/pakistani-expats/')}): online classes for Pakistani families in the Gulf, the UK and beyond
 - [Blog](${u('/blog/')}): exam, subject-choice and results-day guidance
 - [Contact](${u('/contact/')}): book a free demo class
 

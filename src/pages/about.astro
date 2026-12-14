@@ -15,9 +15,32 @@ const description =
     eyebrow="About us"
     crumb="About"
     title="A Lahore academy, teaching the world online since 2016."
-    sub="We bring examiner-aware teachers and a real virtual classroom to IGCSE and A Level students wherever they are."
+    sub="We bring examiner-aware teachers and a real virtual classroom to IGCSE and A Level students in Pakistan, and to Pakistani families abroad."
   />
   <AboutWhyUs />
   <Team />
+  <section class="campuses">
+    <div class="container container--narrow">
+      <h2 class="campuses__h2">Our campuses in Lahore</h2>
+      {site.campuses.map((c) => <p class="campuses__item"><strong>{c.name}:</strong> {c.address}</p>)}
+    </div>
+  </section>
   <CtaBand title="Ready to see a class for yourself?" />
 </HomeLayout>
+
+<style>
+  .campuses {
+    background: var(--c-bg);
+    padding-block: var(--section-y);
+  }
+  .campuses__h2 {
+    margin: 0 0 16px;
+    font-size: clamp(22px, 2.4vw, 28px);
+    color: var(--c-primary-ink);
+  }
+  .campuses__item {
+    margin: 0 0 8px;
+    line-height: 1.65;
+    color: var(--c-text);
+  }
+</style>

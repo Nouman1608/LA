@@ -43,6 +43,12 @@ export function educationalOrganization(opts?: {
       postalCode: site.address.postalCode,
       addressCountry: site.address.country,
     },
+    // Both campuses. `address` and `geo` describe the Bahria Town one.
+    location: site.campuses.map((c) => ({
+      '@type': 'Place',
+      name: `${site.name}, ${c.name}`,
+      address: c.address,
+    })),
     geo: {
       '@type': 'GeoCoordinates',
       latitude: site.geo.lat,
