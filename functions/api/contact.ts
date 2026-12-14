@@ -7,6 +7,7 @@
  *   2. drop bots via the honeypot field
  *   3. verify the Cloudflare Turnstile token
  *   4. email the lead via Resend
+ *      then copy it to the school portal's admissions list (../_lib/portal-intake.ts)
  *   5. respond with JSON (fetch) or a 303 redirect (no-JS fallback)
  *
  * Required environment variables (set in the Pages dashboard):
@@ -14,16 +15,21 @@
  *   RESEND_API_KEY    - Resend API key
  *   CONTACT_TO        - destination inbox, e.g. nouman.ahmed@learnersacademy.pk
  *   CONTACT_FROM      - verified sender, e.g. "Learners Academy <web@learnersacademy.com.pk>"
+ * Optional (nothing is sent to the portal without both):
+ *   PORTAL_INTAKE_URL    - the portal's intake address
+ *   PORTAL_INTAKE_SECRET - shared with the portal
  */
 
-interface Env {
+import { laIntakeBody, newEnquiryId, sendToPortal, type IntakeEnv } from '../_lib/portal-intake.ts';
+
+interface Env extends IntakeEnv {
   TURNSTILE_SECRET: string;
   RESEND_API_KEY: string;
   CONTACT_TO: string;
   CONTACT_FROM: string;
 }
 
-type PagesFn = (ctx: { request: Request; env: Env }) => Promise<Response>;
+type PagesFn = (ctx: { request: Request; env: Env; waitUntil?: (work: Promise<unknown>) => void }) => Promise<Response>;
 
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), {
@@ -52,7 +58,8 @@ async function verifyTurnstile(token: string, secret: string, ip: string | null)
   return data.success === true;
 }
 
-export const onRequestPost: PagesFn = async ({ request, env }) => {
+export const onRequestPost: PagesFn = async (context) => {
+  const { request, env } = context;
   const wantsJson = (request.headers.get('accept') ?? '').includes('application/json');
   const form = await request.formData();
 
@@ -90,6 +97,14 @@ export const onRequestPost: PagesFn = async ({ request, env }) => {
       : redirectFail();
   }
 
+  // The same enquiry to the portal's admissions list, after the staff email, whether or not that
+  // email went. The visitor never waits for it (waitUntil) and never sees it fail.
+  const toPortal = async (emailFailed: boolean) => {
+    const sending = sendToPortal(env, laIntakeBody({ name, phone, email, klass, details, source }, newEnquiryId(), emailFailed));
+    if (context.waitUntil) context.waitUntil(sending);
+    else await sending;
+  };
+
   // 4) Email via Resend.
   if (env.RESEND_API_KEY && env.CONTACT_TO && env.CONTACT_FROM) {
     const html = `
@@ -113,7 +128,11 @@ export const onRequestPost: PagesFn = async ({ request, env }) => {
         subject: `Trial request — ${name}`,
         html,
       }),
+    }).catch(async (error: unknown) => {
+      await toPortal(true);
+      throw error;
     });
+    await toPortal(!resp.ok);
     if (!resp.ok) {
       const msg = await resp.text();
       return wantsJson
