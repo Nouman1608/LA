@@ -74,3 +74,22 @@ test('a failed staff email still reaches the portal, and says so', async () => {
   assert.equal(result.status, 502);
   assert.equal(JSON.parse(result.calls[1].init.body).emailFailed, true);
 });
+
+test('without JavaScript, only a path on this site is a redirect target, and a failure shows no provider text', async () => {
+  const post = async (redirect, resendStatus = 200) => {
+    const data = new FormData();
+    for (const [k, v] of Object.entries({ name: 'A', phone: '1', class: 'O Level', details: 'x', redirect })) data.set(k, v);
+    const request = new Request('https://learnersacademy.com.pk/api/contact', { method: 'POST', body: data });
+    let response;
+    await withFetch(() => new Response('PROVIDER SECRET DETAIL', { status: resendStatus }), async () => {
+      response = await onRequestPost({ request, env: { RESEND_API_KEY: 'k', CONTACT_TO: 'o@example.test', CONTACT_FROM: 'w@example.test' } });
+    });
+    return response;
+  };
+  assert.equal((await post('/thanks/')).headers.get('location'), '/thanks/');
+  for (const bad of ['https://evil.example', '//evil.example', '/\\evil.example', 'javascript:alert(1)'])
+    assert.equal((await post(bad)).headers.get('location'), '/contact/?sent=1', bad);
+  const failed = await post('', 500);
+  assert.equal(failed.status, 502);
+  assert.doesNotMatch(await failed.text(), /PROVIDER/);
+});
