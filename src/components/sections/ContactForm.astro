@@ -45,9 +45,10 @@ const sitekey =
     <input type="hidden" name="source" value={source} />
     <input type="hidden" name="redirect" value="/contact/?sent=1" />
 
-    <!-- Honeypot: hidden from users; bots fill it and get rejected. -->
+    <!-- Honeypot: hidden from users; bots fill it and get rejected. The name must not look
+         like anything a browser autofills: "company" was filled, and real enquiries were dropped. -->
     <div class="hp" aria-hidden="true">
-      <label>Leave this field empty<input type="text" name="company" tabindex="-1" autocomplete="off" /></label>
+      <label>Leave this field empty<input type="text" name="hp_check" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-form-type="other" /></label>
     </div>
 
     <div class="leadform__fields">
@@ -95,8 +96,8 @@ const sitekey =
   .leadform__note {
     margin: -12px 0 14px;
     font-size: 13px;
-    font-weight: 400;
-    color: var(--c-text);
+    font-weight: 600;
+    color: #dc2626;
   }
   .leadform__title {
     margin: 0 0 6px;

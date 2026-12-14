@@ -53,12 +53,6 @@ if (form) {
   };
 
   form.addEventListener('submit', async (e) => {
-    // Honeypot tripped → silently accept without sending.
-    if ((form.elements.namedItem('company') as HTMLInputElement)?.value) {
-      e.preventDefault();
-      return;
-    }
-
     if (!form.checkValidity()) {
       return; // let the browser show native validation
     }
@@ -90,6 +84,8 @@ if (form) {
       }
     } catch {
       showError('Sorry — something went wrong. Please WhatsApp or call us instead.');
+      // The anti-bot token works once; get a new one so the visitor can try again.
+      (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
       if (submit) {
         submit.disabled = false;
         submit.textContent = 'Request free trial class';
