@@ -1,0 +1,97 @@
+/**
+ * A copy of each accepted enquiry goes to the school's portal, where it appears in the admissions
+ * list. Server to server, after the staff email, never in the visitor's way. Does nothing until
+ * PORTAL_INTAKE_URL and PORTAL_INTAKE_SECRET are set. No onRequest export: not a page route.
+ */
+const SITE = 'la';
+
+export interface IntakeEnv {
+  /** The portal's intake address, e.g. https://.../api/intake/leads */
+  PORTAL_INTAKE_URL?: string;
+  /** Shared with the portal, at least 32 characters. Never in the repository. */
+  PORTAL_INTAKE_SECRET?: string;
+}
+
+export interface IntakeBody {
+  enquiryId: string;
+  site: typeof SITE;
+  [field: string]: unknown;
+}
+
+const clip = (value: string | undefined, max: number): string | undefined => (value ? value.slice(0, max) : undefined);
+
+const base64url = (bytes: Uint8Array): string => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+
+/** A 60-second HS256 pass for one enquiry, checked by the portal (backend/src/utils/leadIntake.ts there) */
+export async function signIntakePass(secret: string, enquiryId: string, nowSeconds: number): Promise<string> {
+  const encode = (part: unknown) => base64url(new TextEncoder().encode(JSON.stringify(part)));
+  const unsigned = `${encode({ alg: 'HS256', typ: 'JWT' })}.${encode({ iss: `web-${SITE}`, aud: 'lead-intake', jti: enquiryId, iat: nowSeconds, exp: nowSeconds + 60 })}`;
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const signature = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(unsigned));
+  return `${unsigned}.${base64url(new Uint8Array(signature))}`;
+}
+
+/** Off until both settings exist */
+export function intakeSettings(env: IntakeEnv): { url: string; secret: string } | null {
+  const url = env.PORTAL_INTAKE_URL?.trim() ?? '';
+  const secret = env.PORTAL_INTAKE_SECRET?.trim() ?? '';
+  return url.startsWith('https://') && secret.length >= 32 ? { url, secret } : null;
+}
+
+/**
+ * Sends one enquiry to the portal, with one more try if the portal is slow or down. It never
+ * throws: the staff email is the fallback, so a failure is only logged (no personal data).
+ */
+export async function sendToPortal(env: IntakeEnv, body: IntakeBody, timeoutMs = 4000): Promise<void> {
+  const settings = intakeSettings(env);
+  if (!settings) return;
+  let failure = '';
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const pass = await signIntakePass(settings.secret, body.enquiryId, Math.floor(Date.now() / 1000));
+      const response = await fetch(settings.url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-intake-pass': pass },
+        body: JSON.stringify(body),
+        // A redirect would take the family's details somewhere else
+        redirect: 'manual',
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+      if (response.ok) return;
+      failure = `status ${response.status}`;
+      // Refused (bad secret, bad data, too many): asking again would get the same answer
+      if (response.status < 500) break;
+    } catch (error) {
+      failure = String((error as Error)?.name ?? 'error');
+    }
+  }
+  console.error('portal intake failed', body.enquiryId, failure);
+}
+
+// The same alphabet as marlbridge.com's references: no 0/O/1/I
+const ID_ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+export function newEnquiryId(now = new Date()): string {
+  const tail = [...crypto.getRandomValues(new Uint8Array(6))].map((b) => ID_ALPHABET[b % ID_ALPHABET.length]).join('');
+  return `LA-${now.toISOString().slice(2, 10).replace(/-/g, '')}-${tail}`;
+}
+
+export interface LaEnquiry { name: string; phone: string; email: string; klass: string; details: string; source: string }
+
+/** The form's fields as the portal's intake expects them */
+export function laIntakeBody(form: LaEnquiry, enquiryId: string, emailFailed: boolean, now = new Date()): IntakeBody {
+  return {
+    enquiryId,
+    site: SITE,
+    kind: 'trial',
+    submittedAt: now.toISOString(),
+    name: clip(form.name, 200),
+    phone: clip(form.phone, 40),
+    phoneCodeMissing: !/^\s*(\+|00)/.test(form.phone),
+    email: clip(form.email, 255),
+    level: clip(form.klass, 200),
+    message: clip(form.details, 5000),
+    emailFailed: emailFailed || undefined,
+    // `source` is a hidden field a visitor could change: keep it to the portal's characters
+    source: { page: form.source.toLowerCase().replace(/[^a-z0-9/_-]/g, '').slice(0, 40) || 'website' },
+  };
+}

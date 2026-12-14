@@ -88,6 +88,8 @@ git push -u origin main
    | `RESEND_API_KEY` | Resend API key |
    | `CONTACT_TO` | `nouman.ahmed@learnersacademy.pk` |
    | `CONTACT_FROM` | `Learners Academy <web@learnersacademy.com.pk>` |
+   | `PORTAL_INTAKE_URL` | `https://portal.learnersacademy.com.pk/api/intake/leads` (optional) |
+   | `PORTAL_INTAKE_SECRET` | Secret shared with the portal's `LEAD_INTAKE_SECRET_LA` (optional, 32+ characters; add as a Secret) |
 
 4. **Save and Deploy.** You get a preview URL like `https://learners-academy.pages.dev`.
    The `functions/api/contact.ts` Pages Function deploys automatically.
@@ -240,6 +242,8 @@ breadcrumb schema, and `public/_redirects` 301s each old root URL (`/<slug>/`) t
 | `RESEND_API_KEY` | Function | Send lead emails |
 | `CONTACT_TO` | Function | Destination inbox |
 | `CONTACT_FROM` | Function | Verified Resend sender |
+| `PORTAL_INTAKE_URL` | Function | Where a copy of each enquiry goes (the portal's admissions list) |
+| `PORTAL_INTAKE_SECRET` | Function | Signs that copy. Without both, nothing is sent to the portal |
 
 ## Appendix C — Useful commands
 
