@@ -65,6 +65,25 @@ const { title, description, canonical, ogImage, ogType, noindex } = Astro.props;
                 loaded = true;
                 gtag('js', new Date());
                 gtag('config', GA_ID, { anonymize_ip: true });
+                // First page of this visit, for the enquiry email (src/scripts/contact-form.ts).
+                // This tab only, and only where analytics is allowed; "Reject" removes it (ConsentBar).
+                try {
+                    if (!sessionStorage.getItem('la_visit')) {
+                        var q = new URLSearchParams(location.search), via = [];
+                        ['source', 'medium', 'campaign'].forEach(function (k) {
+                            var v = q.get('utm_' + k);
+                            if (v) via.push(k + ': ' + v.slice(0, 60));
+                        });
+                        if (q.get('gclid')) via.push('Google ad click');
+                        if (q.get('fbclid')) via.push('Facebook or Instagram click');
+                        var ref = document.referrer;
+                        sessionStorage.setItem('la_visit', JSON.stringify({
+                            page: location.pathname.slice(0, 150),
+                            ref: ref && ref.indexOf(location.origin) !== 0 ? ref.slice(0, 120) : '',
+                            via: via.join(', ')
+                        }));
+                    }
+                } catch (e) {}
                 var s = document.createElement('script');
                 s.async = true;
                 s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
@@ -75,6 +94,22 @@ const { title, description, canonical, ogImage, ogType, noindex } = Astro.props;
             if (stored === 'granted' || (stored !== 'denied' && implied)) {
                 window.__laLoadAnalytics();
             }
+            // Count clicks on WhatsApp, phone and email links: how families reach us besides the form.
+            // Sent to Google Analytics only where it is running; no personal details are included.
+            document.addEventListener('click', function (e) {
+                var a = e.target && e.target.closest && e.target.closest('a[href]');
+                if (!a) return;
+                var href = a.getAttribute('href') || '';
+                var method = /^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(href) ? 'whatsapp'
+                    : href.indexOf('tel:') === 0 ? 'phone'
+                    : href.indexOf('mailto:') === 0 ? 'email' : '';
+                if (!method) return;
+                var placement = a.closest('.wa-fab') ? 'floating button'
+                    : a.closest('.topbar') ? 'top bar'
+                    : a.closest('header') ? 'header'
+                    : a.closest('footer') ? 'footer' : 'page';
+                gtag('event', 'contact_click', { method: method, placement: placement });
+            });
         })();
     </script>
   </head>

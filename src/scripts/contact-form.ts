@@ -3,6 +3,8 @@
  * Without JS the form natively POSTs to /api/contact, which redirects to
  * /contact/?sent=1. With JS we submit via fetch and swap in the success panel.
  */
+import { whatsappLink } from '../data/site';
+
 const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
 
 /**
@@ -32,6 +34,25 @@ if (form) {
   if (!grade.value) grade.value = (params.get('level') ?? '').slice(0, 80);
   if (!details.value) details.value = (params.get('course') ?? '').slice(0, 240);
 
+  // Where the enquiry came from, for the staff email: this page, the page before it and, where
+  // analytics is allowed, the first page of the visit (recorded in BaseLayout.astro).
+  const setHidden = (name: string, value: string) => {
+    const input = form.elements.namedItem(name);
+    if (input instanceof HTMLInputElement) input.value = value.slice(0, 300);
+  };
+  setHidden('page', window.location.pathname + window.location.search);
+  const before = document.referrer;
+  setHidden('from', before.startsWith(window.location.origin) ? before.slice(window.location.origin.length) : before);
+  try {
+    const visit = JSON.parse(sessionStorage.getItem('la_visit') ?? 'null') as { page?: string; ref?: string; via?: string } | null;
+    if (visit) {
+      setHidden('landing', `${visit.page ?? ''}${visit.ref ? ` (arrived from ${visit.ref})` : ''}`);
+      setHidden('campaign', visit.via ?? '');
+    }
+  } catch {
+    /* storage blocked: the enquiry is sent without it */
+  }
+
   const submit = form.querySelector<HTMLButtonElement>('[data-form-submit]');
   const errorEl = form.querySelector<HTMLElement>('[data-form-error]');
   const successEl = document.querySelector<HTMLElement>('[data-form-success]');
@@ -46,10 +67,25 @@ if (form) {
     successEl.hidden = false;
   }
 
-  const showError = (msg: string) => {
+  const showError = (msg: string, whatsappHref: string) => {
     if (!errorEl) return;
-    errorEl.textContent = msg;
+    errorEl.textContent = `${msg} `;
+    const link = document.createElement('a');
+    link.href = whatsappHref;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = 'Send it on WhatsApp instead';
+    errorEl.append(link, '.');
     errorEl.hidden = false;
+  };
+
+  // What the visitor typed, as a WhatsApp message, so a failed send costs them no retyping.
+  const typedAsWhatsApp = () => {
+    const typed = (name: string) =>
+      (form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement | null)?.value.trim() ?? '';
+    return whatsappLink(
+      `Hi! I'd like to book a free trial class.\nName: ${typed('name')}\nClass: ${typed('class')}\nSubjects / details: ${typed('details')}`,
+    );
   };
 
   form.addEventListener('submit', async (e) => {
@@ -83,7 +119,7 @@ if (form) {
         successEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
     } catch {
-      showError('Sorry — something went wrong. Please WhatsApp or call us instead.');
+      showError('Sorry — that did not send.', typedAsWhatsApp());
       // The anti-bot token works once; get a new one so the visitor can try again.
       (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
       if (submit) {

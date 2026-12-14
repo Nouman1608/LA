@@ -44,6 +44,11 @@ const sitekey =
 
     <input type="hidden" name="source" value={source} />
     <input type="hidden" name="redirect" value="/contact/?sent=1" />
+    <!-- Where the enquiry came from: filled in by contact-form.ts, shown to staff in the email. -->
+    <input type="hidden" name="page" />
+    <input type="hidden" name="from" />
+    <input type="hidden" name="landing" />
+    <input type="hidden" name="campaign" />
 
     <!-- Honeypot: hidden from users; bots fill it and get rejected. The name must not look
          like anything a browser autofills: "company" was filled, and real enquiries were dropped. -->
@@ -171,6 +176,11 @@ const sitekey =
     margin: 0;
     color: #b4232a;
     font-size: 14px;
+  }
+  /* The "send it on WhatsApp" link is added by the script, so it carries no scoped class. */
+  .leadform__error :global(a) {
+    font-weight: 700;
+    text-decoration: underline;
   }
   .hp {
     position: absolute;

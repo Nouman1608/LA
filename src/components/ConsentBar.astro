@@ -153,6 +153,8 @@
                 window.gtag('consent', 'update', { analytics_storage: 'denied' });
                 clearGaCookies();
             }
+            // The enquiry form's note of the visit's first page is kept only where analytics is allowed.
+            if (!granted) { try { sessionStorage.removeItem('la_visit'); } catch (e) {} }
             applyZaraz(granted);
             bar.hidden = true;
         }
