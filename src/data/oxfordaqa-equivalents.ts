@@ -14,6 +14,9 @@ export const oxfordAqaEquivalent: Record<string, string> = {
   // AS and A Level
   '7127': '9615',
   '7132': '9625',
+  // AQA's list still names 7131/7132 for Business. 7138 (first taught September 2026) is the
+  // replacement for 7132, so it is mapped to the same OxfordAQA code at the owner's request.
+  '7138': '9625',
   '7136': '9640',
   '7357': '9660',
   '7402': '9610',
