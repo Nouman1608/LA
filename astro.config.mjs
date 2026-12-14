@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import mdx from '@astrojs/mdx';
 import { buildLastmodMap } from './scripts/sitemap-lastmod.mjs';
+import { routesFile } from './scripts/routes-file.mjs';
 
 // Real per-file git dates; empty map (= no lastmod emitted) if git is unavailable.
 const lastmod = buildLastmodMap();
@@ -22,6 +23,8 @@ export default defineConfig({
         return item;
       },
     }),
+    // Lists the plain files Cloudflare can serve without running functions/.
+    routesFile(),
   ],
   build: {
     // Emit /about/index.html etc. — matches trailingSlash:'always'.
