@@ -11,12 +11,12 @@ import { teachers, combinedYears } from '../data/teachers';
 
 const title = `O Level Tuition in Lahore — In-Person & Online | ${site.name}`;
 const description =
-  'O Level tuition in Lahore — live online or in person at our Bahria Town campus. Cambridge & Edexcel specialists from Lahore’s leading schools. Free trial class.';
+  'O Level tuition in Lahore — live online or in person at our Lahore campuses. Cambridge & Edexcel specialists from Lahore’s leading schools. Free trial class.';
 
 const courseSchema = course({
   name: 'O Level Tuition in Lahore',
   description:
-    'O Level tuition for students in Lahore, taught in person at our Bahria Town campus or live online — Cambridge and Edexcel exam boards.',
+    'O Level tuition for students in Lahore, taught in person at our Lahore campuses or live online — Cambridge and Edexcel exam boards.',
   url: `${site.domain}/o-level-tuition-lahore/`,
 });
 
@@ -28,7 +28,7 @@ const breadcrumb = breadcrumbList([
 const gaps = [
   {
     title: 'The only option that’s genuinely both',
-    body: 'Most Lahore tuition is either an in-home tutor with no online option, or a pure online platform with no physical presence in the city. We run both from one Bahria Town campus — your child sits in the classroom or joins live online, subject by subject, whichever the week calls for.',
+    body: 'Most Lahore tuition is either an in-home tutor with no online option, or a pure online platform with no physical presence in the city. We run both: campuses in Bahria Town and Al-Kabir Town, and live online classes — your child sits in the classroom or joins live online, subject by subject, whichever the week calls for.',
   },
   {
     title: 'Elite-school teachers, without the elite-school commute',
@@ -62,11 +62,11 @@ const help = [
 const faqs = [
   {
     q: 'Is this in-person or online?',
-    a: `Both, and you choose per subject. Classes run in person at our ${site.location} campus or live online — many families mix the two, depending on the child's schedule and the subject.`,
+    a: `Both, and you choose per subject. Classes run in person at our Lahore campuses (Bahria Town and Al-Kabir Town) or live online — many families mix the two, depending on the child's schedule and the subject.`,
   },
   {
-    q: 'Where exactly is the campus?',
-    a: `${site.address.street}, ${site.address.locality}, ${site.address.region} ${site.address.postalCode}. Message us on WhatsApp and we'll confirm timings before you visit.`,
+    q: 'Where exactly are the campuses?',
+    a: `${site.campuses.map((c) => `${c.name}: ${c.address}`).join('. ')}. Message us on WhatsApp and we'll confirm timings before you visit.`,
   },
   {
     q: 'Which exam boards and levels do you teach?',
@@ -101,7 +101,7 @@ const faqs = [
     eyebrow="O Level tuition · Lahore"
     crumb="O Level Tuition Lahore"
     title="O Level tuition in Lahore — in person or online."
-    sub={`Cambridge and Edexcel classes taught from our ${site.location} campus or live online — elite-school teachers, transparent pricing, your choice of format.`}
+    sub={`Cambridge and Edexcel classes taught from our Lahore campuses or live online — elite-school teachers, transparent pricing, your choice of format.`}
   />
 
   <section class="guide">
@@ -143,7 +143,7 @@ const faqs = [
       <p class="guide__text">
         Send a WhatsApp message with your child&rsquo;s subjects, year group, exam board and
         whether you&rsquo;d prefer in-person or online. We reply the same day with options —
-        campus sessions at {site.location}, live online classes, or a mix of both. Classes are
+        campus sessions in Bahria Town or Al-Kabir Town, live online classes, or a mix of both. Classes are
         interactive either way, homework is set and marked every week, and past-paper practice
         builds up ahead of the May/June exam session, with October/November available for retakes.
       </p>
@@ -169,7 +169,7 @@ const faqs = [
   <Faq items={faqs} />
   <CtaBand
     title="O Level tuition in Lahore, on your terms."
-    sub="Book a free trial class — in person at Bahria Town or live online, whichever works for your family."
+    sub="Book a free trial class — in person in Lahore or live online, whichever works for your family."
   />
 </HomeLayout>
 

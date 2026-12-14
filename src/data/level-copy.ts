@@ -17,7 +17,7 @@ export const levelCopy: Record<string, LevelCopy> = {
     pointsTitle: 'Why students choose us for A Level',
     points: [
       { title: 'Four exam boards', body: 'Cambridge (CAIE), Edexcel, AQA and OxfordAQA — taught by teachers who know each board’s papers, mark schemes and command words.' },
-      { title: 'Live, not recorded', body: 'Real-time classes in a virtual classroom, 1:1 or small group, so your child can ask questions and stay accountable week to week.' },
+      { title: 'Live, with recordings', body: 'Real-time classes in a virtual classroom, 1:1 or small group, so your child can ask questions and stay accountable week to week. Class recordings are included.' },
       { title: 'Exam-focused teaching', body: 'Past-paper drilling, structured answer technique and timed practice — the things that move grades, not just content coverage.' },
       { title: 'Sciences & humanities', body: 'From Chemistry, Physics and Maths to Economics, Business and Law — pick single subjects or a full A Level combination.' },
     ],
