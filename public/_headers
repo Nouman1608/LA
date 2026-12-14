@@ -5,7 +5,10 @@
   Cache-Control: public, max-age=31536000, immutable
 
 # Baseline security headers for all pages.
+# Strict-Transport-Security: a browser that has visited once always uses https here, for a year.
+# This address only, not its subdomains: the portals run on their own servers.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
+  Strict-Transport-Security: max-age=31536000
