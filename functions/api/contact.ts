@@ -64,7 +64,7 @@ export const onRequestPost: PagesFn = async (context) => {
   const form = await request.formData();
 
   const get = (k: string) => String(form.get(k) ?? '').trim();
-  const honeypot = get('company');
+  const honeypot = get('hp_check');
   const name = get('name');
   const email = get('email');
   const phone = get('phone');
