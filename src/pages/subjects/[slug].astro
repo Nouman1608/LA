@@ -1,4 +1,5 @@
 ---
+import { withPriceAndTrial } from '../../data/search-snippet';
 import { getCollection, render } from 'astro:content';
 import SubjectLayout from '../../layouts/SubjectLayout.astro';
 import Button from '../../components/ui/Button.astro';
@@ -23,8 +24,10 @@ const LEVEL_LABELS: Record<string, string> = { 'a-levels': 'A Level', 'igcse': '
 const BOARD_LABELS: Record<string, string> = { cambridge: 'Cambridge', edexcel: 'Edexcel', aqa: 'AQA' };
 type BoardEntry = { subject: string; board: string; levelSlug: string; levelLabel: string; boardLabel: string; syllabusCode: string; subjectName: string; };
 const grouped: Record<string, BoardEntry[]> = {};
+const groupFees: number[] = [];
 for (const bp of boardPages) {
   if ((bp.data.subjectHub ?? bp.data.subject) !== subjectSlug) continue;
+  groupFees.push(Number(String(bp.data.priceFrom).replace(/,/g, '')));
   const ls = bp.data.levelSlug;
   if (!grouped[ls]) grouped[ls] = [];
   grouped[ls].push({
@@ -49,7 +52,11 @@ const levelsLabel =
       ? lvls[0]
       : lvls.slice(0, -1).join(', ') + ' & ' + lvls[lvls.length - 1];
 const seoTitle = `${data.name} Online Tuition in Pakistan — ${levelsLabel} | ${site.name}`;
-const seoDesc = data.seo?.description ?? data.subcopy;
+// "From" price: the lowest group fee of this subject's own courses, so an A Level-only subject
+// shows the A Level fee; the hub's typed figure only where it has no course pages yet
+const fromFee = groupFees.length ? Math.min(...groupFees).toLocaleString('en-US') : data.priceFrom.amount;
+// The price and the free trial class in the search result (src/data/search-snippet.ts)
+const seoDesc = withPriceAndTrial(data.seo?.description ?? data.subcopy, fromFee);
 const wa = whatsappLink(`Hi! I'd like to ask about ${data.name} classes.`);
 ---
 <SubjectLayout
@@ -127,7 +134,7 @@ const wa = whatsappLink(`Hi! I'd like to ask about ${data.name} classes.`);
           </div>
           <div class="glance__row glance__row--last">
             <dt>From</dt>
-            <dd>{data.priceFrom.currency} {data.priceFrom.amount} / {data.priceFrom.per}</dd>
+            <dd>{data.priceFrom.currency} {fromFee} / {data.priceFrom.per}</dd>
           </div>
         </dl>
         <Button href={trialHref} variant="primary" block class="glance__cta">Book free trial</Button>

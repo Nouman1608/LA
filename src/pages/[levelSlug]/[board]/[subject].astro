@@ -1,4 +1,5 @@
 ---
+import { withPriceAndTrial } from '../../../data/search-snippet';
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Header from '../../../components/layout/Header.astro';
@@ -152,6 +153,8 @@ const guides = (await getCollection('blog', ({ data: d }) => !d.draft)).filter((
 // Lead with the syllabus code in the page title ("Physics IGCSE Cambridge 0625 Online Tuition…"),
 // which is what students search for. Left alone when the code is already there or the
 // board name is not in the title.
+// The price and the free trial class in the search result (src/data/search-snippet.ts)
+const seoDescription = withPriceAndTrial(data.seo.description, data.priceFrom);
 const [titleMain, ...titleRest] = data.seo.title.split(' | ');
 const seoTitle =
   titleMain.includes(data.syllabusCode) || !titleMain.includes(data.boardName)
@@ -159,7 +162,7 @@ const seoTitle =
     : [titleMain.replace(data.boardName, `${data.boardName} ${data.syllabusCode}`), ...titleRest].join(' | ');
 ---
 
-<BaseLayout title={seoTitle} description={data.seo.description} canonical={canonical}>
+<BaseLayout title={seoTitle} description={seoDescription} canonical={canonical}>
   <JsonLd data={breadcrumbJsonLd} />
   <JsonLd data={courseJsonLd} />
 
