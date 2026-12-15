@@ -72,7 +72,7 @@ If you're still deciding whether to continue Biology into A Level, our [Cambridg
 
 ## How Learners Academy can help
 
-Our [Cambridge A Level Biology page](/a-levels/cambridge/biology/) has the full syllabus code, topic list and assessment structure taught by our vetted teachers through live online classes.
+Our [Cambridge A Level Biology page](/a-levels/cambridge/biology/) has the full syllabus code, topic list and assessment structure taught by our experienced, board-trained teachers through live online classes.
 
 Group classes for A Level Biology are Rs 24,000/month per subject, and 1-to-1 classes are Rs 4,000/class.
 

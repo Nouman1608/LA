@@ -77,7 +77,7 @@ Choosing the board is only half the decision. If you are still deciding what to 
 
 ## How Learners Academy helps
 
-Learners Academy was established in 2016 and teaches live online classes from Bahria Town, Lahore, with vetted teachers. We teach British-curriculum students across Cambridge, Edexcel and AQA, and our subject pages show the exact specification code, topics and assessment structure for each board, so you can see the differences before you decide.
+Learners Academy was established in 2016 and teaches live online classes from Bahria Town, Lahore, with experienced, board-trained teachers. We teach British-curriculum students across Cambridge, Edexcel and AQA, and our subject pages show the exact specification code, topics and assessment structure for each board, so you can see the differences before you decide.
 
 Our fees are the same whichever board you choose:
 

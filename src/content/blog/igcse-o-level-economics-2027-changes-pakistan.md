@@ -110,7 +110,7 @@ In the May/June 2027 Zone 4 timetable, Economics Paper 2 is on 26 May and the mu
 
 ## How Learners Academy can help
 
-Learners Academy has been teaching British curriculum students since 2016 from Bahria Town Lahore. Classes are live and online, so students can join from anywhere in Pakistan or abroad, and our teachers are vetted before they take a class. Our teachers work from the current Cambridge syllabus, so students are not left revising removed topics.
+Learners Academy has been teaching British curriculum students since 2016 from Bahria Town Lahore. Classes are live and online, so students can join from anywhere in Pakistan or abroad, and every teacher has experience teaching their exam board and has done training for that board. Our teachers work from the current Cambridge syllabus, so students are not left revising removed topics.
 
 - **Group classes:** Rs 19,000 per month per subject (IGCSE and O Level)
 - **One-to-one classes:** Rs 3,500 per class (IGCSE and O Level)

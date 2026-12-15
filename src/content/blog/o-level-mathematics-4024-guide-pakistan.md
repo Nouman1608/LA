@@ -81,7 +81,7 @@ A strong O Level Maths grade opens the door to A Level Mathematics. If you plan 
 
 Many students manage Maths on their own until the problem-solving questions appear. A tutor helps most when you notice that you understand examples in class but lose marks on unfamiliar questions, or when Paper 1 without a calculator feels slow and error-prone.
 
-At Learners Academy (established 2016, based in Bahria Town, Lahore), we teach live online classes with vetted teachers. See the [O Level Mathematics page](/o-levels/cambridge/mathematics/) for what we cover. Fees are Rs 19,000 per month for group classes per subject, or Rs 3,500 per class for one-to-one lessons.
+At Learners Academy (established 2016, based in Bahria Town, Lahore), we teach live online classes with experienced, board-trained teachers. See the [O Level Mathematics page](/o-levels/cambridge/mathematics/) for what we cover. Fees are Rs 19,000 per month for group classes per subject, or Rs 3,500 per class for one-to-one lessons.
 
 ## Book a free trial class
 

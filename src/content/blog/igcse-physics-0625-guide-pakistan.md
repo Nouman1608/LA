@@ -73,7 +73,7 @@ For students planning to continue Physics after IGCSE, it's worth looking ahead 
 
 ## How Learners Academy can help
 
-At Learners Academy, IGCSE Physics is taught live online by vetted teachers who work through the Cambridge syllabus board by board — you can see the full breakdown of topics, syllabus code and assessment structure on our [Cambridge IGCSE Physics page](/igcse/cambridge/physics/). If your school follows Edexcel instead, we also run dedicated classes for [Edexcel IGCSE Physics](/igcse/edexcel/physics/).
+At Learners Academy, IGCSE Physics is taught live online by experienced, board-trained teachers who work through the Cambridge syllabus board by board — you can see the full breakdown of topics, syllabus code and assessment structure on our [Cambridge IGCSE Physics page](/igcse/cambridge/physics/). If your school follows Edexcel instead, we also run dedicated classes for [Edexcel IGCSE Physics](/igcse/edexcel/physics/).
 
 Group classes are Rs 19,000/month per subject, and 1-to-1 classes are Rs 3,500/class, taught live online with no long-term contracts.
 

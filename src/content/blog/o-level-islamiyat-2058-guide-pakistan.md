@@ -98,6 +98,6 @@ You can read more about the subject and how we teach it on our [Islamiyat subjec
 
 ## Book a free trial class
 
-Learners Academy has been teaching British-curriculum students since 2016 from Bahria Town, Lahore, through live online classes with vetted teachers. O Level group classes are Rs 19,000 per month per subject, and 1-to-1 classes are Rs 3,500 per class.
+Learners Academy has been teaching British-curriculum students since 2016 from Bahria Town, Lahore, through live online classes with experienced, board-trained teachers. O Level group classes are Rs 19,000 per month per subject, and 1-to-1 classes are Rs 3,500 per class.
 
 If you would like help structuring your Islamiyat revision, [book a free trial class](/contact/) or message us on WhatsApp at [+92 323 9149918](https://wa.me/923239149918).

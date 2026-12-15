@@ -107,7 +107,7 @@ Cambridge offers 9706 in the June and November series. March is available only f
 
 ## How Learners Academy can help
 
-Learners Academy has been teaching British curriculum students since 2016 from Bahria Town Lahore. Classes are live and online, so students can join from anywhere in Pakistan or abroad, and our teachers are vetted before they take a class.
+Learners Academy has been teaching British curriculum students since 2016 from Bahria Town Lahore. Classes are live and online, so students can join from anywhere in Pakistan or abroad, and every teacher has experience teaching their exam board and has done training for that board.
 
 - **Group classes:** Rs 24,000 per month per subject (A Level)
 - **One-to-one classes:** Rs 4,000 per class (A Level)

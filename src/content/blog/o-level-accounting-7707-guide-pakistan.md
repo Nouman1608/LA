@@ -127,7 +127,7 @@ For the full course outline, see our [O Level Accounting (7707) page](/o-levels/
 
 ## How Learners Academy can help
 
-Learners Academy has been teaching British-curriculum students since 2016, from our base in Bahria Town, Lahore. Our classes are live and online, so students anywhere in Pakistan, and Pakistani families abroad, can join. Every teacher is vetted before joining our team.
+Learners Academy has been teaching British-curriculum students since 2016, from our base in Bahria Town, Lahore. Our classes are live and online, so students anywhere in Pakistan, and Pakistani families abroad, can join. Every teacher has experience teaching their exam board and has done training for that board.
 
 For O Level Accounting we offer:
 
