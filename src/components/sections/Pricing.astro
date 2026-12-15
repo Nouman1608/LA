@@ -1,5 +1,6 @@
 ---
 import Section from '../ui/Section.astro';
+import Icon from '../ui/Icon.astro';
 import { regions } from '../../data/pricing';
 import { site } from '../../data/site';
 
@@ -38,7 +39,7 @@ const regionCSS = regions
 
     <div class="pricing__cards">
       <article class="pcard">
-        <h3 class="pcard__label">IGCSE</h3>
+        <h3 class="pcard__label">O Level &amp; IGCSE</h3>
         <div class="pcard__pricewrap">
           {
             regions.map((r) => (
@@ -78,7 +79,19 @@ const regionCSS = regions
         ))
       }
     </div>
-    <p class="pricing__note">*All prices are per subject, per month.</p>
+    <aside class="portal" aria-labelledby="portal-heading">
+      <p class="eyebrow">Included in your tuition</p>
+      <h3 id="portal-heading">Learners Academy Portal</h3>
+      <p>Missed a lesson? Watch the recording, review the notes and try the worksheet before your next class.</p>
+      <ul>
+        <li><Icon name="check" size={18} /><span><strong>Attendance</strong> — check which classes you attended or missed.</span></li>
+        <li><Icon name="check" size={18} /><span><strong>Class recordings</strong> — replay a teacher’s explanation at your own pace.</span></li>
+        <li><Icon name="check" size={18} /><span><strong>Lesson notes</strong> — revisit key points when you revise.</span></li>
+        <li><Icon name="check" size={18} /><span><strong>Worksheets</strong> — practise what you learned in class.</span></li>
+        <li><Icon name="check" size={18} /><span><strong>Assessments</strong> — check your understanding and decide what to revise next.</span></li>
+      </ul>
+      <a href="/contact/">Book a free trial <Icon name="arrow-right" size={18} /></a>
+    </aside>
   </div>
 </Section>
 
@@ -216,13 +229,60 @@ const regionCSS = regions
   .discount strong {
     color: var(--c-primary);
   }
-  .pricing__note {
-    margin: 18px 0 0;
-    text-align: center;
-    font-size: 13px;
-    color: var(--c-muted);
+  .portal {
+    max-width: 760px;
+    margin: 26px auto 0;
+    padding: clamp(18px, 4vw, 32px);
+    background: var(--c-card);
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-lg);
+    line-height: 1.5;
+  }
+  .portal h3 {
+    font-size: clamp(24px, 3vw, 30px);
+    line-height: 1.15;
+    margin: 0;
+  }
+  .portal h3 + p {
+    margin: 10px 0 0;
+  }
+  .portal ul {
+    list-style: none;
+    padding: 16px 0 0;
+    border-top: 1px solid var(--c-border);
+    margin: 18px 0;
+    display: grid;
+    gap: 10px;
+  }
+  .portal li {
+    display: grid;
+    grid-template-columns: 18px 1fr;
+    gap: 10px;
+  }
+  .portal li :global(svg) {
+    margin-top: 3px;
+    color: var(--c-primary);
+  }
+  .portal strong {
+    color: var(--c-primary-ink);
+  }
+  .portal a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-radius: var(--r-pill);
+    background: var(--c-primary);
+    color: white;
+    font-weight: 700;
+  }
+  .portal a:hover {
+    background: var(--c-primary-deep);
   }
   @media (max-width: 560px) {
+    .portal a :global(svg) {
+      display: none;
+    }
     .pricing__cards {
       grid-template-columns: 1fr;
     }
