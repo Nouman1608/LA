@@ -53,7 +53,7 @@ export function educationalOrganization(opts?: {
       latitude: site.geo.lat,
       longitude: site.geo.lng,
     },
-    sameAs: [site.social.facebook, site.social.instagram],
+    sameAs: [site.social.facebook, site.social.instagram, site.googleReviews.mapsUrl],
   };
 
   if (opts?.aggregateRating) {

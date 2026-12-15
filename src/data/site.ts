@@ -42,6 +42,20 @@ export const site = {
     facebook: 'https://www.facebook.com/Learnersacademy.com.pk',
     instagram: 'https://www.instagram.com/learnersacademy.com.pk/',
   },
+  /**
+   * The Google Business Profile: the rating and count exactly as Google shows them, so anyone can
+   * check them (audit 5.3.1). The one place for these figures: update both, and `checked`, when
+   * Google's change. `profileUrl` opens the profile with all the reviews; `writeUrl` opens the
+   * "write a review" box; `mapsUrl` is the same profile's permanent address, for search engines.
+   */
+  googleReviews: {
+    rating: '4.7',
+    count: 32,
+    checked: '15 December 2026',
+    profileUrl: 'https://g.page/r/CY7Oo82BPlnIEBM',
+    writeUrl: 'https://g.page/r/CY7Oo82BPlnIEBM/review',
+    mapsUrl: 'https://maps.google.com/?cid=14436638807734603406',
+  },
   pricing: {
     discounts: [
       { strong: '20% off', rest: 'on 3 or more subjects' },
