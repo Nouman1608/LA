@@ -131,7 +131,7 @@ When November 2026 results come out (see our [November 2026 results day guide](/
 
 ## How Learners Academy can help
 
-Learners Academy has helped Pakistani students prepare for Cambridge, Edexcel and AQA exams since 2016, from our base in Bahria Town, Lahore. Our **live online classes** are taught by vetted teachers who mark past papers against the official mark schemes and show you exactly how far you are from the next grade.
+Learners Academy has helped Pakistani students prepare for Cambridge, Edexcel and AQA exams since 2016, from our base in Bahria Town, Lahore. Our **live online classes** are taught by experienced, board-trained teachers who mark past papers against the official mark schemes and show you exactly how far you are from the next grade.
 
 **Fees per subject:**
 

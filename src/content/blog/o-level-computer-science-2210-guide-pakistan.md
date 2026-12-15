@@ -119,7 +119,7 @@ Some schools offer ICT instead. ICT focuses on using software applications, whil
 
 ## How Learners Academy can help
 
-Learners Academy has been teaching British curriculum students since 2016. We are based in Bahria Town Lahore and teach through live online classes, so students join from across Pakistan and abroad. Our teachers are vetted before they take a class.
+Learners Academy has been teaching British curriculum students since 2016. We are based in Bahria Town Lahore and teach through live online classes, so students join from across Pakistan and abroad. Every teacher has experience teaching their exam board and has done training for that board.
 
 - **Group classes:** Rs 19,000 per month per subject for O Level and IGCSE
 - **One-to-one classes:** Rs 3,500 per class for O Level and IGCSE

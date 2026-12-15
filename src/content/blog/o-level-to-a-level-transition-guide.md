@@ -63,6 +63,6 @@ If you're still finalising subject combinations, read our guide on [how to choos
 
 ## Start the year with a teacher who knows the jump
 
-Learners Academy has taught the O Level–to–A Level transition since 2016, with live online classes from Bahria Town, Lahore for students across Pakistan and overseas. Our vetted, board-specific teachers know exactly where AS students stumble — in subjects from [A Level Physics](/a-levels/cambridge/physics/) to Economics — and structure the first term around those pressure points. Group classes are Rs 24,000/month per subject, or 1-to-1 classes at Rs 4,000 per class.
+Learners Academy has taught the O Level–to–A Level transition since 2016, with live online classes from Bahria Town, Lahore for students across Pakistan and overseas. Our experienced, board-trained teachers know exactly where AS students stumble — in subjects from [A Level Physics](/a-levels/cambridge/physics/) to Economics — and structure the first term around those pressure points. Group classes are Rs 24,000/month per subject, or 1-to-1 classes at Rs 4,000 per class.
 
 **Book a free trial class** before the term gets busy: [contact us here](/contact/) or WhatsApp us at [+92 323 9149918](https://wa.me/923239149918). Meet the teacher, sit a real class, and start A Levels the way you mean to finish them.

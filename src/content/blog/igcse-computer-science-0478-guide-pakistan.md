@@ -111,7 +111,7 @@ Some schools offer ICT instead. ICT concentrates on using software, while Comput
 
 ## How Learners Academy can help
 
-Learners Academy has been teaching British curriculum students since 2016. We are based in Bahria Town Lahore and teach through live online classes, so students can join from anywhere in Pakistan or abroad. Our teachers are vetted before they take a class. See the topic list and assessment details on our [IGCSE Computer Science page](/igcse/cambridge/computer-science/).
+Learners Academy has been teaching British curriculum students since 2016. We are based in Bahria Town Lahore and teach through live online classes, so students can join from anywhere in Pakistan or abroad. Every teacher has experience teaching their exam board and has done training for that board. See the topic list and assessment details on our [IGCSE Computer Science page](/igcse/cambridge/computer-science/).
 
 - **Group classes:** Rs 19,000 per month per subject
 - **One-to-one classes:** Rs 3,500 per class

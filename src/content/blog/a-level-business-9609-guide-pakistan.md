@@ -104,7 +104,7 @@ Business combines well with Economics, Mathematics, Accounting and English. If y
 
 ## How Learners Academy helps
 
-Learners Academy has been teaching British curriculum students since 2016 from Bahria Town, Lahore. All classes are live and online, taught by vetted teachers, so you can join from anywhere in Pakistan or abroad.
+Learners Academy has been teaching British curriculum students since 2016 from Bahria Town, Lahore. All classes are live and online, taught by experienced, board-trained teachers, so you can join from anywhere in Pakistan or abroad.
 
 - **Group classes:** Rs 24,000 per month per subject (A Level)
 - **1-to-1 classes:** Rs 4,000 per class (A Level)

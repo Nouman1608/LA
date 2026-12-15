@@ -95,7 +95,7 @@ You can see how syllabus content, papers and assessment are structured for our m
 
 ## How Learners Academy can help
 
-Learners Academy has taught British-curriculum students since 2016 from Bahria Town, Lahore, with live online classes and vetted teachers. If your child is preparing for a retake or a stronger result in 2027, we offer:
+Learners Academy has taught British-curriculum students since 2016 from Bahria Town, Lahore, with live online classes and experienced, board-trained teachers. If your child is preparing for a retake or a stronger result in 2027, we offer:
 
 - **Group classes:** Rs 24,000 per month per subject (A Level) and Rs 19,000 per month per subject (IGCSE and O Level).
 - **1-to-1 classes:** Rs 4,000 per class (A Level) and Rs 3,500 per class (IGCSE and O Level).

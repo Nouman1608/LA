@@ -96,7 +96,7 @@ Schools set their own mock papers and their own boundaries, and you may not have
 
 Outside support tends to be worth it when the mock shows one of these patterns: an entire section of the syllabus is missing, the student understands in class but cannot answer exam-style questions, or marks have been stuck at the same level across several tests.
 
-Learners Academy has been teaching British curriculum students since 2016. We are based in Bahria Town Lahore and teach through live online classes with vetted teachers, covering Cambridge, Edexcel and AQA.
+Learners Academy has been teaching British curriculum students since 2016. We are based in Bahria Town Lahore and teach through live online classes with experienced, board-trained teachers, covering Cambridge, Edexcel and AQA.
 
 - **A Level:** group classes Rs 24,000 per month per subject, or one-to-one at Rs 4,000 per class
 - **IGCSE and O Level:** group classes Rs 19,000 per month per subject, or one-to-one at Rs 3,500 per class

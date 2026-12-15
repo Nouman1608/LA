@@ -125,7 +125,7 @@ For full course details, including topics and assessment, see our [Cambridge A L
 
 ## How Learners Academy can help
 
-Learners Academy has taught British-curriculum students since 2016, from our base in Bahria Town, Lahore. All our classes are live and online, so students across Pakistan and Pakistani families abroad can join, and every teacher is vetted before they join us.
+Learners Academy has taught British-curriculum students since 2016, from our base in Bahria Town, Lahore. All our classes are live and online, so students across Pakistan and Pakistani families abroad can join, and every teacher has experience teaching their exam board and has done training for that board.
 
 For A Level Computer Science we offer:
 

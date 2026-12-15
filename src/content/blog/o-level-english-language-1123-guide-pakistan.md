@@ -125,7 +125,7 @@ No. Dictionaries are not allowed in either paper.
 
 ## Prepare for O Level English with Learners Academy
 
-Since **2016**, Learners Academy has helped Pakistani students prepare for Cambridge, Edexcel and AQA exams. We teach through **live online classes** led by **vetted teachers** from our base in Bahria Town, Lahore. Our [O Level English Language classes](/o-levels/cambridge/english-language/) include marked summaries, Directed Writing feedback and timed paper practice.
+Since **2016**, Learners Academy has helped Pakistani students prepare for Cambridge, Edexcel and AQA exams. We teach through **live online classes** led by **experienced, board-trained teachers** from our base in Bahria Town, Lahore. Our [O Level English Language classes](/o-levels/cambridge/english-language/) include marked summaries, Directed Writing feedback and timed paper practice.
 
 - **Group classes:** Rs 19,000/month per subject (O Level)
 - **1-to-1 classes:** Rs 3,500/class (O Level)

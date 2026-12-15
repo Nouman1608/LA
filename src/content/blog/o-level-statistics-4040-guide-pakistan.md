@@ -111,7 +111,7 @@ If you're aiming for the November 2027 series, you have about eleven months. Her
 
 ## How Learners Academy can help
 
-Learners Academy has taught Cambridge, Edexcel and AQA students from Bahria Town, Lahore, since 2016, and now teaches students across Pakistan and abroad through live online classes. Our vetted teachers teach Statistics 4040 alongside Mathematics 4024, so the shared topics reinforce each other.
+Learners Academy has taught Cambridge, Edexcel and AQA students from Bahria Town, Lahore, since 2016, and now teaches students across Pakistan and abroad through live online classes. Our experienced, board-trained teachers teach Statistics 4040 alongside Mathematics 4024, so the shared topics reinforce each other.
 
 - **Group classes:** Rs 19,000 per month per subject (IGCSE/O Level)
 - **1-to-1 classes:** Rs 3,500 per class (IGCSE/O Level)
