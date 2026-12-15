@@ -32,7 +32,6 @@ export function educationalOrganization(opts?: {
     },
     image: `${site.domain}/og/og-default.jpg`,
     telephone: site.contact.phone,
-    priceRange: '₨ 3,500 – ₨ 24,000 per month',
     email: site.contact.email,
     foundingDate: String(site.founded),
     address: {

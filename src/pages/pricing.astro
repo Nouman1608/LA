@@ -5,12 +5,33 @@ import Pricing from '../components/sections/Pricing.astro';
 import CtaBand from '../components/sections/CtaBand.astro';
 import JsonLd from '../components/seo/JsonLd.astro';
 import { faqPage } from '../components/seo/schemas';
-import { regions } from '../data/pricing';
+import { pkFees, regions } from '../data/pricing';
 import { site } from '../data/site';
 
 const title = `O Level, IGCSE & A Level Online Tuition Fees in Pakistan | ${site.name}`;
-const description =
-  'Online tuition fees in Pakistan: Rs 19,000 per subject per month for O Level and IGCSE, Rs 24,000 for A Level, 1-to-1 from Rs 3,500. First class free.';
+const rs = (price: number) => `Rs ${price.toLocaleString('en-US')}`;
+const description = `Pakistan tuition fees for O Level/IGCSE and A Level respectively. Groups: ${rs(pkFees.groupIgcse)} and ${rs(pkFees.groupALevel)} per subject per month. Individual: ${rs(pkFees.oneToOneIgcse)} and ${rs(pkFees.oneToOneALevel)} per class.`;
+
+// Keep the two billing units separate and publish offers only where the rates are visible.
+const offers = [
+  { level: 'O Level / IGCSE', group: pkFees.groupIgcse, individual: pkFees.oneToOneIgcse },
+  { level: 'A Level', group: pkFees.groupALevel, individual: pkFees.oneToOneALevel },
+].flatMap(({ level, group, individual }) => [
+  { name: `${level} group tuition`, price: group, unitText: 'subject per month' },
+  { name: `${level} individual tuition`, price: individual, unitText: 'class' },
+]).map(({ name, price, unitText }) => ({
+  '@type': 'Offer',
+  name,
+  url: `${site.domain}/pricing/`,
+  itemOffered: { '@type': 'Service', name, areaServed: 'Pakistan' },
+  priceSpecification: {
+    '@type': 'UnitPriceSpecification',
+    priceCurrency: 'PKR',
+    price,
+    unitText,
+    description: `${rs(price)} per ${unitText}`,
+  },
+}));
 
 const faqs = [
   {
@@ -31,7 +52,7 @@ const faqs = [
   },
   {
     q: 'Are fees charged per subject or per student?',
-    a: 'Per subject, per month. Take as many or as few subjects as you need — most retake students take one or two, while full-course students typically take three to five.',
+    a: 'Group tuition is charged per subject per month. Individual tuition is charged per class.',
   },
   {
     q: 'What discounts do you offer?',
@@ -43,7 +64,7 @@ const faqs = [
   },
   {
     q: 'Is there a registration or admission fee?',
-    a: 'No. There is no registration, admission or joining fee. The monthly fee per subject is the only charge, and your first class is free.',
+    a: 'No. There is no registration, admission or joining fee. You pay only for group tuition by the month or individual tuition by the class. Your first class is free.',
   },
   {
     q: 'How can we pay?',
@@ -68,21 +89,27 @@ const faqs = [
 ];
 ---
 <HomeLayout title={title} description={description} canonical="/pricing/" topBar={false}>
+  <JsonLd slot="head" data={{
+    '@context': 'https://schema.org',
+    '@id': `${site.domain}/#organization`,
+    '@type': 'EducationalOrganization',
+    makesOffer: offers,
+  }} />
   <JsonLd slot="head" data={faqPage(faqs.map((f) => ({ q: f.q, a: f.a })))} />
   <PageHeader
     eyebrow="Rate card"
     crumb="Pricing"
-    title="O Level, IGCSE and A Level fees — per subject, per month."
-    sub="Rs 19,000 a month per subject at O Level and IGCSE, Rs 24,000 at A Level. No hidden charges, and your first class is free."
+    title="O Level, IGCSE and A Level tuition fees"
+    sub="Group tuition is charged per subject per month. Individual tuition is charged per class. Your first class is free."
   />
 
   <section class="answer">
     <div class="container answer__inner">
       <h2 class="answer__q">How much does online O Level, IGCSE and A Level tuition cost in Pakistan?</h2>
       <p class="answer__a">
-        Group classes at Learners Academy cost <strong>Rs 19,000 per subject, per month for O Level and
-        IGCSE</strong>, and <strong>Rs 24,000 per subject, per month for A Level</strong>. One-to-one classes
-        are <strong>Rs 3,500 per class at O Level and IGCSE</strong> and <strong>Rs 4,000 per class at A
+        Group classes at Learners Academy cost <strong>{rs(pkFees.groupIgcse)} per subject, per month for O Level and
+        IGCSE</strong>, and <strong>{rs(pkFees.groupALevel)} per subject, per month for A Level</strong>. One-to-one classes
+        are <strong>{rs(pkFees.oneToOneIgcse)} per class at O Level and IGCSE</strong> and <strong>{rs(pkFees.oneToOneALevel)} per class at A
         Level</strong>. There is <strong>20% off for three or more subjects</strong> and <strong>10% off for up
         to two siblings</strong>, and the first class is free.
       </p>
