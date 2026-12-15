@@ -81,7 +81,8 @@ const { title, description, canonical, ogImage, ogType, noindex } = Astro.props;
   <body>
     <a href="#main" class="skip-link">Skip to content</a>
     <slot />
-    <WhatsAppFab />
+    {/* The booking page provides WhatsApp inline, clear of the form. */}
+    {canonical !== '/contact/' && <WhatsAppFab />}
       <ConsentBar />
     <script src="../scripts/click-tracking.ts"></script>
   </body>

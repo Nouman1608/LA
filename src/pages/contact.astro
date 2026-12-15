@@ -1,6 +1,5 @@
 ---
 import HomeLayout from '../layouts/HomeLayout.astro';
-import PageHeader from '../components/sections/PageHeader.astro';
 import TrialContact from '../components/sections/TrialContact.astro';
 import { site } from '../data/site';
 
@@ -9,12 +8,6 @@ const description =
   'Request a free trial class at Learners Academy. Tell us about the student and we’ll reply quickly to schedule the trial class, or reach us on WhatsApp, phone or email.';
 ---
 <HomeLayout title={title} description={description} canonical="/contact/" topBar={false}>
-  <PageHeader
-    eyebrow="Free trial"
-    crumb="Contact"
-    title="Book your free trial class."
-    sub="One quick form and we’ll be in touch with an instant response — or message us directly, whatever’s easiest."
-  />
   <TrialContact source="contact-page" />
   <section class="campuses">
     <div class="container container--narrow">
@@ -25,6 +18,12 @@ const description =
 </HomeLayout>
 
 <style>
+  @media (max-width: 880px) {
+    :global(#trial) {
+      --section-y: 24px;
+      --gutter: clamp(10px, 50vw - 150px, 20px);
+    }
+  }
   .campuses {
     background: var(--c-bg);
     padding-block: var(--section-y);

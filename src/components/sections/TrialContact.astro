@@ -8,17 +8,30 @@ interface Props {
   source?: string;
 }
 const { source = 'homepage' } = Astro.props;
+const booking = source === 'contact-page';
 ---
 <Section id="trial" tone="primary">
-  <div class="trial">
+  <div class:list={['trial', { 'trial--booking': booking }]}>
     <div class="trial__info">
-      <p class="eyebrow eyebrow--on-primary">Free trial</p>
-      <h2 class="section-title">Request a free trial class.</h2>
-      <p class="trial__copy">
-        {source === 'sat'
-          ? 'Enter your current class and the SAT sections you want to practise. Include your test date if you have one.'
-          : 'Enter your class and the subjects you want to try. We’ll contact you to arrange your free lesson.'}
-      </p>
+      {booking ? (
+        <>
+          <h1 class="section-title">Book a free trial class</h1>
+          <p class="trial__copy">We’ll contact you to arrange a time.</p>
+          <a href={whatsappLink()} class="trial__chat" target="_blank" rel="noopener">
+            <Icon name="whatsapp" size={20} /> Chat on WhatsApp
+          </a>
+        </>
+      ) : (
+        <>
+          <p class="eyebrow eyebrow--on-primary">Free trial</p>
+          <h2 class="section-title">Request a free trial class.</h2>
+          <p class="trial__copy">
+            {source === 'sat'
+              ? 'Enter your current class and the SAT sections you want to practise. Include your test date if you have one.'
+              : 'Enter your class and the subjects you want to try. We’ll contact you to arrange your free lesson.'}
+          </p>
+        </>
+      )}
       <div class="trial__links">
         <a href={site.contact.phoneHref} class="trial__link">
           <span class="trial__ico"><Icon name="phone" size={18} /></span>
@@ -26,12 +39,12 @@ const { source = 'homepage' } = Astro.props;
         </a>
         <a href={`mailto:${site.contact.email}`} class="trial__link">
           <span class="trial__ico"><Icon name="mail" size={18} /></span>
-          {site.contact.email}
+          <span>{site.contact.email}</span>
         </a>
-        <a href={whatsappLink()} class="trial__link" target="_blank" rel="noopener">
+        {!booking && <a href={whatsappLink()} class="trial__link" target="_blank" rel="noopener">
           <span class="trial__ico"><Icon name="whatsapp" size={18} /></span>
           Chat on WhatsApp
-        </a>
+        </a>}
       </div>
     </div>
 
@@ -40,6 +53,20 @@ const { source = 'homepage' } = Astro.props;
 </Section>
 
 <style>
+  .trial__chat {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-top: 8px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .trial--booking .trial__link {
+    overflow-wrap: anywhere;
+    min-height: 44px;
+  }
   .trial {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -80,6 +107,29 @@ const { source = 'homepage' } = Astro.props;
     flex-shrink: 0;
   }
   @media (max-width: 880px) {
+    .trial.trial--booking {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      max-width: 560px;
+      margin-inline: auto;
+    }
+    .trial--booking .trial__info {
+      display: contents;
+    }
+    .trial--booking .trial__copy {
+      margin-top: 8px;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+    .trial--booking .trial__chat {
+      justify-self: start;
+      margin: 0 0 10px;
+    }
+    .trial--booking .trial__links {
+      order: 1;
+      margin-top: 18px;
+      gap: 4px;
+    }
     .trial {
       grid-template-columns: 1fr;
       gap: 36px;

@@ -22,7 +22,7 @@ const { heading = 'Book your free trial class', source = 'homepage' } = Astro.pr
 const sitekey =
   import.meta.env.PUBLIC_TURNSTILE_SITEKEY?.trim() || '0x4AAAAAADn5qRIuNaEgSftO';
 ---
-<div class="formwrap">
+<div class:list={['formwrap', { 'formwrap--booking': source === 'contact-page' }]}>
   <!-- Success panel (revealed by JS after a successful fetch; also the
        no-JS server redirect lands on /contact/?sent=1). -->
   <div class="thanks" data-form-success hidden>
@@ -39,8 +39,10 @@ const sitekey =
     method="POST"
     data-contact-form
   >
-    <h3 class="leadform__title">{heading}</h3>
-    <p class="leadform__note">Phone is required so we can arrange your trial. Email is optional.</p>
+    {source !== 'contact-page' && <h3 class="leadform__title">{heading}</h3>}
+    <p class="leadform__note">{source === 'contact-page'
+      ? 'Fields marked * are required.'
+      : 'Phone is required so we can arrange your trial. Email is optional.'}</p>
 
     <input type="hidden" name="source" value={source} />
     <input type="hidden" name="redirect" value="/contact/?sent=1" />
@@ -91,6 +93,27 @@ const sitekey =
 </div>
 
 <style>
+  .formwrap--booking .leadform__note {
+    margin-top: 0;
+    font-size: 14px;
+    color: var(--c-text);
+  }
+  @media (max-width: 880px) {
+    .formwrap.formwrap--booking {
+      padding: 18px clamp(10px, calc(45vw - 150px), 24px);
+    }
+    .formwrap--booking .field :is(input, textarea) {
+      font-size: 16px;
+    }
+    .formwrap--booking .field-row .field {
+      min-width: min(100%, 175px);
+    }
+    /* Centre the 300px verification widget even on narrow phones. */
+    .formwrap--booking .cf-turnstile {
+      align-self: center;
+      width: 300px;
+    }
+  }
   .formwrap {
     background: #fff;
     border-radius: var(--r-xl);
