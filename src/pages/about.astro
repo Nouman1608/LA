@@ -23,6 +23,7 @@ const description =
     <div class="container container--narrow">
       <h2 class="campuses__h2">Our campuses in Lahore</h2>
       {site.campuses.map((c) => <p class="campuses__item"><strong>{c.name}:</strong> {c.address}</p>)}
+      <p class="campuses__item"><strong>Hours at both campuses:</strong> {site.campusHours}</p>
     </div>
   </section>
   <CtaBand title="Ready to see a class for yourself?" />
