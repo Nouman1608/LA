@@ -15,10 +15,13 @@ import JsonLd from '../components/seo/JsonLd.astro';
 import { faqPage } from '../components/seo/schemas';
 import { pkFees } from '../data/pricing';
 import { site } from '../data/site';
+import { publishedSubjects } from '../data/catalogue';
+
+const subjectCount = (await publishedSubjects()).length;
 
 const title = 'Online IGCSE, O & A Level Tuition Pakistan | Learners Academy';
 // The price and the free trial class in the search result (audit 5.3.2); the fee from pricing.ts
-const description = `Live online IGCSE, O Level and A Level classes across Cambridge, Edexcel, AQA and OxfordAQA: 20 subjects, group classes from ₨ ${pkFees.groupIgcse.toLocaleString('en-US')}/month. Free trial class.`;
+const description = `Live online IGCSE, O Level and A Level classes across Cambridge, Edexcel, AQA and OxfordAQA: ${subjectCount} subjects, group classes from ₨ ${pkFees.groupIgcse.toLocaleString('en-US')}/month. Free trial class.`;
 
 const faqs = [
   {
@@ -31,7 +34,7 @@ const faqs = [
   },
   {
     q: 'Which exam boards do you teach?',
-    a: 'Cambridge (CAIE), Edexcel, AQA and OxfordAQA, across IGCSE, O Level and A Level — 20 subjects in total.',
+    a: `Cambridge (CAIE), Edexcel, AQA and OxfordAQA, across IGCSE, O Level and A Level — ${subjectCount} subjects in total.`,
   },
   {
     q: 'Can students outside Pakistan join?',

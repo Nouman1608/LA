@@ -1,13 +1,11 @@
 ---
 import HomeLayout from '../../layouts/HomeLayout.astro';
 import Button from '../../components/ui/Button.astro';
-import { getCollection } from 'astro:content';
+import { publishedSubjects, subjectLevels } from '../../data/catalogue';
 import { site } from '../../data/site';
-import { compareSubjectEntries } from '../../data/subject-order';
 
-const subjects = (await getCollection('subjects', ({ data }) => !data.draft)).sort(
-  compareSubjectEntries
-);
+const subjects = await publishedSubjects();
+const levelsOf = await subjectLevels();
 
 const title = `All Subjects — IGCSE & A Level Online Tuition | ${site.name}`;
 const description = `Browse all ${subjects.length} IGCSE and O & A Level subjects taught live online at Learners Academy — Cambridge, Edexcel, AQA and OxfordAQA. Book a free trial class in any subject.`;
@@ -37,7 +35,7 @@ const description = `Browse all ${subjects.length} IGCSE and O & A Level subject
             <h2 class="scard__name">{s.data.name}</h2>
             <p class="scard__sub">{s.data.subcopy}</p>
             <span class="scard__meta">
-              {s.data.levels.join(' · ')}
+              {levelsOf(s).join(' · ')}
               <span class="scard__arrow" aria-hidden="true">→</span>
             </span>
           </a>

@@ -2,13 +2,13 @@
 title: "Cambridge May/June 2027 Entries: Pakistan Guide"
 description: "Cambridge May/June 2027 in Pakistan: written papers run 26 April to 11 June 2027, A Level results come 28 July. Entry deadlines, what to do now and a revision plan."
 pubDate: 2026-10-24
-updatedDate: 2026-12-11
+updatedDate: 2026-12-16
 draft: false
 ---
 
 **Updated 15 November 2026.** Cambridge has now published the final May/June 2027 timetable. In Pakistan (administrative zone 4, which also covers the UAE and Oman), written papers run from **Monday 26 April 2027 to Friday 11 June 2027**. And from 2027, **AS and A Level June results come out on 28 July 2027**, almost two weeks earlier than before.
 
-With the Oct/Nov 2026 series finished, the May/June 2027 series is the next one for most students, and you have about 23 weeks until the first paper. This guide explains what is confirmed, what is still to come, and how to use the time well.
+With the Oct/Nov 2026 series finished, the May/June 2027 series is the next one for most students, with the first paper on 26 April 2027<span data-weeks-until="2027-04-26"></span>. This guide explains what is confirmed, what is still to come, and how to use the time well.
 
 ## What is confirmed and what is not
 
@@ -34,9 +34,9 @@ Edexcel runs its own calendar and publishes its own dates, so Edexcel candidates
 
 How you register depends on your situation. School candidates are entered by their school's exams officer, so ask your school for their internal deadline, which is usually earlier than Cambridge's. Private candidates must register through an authorised centre in Pakistan, such as the British Council, and must book their own exam slots. Check the centre's current fees and deadlines directly, because they change each year.
 
-## A realistic five-month plan
+## A realistic revision plan
 
-The first paper is on 26 April 2027, about 23 weeks from mid-November. A simple structure:
+The first paper is on 26 April 2027<span data-weeks-until="2027-04-26"></span>. A simple structure:
 
 **Now to the end of December:** finish the syllabus. Any topic not yet taught should be covered by the end of the year, so that January onward is for practice, not first-time learning.
 
