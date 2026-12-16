@@ -1,0 +1,37 @@
+# The site's tests and build on every pull request, and on main for anything that arrives without
+# one. Publishing is Cloudflare's own build (connected to this repository): it runs
+# `npm run build`, which runs `npm test` first (the "prebuild" script), so a change whose tests fail
+# is never published. This workflow only checks; it publishes nothing. The repository is public,
+# so these runs cost no minutes.
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# A newer push to the same branch stops the run of the older one
+concurrency:
+  group: checks-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    name: Tests and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install packages
+        run: npm ci --no-audit --no-fund
+      # Runs npm test first (prebuild), then the Astro build: exactly what Cloudflare runs
+      - name: Tests and build
+        run: npm run build

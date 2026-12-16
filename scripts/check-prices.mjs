@@ -1,7 +1,7 @@
 // Fails if a rupee amount typed anywhere in src/ is not a known fee. Run: npm test
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { pkFees } from '../src/data/pricing.ts';
+import { pkFees, regions } from '../src/data/pricing.ts';
 
 const fees = [pkFees.groupIgcse, pkFees.groupALevel];
 const allowed = new Set([...fees, pkFees.oneToOneIgcse, pkFees.oneToOneALevel, pkFees.junior, pkFees.entryTestPrep]);
@@ -44,3 +44,45 @@ if (found.length) {
   process.exit(1);
 }
 console.log('All rupee amounts match src/data/pricing.ts');
+
+// The other currencies (audit 3.3.7): every "SAR 270", "£60" or "€70" typed in src/ must be one of
+// that region's fees in src/data/pricing.ts, a worked multi-subject example of them, or a listed
+// outside price (what other tutors charge, quoted for comparison).
+const OUTSIDE = { '£': [30, 50, 150], '€': [25, 40] };
+const foreign = new Map();
+for (const region of regions.filter((r) => r.key !== 'pk')) {
+  const ok = foreign.get(region.currency) ?? new Set();
+  for (const fee of [Number(region.igcse), Number(region.alevel)]) {
+    ok.add(fee);
+    for (const subjects of [2, 3, 4]) {
+      ok.add(fee * subjects);
+      ok.add(Math.round(fee * subjects * (1 - pkFees.multiSubjectDiscount) * 1000) / 1000);
+    }
+  }
+  for (const outside of OUTSIDE[region.currency] ?? []) ok.add(outside);
+  foreign.set(region.currency, ok);
+}
+const codes = [...foreign.keys()].map((c) => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+const pattern = new RegExp(`(?:(${codes}) ?(\\d[\\d,]*(?:\\.\\d+)?)|(\\d[\\d,]*(?:\\.\\d+)?) ?(${codes})\\b)`, 'g');
+const foreignFound = [];
+const walkForeign = (dir) => {
+  for (const name of readdirSync(dir)) {
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) walkForeign(path);
+    else if (/\.(astro|ts|md|mdx)$/.test(name) && !path.endsWith(join('data', 'pricing.ts'))) {
+      readFileSync(path, 'utf8').split('\n').forEach((line, i) => {
+        for (const m of line.matchAll(pattern)) {
+          const currency = m[1] ?? m[4];
+          const amount = Number((m[2] ?? m[3]).replace(/,/g, ''));
+          if (!foreign.get(currency)?.has(Math.round(amount * 1000) / 1000)) foreignFound.push(`${path}:${i + 1}  ${m[0]}`);
+        }
+      });
+    }
+  }
+};
+walkForeign('src');
+if (foreignFound.length) {
+  console.error(`Prices in other currencies that are not in src/data/pricing.ts:\n${foreignFound.join('\n')}`);
+  process.exit(1);
+}
+console.log(`All ${[...foreign.keys()].join(', ')} amounts match src/data/pricing.ts`);

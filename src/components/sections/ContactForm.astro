@@ -101,7 +101,7 @@ const sitekey =
 <style>
   .formwrap--booking .leadform__note {
     margin-top: 0;
-    font-size: 14px;
+    font-size: var(--fs-14);
     color: var(--c-text);
   }
   @media (max-width: 880px) {
@@ -109,7 +109,7 @@ const sitekey =
       padding: 18px clamp(10px, calc(45vw - 150px), 24px);
     }
     .formwrap--booking .field :is(input, textarea) {
-      font-size: 16px;
+      font-size: var(--fs-16);
     }
     .formwrap--booking .field-row .field {
       min-width: min(100%, 175px);
@@ -129,13 +129,13 @@ const sitekey =
   /* A plain note, not error red: nothing is wrong before anything is typed (audit 3.1.6) */
   .leadform__note {
     margin: -12px 0 14px;
-    font-size: 13px;
+    font-size: var(--fs-13);
     color: var(--c-muted);
   }
   .leadform__title {
     margin: 0 0 6px;
     font-family: var(--font-serif);
-    font-size: 23px;
+    font-size: var(--fs-22);
     color: var(--c-primary);
   }
   .leadform__fields {
@@ -151,7 +151,7 @@ const sitekey =
   .field__label {
     display: block;
     margin: 0 0 5px;
-    font-size: 14px;
+    font-size: var(--fs-14);
     font-weight: 600;
     color: var(--c-text);
   }
@@ -170,7 +170,7 @@ const sitekey =
     align-items: center;
     gap: 8px;
     min-height: 44px;
-    font-size: 15px;
+    font-size: var(--fs-15);
     color: var(--c-text);
     cursor: pointer;
   }
@@ -196,7 +196,7 @@ const sitekey =
     padding: 13px 15px;
     border: 1px solid var(--c-field-border);
     border-radius: var(--r-sm);
-    font-size: 15px;
+    font-size: var(--fs-15);
     font-family: inherit;
     color: var(--c-primary);
     background: var(--c-field);
@@ -213,7 +213,7 @@ const sitekey =
     background: var(--c-primary);
     color: #fff;
     font-weight: 700;
-    font-size: 16px;
+    font-size: var(--fs-16);
     border: none;
     padding: 15px;
     border-radius: var(--r-sm);
@@ -227,7 +227,7 @@ const sitekey =
   .leadform__error {
     margin: 0;
     color: #b4232a;
-    font-size: 14px;
+    font-size: var(--fs-14);
   }
   .hp {
     position: absolute;
@@ -251,18 +251,18 @@ const sitekey =
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 30px;
+    font-size: var(--fs-30);
   }
   .thanks__title {
     margin: 20px 0 6px;
     font-family: var(--font-serif);
-    font-size: 24px;
+    font-size: var(--fs-24);
     color: var(--c-primary);
   }
   .thanks__body {
     margin: 0;
     color: var(--c-text);
-    font-size: 15.5px;
+    font-size: var(--fs-16);
   }
 </style>
 

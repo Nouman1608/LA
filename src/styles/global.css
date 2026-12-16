@@ -25,7 +25,7 @@ body {
   background: var(--c-bg);
   color: var(--c-text);
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: var(--fs-16);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -94,7 +94,7 @@ h4 {
 
 .eyebrow {
   margin: 0 0 14px;
-  font-size: 13px;
+  font-size: var(--fs-13);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   font-weight: 700;
@@ -124,7 +124,7 @@ h4 {
 
 /* ---- long-form article prose (blog) ---- */
 .prose {
-  font-size: 17px;
+  font-size: var(--fs-17);
   line-height: 1.8;
   color: var(--c-text);
 }
@@ -140,7 +140,7 @@ h4 {
   margin: 32px 0 12px;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 22px;
+  font-size: var(--fs-22);
   color: var(--c-primary);
 }
 .prose p {
