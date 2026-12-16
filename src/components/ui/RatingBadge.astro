@@ -1,6 +1,7 @@
 ---
+import { site } from '../../data/site';
 /**
- * Small visible trust-signal badge — "★ 4.6 · 32 Google reviews".
+ * Small visible trust-signal badge — "★ 4.7 · 32 Google reviews", from site.googleReviews.
  *
  * NOTE ON WHY THIS EXISTS INSTEAD OF SCHEMA:
  * The site deliberately keeps AggregateRating out of the sitewide
@@ -17,11 +18,12 @@ interface Props {
   tone?: 'on-dark' | 'on-light';
 }
 const { tone = 'on-dark' } = Astro.props;
+const { rating, count } = site.googleReviews;
 ---
 
 <a class={`rbadge rbadge--${tone}`} href="/results/">
   <span class="rbadge__star" aria-hidden="true">★</span>
-  <span class="rbadge__text"><strong>4.6</strong> · 32 Google reviews</span>
+  <span class="rbadge__text"><strong>{rating}</strong> · {count} Google reviews</span>
 </a>
 
 <style>

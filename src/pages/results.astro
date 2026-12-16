@@ -9,16 +9,15 @@ import { educationalOrganization, breadcrumbList } from '../components/seo/schem
 import { site } from '../data/site';
 
 const title = `Real Student Results & Reviews | ${site.name}`;
-const description =
-  'Real O Level and A Level grades shared by our students after results day, plus genuine Google reviews: 51 grades, 67% A*/A, 4.6★ from 32 reviews.';
-
-const REVIEW_URL = 'https://g.page/r/CY7Oo82BPlnIEBM/review';
+// The Google rating and count, and both Google links, come from one place: site.googleReviews
+const g = site.googleReviews;
+const description = `Real O Level and A Level grades shared by our students after results day, plus genuine Google reviews: 51 grades, 67% A*/A, ${g.rating}★ from ${g.count} reviews.`;
 
 const stats = [
   { value: '51', label: 'Grades shared with us this results season' },
   { value: '67%', label: 'Were A* or A' },
   { value: '44', label: 'Students who told us their result' },
-  { value: '4.6★', label: '32 Google reviews' },
+  { value: `${g.rating}★`, label: `${g.count} Google reviews` },
 ];
 
 const gradeBreakdown = [
@@ -138,11 +137,11 @@ const faqs = [
   },
   {
     q: 'Are the reviews below real Google reviews?',
-    a: "Yes — they are a selection from our Google Business Profile, shown with the same name and rating the reviewer posted publicly. The 4.6 above is the rating across all 32 reviews, not only the ones shown here.",
+    a: `Yes — they are a selection from our Google Business Profile, shown with the same name and rating the reviewer posted publicly. The ${g.rating} above is the rating across all ${g.count} reviews, not only the ones shown here. Use ‘Read all ${g.count} reviews on Google’ to see every review, good and bad, on Google itself.`,
   },
   {
     q: 'How do I leave a review?',
-    a: "If Learners Academy has helped your child, we'd genuinely appreciate a Google review — it's how other Lahore families find us. Use the button above the reviews on this page.",
+    a: "If Learners Academy has helped your child, we'd genuinely appreciate a Google review — it's how other Lahore families find us. Use the ‘Leave a Google review’ button under the reviews on this page.",
   },
 ];
 ---
@@ -230,7 +229,11 @@ const faqs = [
     <div class="container container--narrow">
       <h2 class="results__h2">Google reviews of Learners Academy</h2>
       <p class="reviews__rating">
-        <span class="reviews__stars" aria-hidden="true">★★★★★</span> 4.6 out of 5 — 32 Google reviews
+        <span class="reviews__stars" aria-hidden="true">★★★★★</span> {g.rating} out of 5 — {g.count} Google reviews
+      </p>
+      <p class="reviews__check">
+        As Google showed it on {g.checked}.
+        <a href={g.profileUrl} target="_blank" rel="noopener">Read all {g.count} reviews on Google</a>
       </p>
       <div class="rgrid">
         {
@@ -244,7 +247,10 @@ const faqs = [
         }
       </div>
       <div class="reviews__actions">
-        <Button href={REVIEW_URL} variant="primary" size="lg" target="_blank" rel="noopener">
+        <Button href={g.profileUrl} variant="ghost" size="lg" target="_blank" rel="noopener">
+          Read all {g.count} reviews on Google
+        </Button>
+        <Button href={g.writeUrl} variant="primary" size="lg" target="_blank" rel="noopener">
           Leave a Google review
         </Button>
       </div>
@@ -404,10 +410,19 @@ const faqs = [
     padding-block: var(--section-y);
   }
   .reviews__rating {
-    margin: 0 0 32px;
+    margin: 0 0 6px;
     font-size: 17px;
     font-weight: 600;
     color: var(--c-primary-ink);
+  }
+  .reviews__check {
+    margin: 0 0 32px;
+    font-size: 15px;
+    color: var(--c-muted);
+  }
+  .reviews__check a {
+    color: var(--c-primary);
+    font-weight: 600;
   }
   .reviews__stars {
     color: #d8a53a;
@@ -445,7 +460,10 @@ const faqs = [
   }
   .reviews__actions {
     margin-top: 32px;
-    text-align: center;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
   }
 
   @media (max-width: 720px) {
