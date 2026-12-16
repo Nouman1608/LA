@@ -47,5 +47,6 @@ export const footerPrograms: NavLink[] = [
   { label: 'Bahrain Tuition', href: '/igcse-tuition/bahrain/' },
   { label: 'Oman Tuition', href: '/igcse-tuition/oman/' },
   { label: 'UK Tuition', href: '/igcse-tuition/uk/' },
+  { label: 'Europe Tuition', href: '/igcse-tuition/europe/' },
   { label: 'Pakistani Expats Hub', href: '/pakistani-expats/' },
 ];
