@@ -56,11 +56,17 @@ scripts/            seed-subjects.mjs · gen-images.mjs · check-redirects.sh  (
 
 ## Deploy (Cloudflare Pages)
 
-- Build command `npm run build`, output dir `dist/`. The `functions/` directory deploys as Pages
-  Functions automatically.
+- Cloudflare Pages is connected to this repository and publishes every change to `main` by
+  itself (the only route since 16 December 2026; the GitHub publish step was removed, it published
+  each change a second time with other settings).
+- Build command `npm run build`, output dir `dist/`. `npm run build` runs `npm test` first (the
+  `prebuild` script), so a change whose tests fail is not published. Node 22 (`.nvmrc`). The
+  `functions/` directory deploys as Pages Functions automatically.
+- `.github/workflows/checks.yml` runs the same tests and build on every pull request. On GitHub,
+  Settings > Branches can require its "Tests and build" check before a merge.
 - **Environment variables** (Pages dashboard):
   - `PUBLIC_TURNSTILE_SITEKEY` — Turnstile site key (build-time; falls back to the test key)
-  - `TURNSTILE_SECRET` — Turnstile secret (Function)
+  - `TURNSTILE_SECRET` — Turnstile secret (Function). Without it the form refuses every request.
   - `RESEND_API_KEY` — Resend API key (Function)
   - `CONTACT_TO` — destination inbox, e.g. `nouman.ahmed@learnersacademy.pk`
   - `CONTACT_FROM` — verified Resend sender, e.g. `Learners Academy <web@learnersacademy.com.pk>`

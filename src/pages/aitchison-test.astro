@@ -1,4 +1,6 @@
 ---
+import GuideLinks from '../components/sections/GuideLinks.astro';
+import { guidesByPage } from '../data/guides';
 import HomeLayout from '../layouts/HomeLayout.astro';
 import PageHeader from '../components/sections/PageHeader.astro';
 import LandingBody from '../components/sections/LandingBody.astro';
@@ -7,6 +9,7 @@ import CtaBand from '../components/sections/CtaBand.astro';
 import JsonLd from '../components/seo/JsonLd.astro';
 import { course, breadcrumbList } from '../components/seo/schemas';
 import { site } from '../data/site';
+import { entryTestPrepOffer } from '../data/pricing';
 
 const title = `Aitchison College Entry Test 2027-28: Guide & Prep | ${site.name}`;
 const description =
@@ -34,6 +37,7 @@ const glance = [
   { label: 'Age criteria', value: 'Strictly enforced — no waivers' },
   { label: 'Test venue', value: 'Aitchison College, Lahore (on campus)' },
   { label: 'Results', value: 'Letter from the Principal — no public merit list' },
+  { label: 'Our preparation classes', value: entryTestPrepOffer() },
 ];
 
 const subjects = [
@@ -147,6 +151,10 @@ const faqs = [
     a: 'Yes. There is an international application form for boarding places, due by 31 December 2026. Testing takes place only at Aitchison College on the scheduled dates, although international interviews may be held on Zoom. Our live online classes are built for exactly this — your son prepares from anywhere on a schedule that fits your time zone.',
   },
   {
+    q: 'What do your preparation classes cost?',
+    a: entryTestPrepOffer(),
+  },
+  {
     q: 'Are your preparation classes online or in person?',
     a: 'Both. We run live online classes for families anywhere in the world, and in-house sessions from our Bahria Town, Lahore campus. The preparation content — weekly practice, marked written work and mock interviews — is the same in both formats.',
   },
@@ -246,6 +254,7 @@ const faqs = [
     ]}
   />
   <Faq items={faqs} />
+  <GuideLinks slugs={guidesByPage.aitchison} />
   <CtaBand
     title="Give your child the best shot at Aitchison."
     sub="Start with a free trial class — meet the teacher, see the method, no commitment."
@@ -279,7 +288,7 @@ const faqs = [
   .guide__note {
     margin-bottom: 20px;
     color: var(--c-muted);
-    font-size: 15px;
+    font-size: var(--fs-15);
   }
   .guide__note a {
     color: var(--c-primary);
@@ -299,7 +308,7 @@ const faqs = [
     padding: 16px 18px;
   }
   .glance__label {
-    font-size: 13px;
+    font-size: var(--fs-13);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -325,7 +334,7 @@ const faqs = [
   }
   .gcard__title {
     margin: 0 0 8px;
-    font-size: 19px;
+    font-size: var(--fs-19);
     color: var(--c-primary-ink);
   }
   .gcard__body {

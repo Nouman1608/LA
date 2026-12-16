@@ -1,5 +1,6 @@
 ---
 title: "O Level Chemistry (5070): The Complete Guide for Pakistani Students"
+seoTitle: "O Level Chemistry 5070: Complete Guide for Pakistan"
 description: "Cambridge O Level Chemistry 5070 for Pakistani students and parents: papers, marks, topics, common mistakes and how to prepare for an A*."
 pubDate: 2026-07-20
 draft: false

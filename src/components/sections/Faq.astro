@@ -49,7 +49,7 @@ const { title = 'Frequently asked questions', items } = Astro.props;
     padding: 16px 0;
     font-weight: 600;
     color: var(--c-primary);
-    font-size: 17px;
+    font-size: var(--fs-17);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -60,7 +60,7 @@ const { title = 'Frequently asked questions', items } = Astro.props;
   }
   .faq__q::after {
     content: '+';
-    font-size: 22px;
+    font-size: var(--fs-22);
     color: var(--c-muted);
     transition: transform 0.2s var(--ease);
   }

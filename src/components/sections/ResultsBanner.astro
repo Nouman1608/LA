@@ -9,7 +9,7 @@
  *  so the worst case is the old behaviour, never a blank banner.
  *
  *  Boundaries are UTC midnight (05:00 PKT), matching the original logic.
- *  Renders nothing after 28 Jan 2027. */
+ *  Renders nothing after 26 Apr 2027 (the first May/June paper). */
 import Button from '../ui/Button.astro';
 
 /** [phase, exclusive end date]. Single source of truth — the build-time render
@@ -22,6 +22,7 @@ const PHASES = [
   ['mj27', '2027-01-07'],
   ['novALevel', '2027-01-14'],
   ['novIgcse', '2027-01-28'],
+  ['mj27rev', '2027-04-26'],
 ] as const;
 
 type Phase = (typeof PHASES)[number][0];
@@ -79,6 +80,13 @@ const copy = {
     sub: 'May/June 2027 papers start on 26 April. That is enough time for a resit if you start now.',
     cta: 'Read the results-day guide',
     href: '/blog/cambridge-november-2026-results-day/',
+  },
+  mj27rev: {
+    eyebrow: 'May/June 2027 series',
+    title: 'Papers run from 26 April to 11 June. Revise with a plan.',
+    sub: 'Live online revision for IGCSE, O Level and A Level, built around past papers, for first sittings and resits. Your first class is free.',
+    cta: 'See revision classes',
+    href: '/may-june-2027-revision/',
   },
 } as const;
 
@@ -169,7 +177,7 @@ const c = phase ? copy[phase] : null;
   }
   .rbanner__eyebrow {
     margin: 0 0 6px;
-    font-size: 12px;
+    font-size: var(--fs-12);
     letter-spacing: 0.22em;
     text-transform: uppercase;
     font-weight: 600;
@@ -184,7 +192,7 @@ const c = phase ? copy[phase] : null;
   }
   .rbanner__sub {
     margin: 8px 0 0;
-    font-size: 15px;
+    font-size: var(--fs-15);
     line-height: 1.6;
     color: rgba(255, 255, 255, 0.82);
   }

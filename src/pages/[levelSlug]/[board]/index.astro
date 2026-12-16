@@ -189,7 +189,7 @@ const itemListJsonLd = {
   .bhero__inner { position: relative; padding-block: 30px 76px; }
 
   .crumb {
-    font-size: 13px; color: var(--c-on-primary-faint);
+    font-size: var(--fs-13); color: var(--c-on-primary-faint);
     display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
   }
   .crumb a { color: inherit; }
@@ -197,7 +197,7 @@ const itemListJsonLd = {
   .crumb__current { color: var(--c-accent); }
 
   .bhero__eyebrow {
-    margin: 40px 0 16px; font-size: 13px; letter-spacing: .24em;
+    margin: 40px 0 16px; font-size: var(--fs-13); letter-spacing: .24em;
     text-transform: uppercase; color: var(--c-accent); font-weight: 600;
   }
   .bhero__title {
@@ -223,7 +223,7 @@ const itemListJsonLd = {
     color: var(--c-text); font-weight: 500;
   }
   .prose__p { margin: 18px 0 0; line-height: 1.75; color: var(--c-text-soft); }
-  .body__intro { margin: 14px 0 26px; font-size: 16px; color: var(--c-muted); max-width: 56ch; }
+  .body__intro { margin: 14px 0 26px; font-size: var(--fs-16); color: var(--c-muted); max-width: 56ch; }
 
   .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .card {
@@ -235,17 +235,17 @@ const itemListJsonLd = {
   }
   .card:hover { border-color: var(--c-accent); transform: translateY(-1px); }
   .card__top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-  .card__name { font-size: 16px; font-weight: 600; color: var(--c-primary); }
-  .card__code { font-size: 12.5px; color: var(--c-muted); }
-  .card__meta { font-size: 13px; color: var(--c-muted); }
+  .card__name { font-size: var(--fs-16); font-weight: 600; color: var(--c-primary); }
+  .card__code { font-size: var(--fs-13); color: var(--c-muted); }
+  .card__meta { font-size: var(--fs-13); color: var(--c-muted); }
 
   .glance {
     position: sticky; top: 90px;
     background: #fff; border: 1px solid var(--c-border);
     border-radius: var(--r-lg); padding: 28px; box-shadow: var(--shadow-pop);
   }
-  .glance__title { margin: 0; font-family: var(--font-serif); font-weight: 600; font-size: 21px; color: var(--c-primary); }
-  .glance__rows { margin: 16px 0 0; display: flex; flex-direction: column; gap: 12px; font-size: 14.5px; }
+  .glance__title { margin: 0; font-family: var(--font-serif); font-weight: 600; font-size: var(--fs-22); color: var(--c-primary); }
+  .glance__rows { margin: 16px 0 0; display: flex; flex-direction: column; gap: 12px; font-size: var(--fs-15); }
   .glance__row {
     display: flex; justify-content: space-between; gap: 12px;
     padding-bottom: 12px; border-bottom: 1px solid #eaeef8; margin: 0;
@@ -267,7 +267,7 @@ const itemListJsonLd = {
     margin: 0 auto; color: #fff; font-weight: 500;
     font-size: clamp(26px,3.2vw,40px); line-height: 1.1; max-width: 22ch;
   }
-  .cta__sub { margin: 14px auto 26px; font-size: 17px; color: var(--c-on-primary-soft); max-width: 50ch; }
+  .cta__sub { margin: 14px auto 26px; font-size: var(--fs-17); color: var(--c-on-primary-soft); max-width: 50ch; }
 
   @media (max-width: 880px) {
     .body__grid { grid-template-columns: 1fr; gap: 36px; }

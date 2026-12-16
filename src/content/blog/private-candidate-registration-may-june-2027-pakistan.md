@@ -1,5 +1,6 @@
 ---
 title: "Private Candidate Registration for May/June 2027 in Pakistan: Deadlines and Steps"
+seoTitle: "Private Candidate Registration May/June 2027 (Pakistan)"
 description: "British Council Pakistan deadlines for May/June 2027 private candidates: Cambridge by 4 February 2027, Edexcel by 12 March, OxfordAQA by 22 February. Steps, fees and mistakes to avoid."
 pubDate: 2026-12-11
 draft: false

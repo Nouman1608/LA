@@ -1,5 +1,6 @@
 ---
 title: "O Level Physics (5054): The Complete Guide for Pakistani Students"
+seoTitle: "O Level Physics 5054: Complete Guide for Pakistan"
 description: "A full breakdown of Cambridge O Level Physics 5054 — papers, topics, common mistakes and how Pakistani students should revise for May/June 2027."
 pubDate: 2026-09-21
 updatedDate: 2026-11-15

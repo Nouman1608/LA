@@ -1,5 +1,6 @@
 ---
 title: "How Pakistani Expat Students in Dubai & Riyadh Can Prepare for IGCSE/A Level Results Day"
+seoTitle: "IGCSE & A Level Results Day for Expats in Dubai and Riyadh"
 description: "A step-by-step guide for Pakistani expat families in Dubai and Riyadh on IGCSE/A Level results day — checking grades, remarks, retakes and IBCC equivalence."
 pubDate: 2026-08-31
 draft: false

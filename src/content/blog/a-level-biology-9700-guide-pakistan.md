@@ -1,5 +1,6 @@
 ---
 title: "A Level Biology (9700): The Complete Guide for Pakistani Students"
+seoTitle: "A Level Biology 9700: Complete Guide for Pakistan"
 description: "A Level Biology (9700) explained for Pakistani students — exam structure, core topics, AS vs full A Level, and how to prepare for May/June 2027."
 pubDate: 2026-09-27
 updatedDate: 2026-11-15

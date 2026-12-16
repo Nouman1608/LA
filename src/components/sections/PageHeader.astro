@@ -1,5 +1,7 @@
 ---
 import RatingBadge from '../ui/RatingBadge.astro';
+import Button from '../ui/Button.astro';
+import { whatsappLink } from '../../data/site';
 
 interface Props {
   eyebrow: string;
@@ -8,8 +10,11 @@ interface Props {
   crumb: string;
   /** Show the "★ 4.7 · 32 Google reviews" trust badge (site.googleReviews) under the sub copy. */
   rating?: boolean;
+  /** Show "Book a free trial class" and "WhatsApp us" under the heading (audit 3.1.4), with the
+      WhatsApp message naming the page */
+  actions?: { whatsappMessage: string };
 }
-const { eyebrow, title, sub, crumb, rating = false } = Astro.props;
+const { eyebrow, title, sub, crumb, rating = false, actions } = Astro.props;
 ---
 <section class="phead">
   <div class="phead__glow" aria-hidden="true"></div>
@@ -22,6 +27,12 @@ const { eyebrow, title, sub, crumb, rating = false } = Astro.props;
     <h1 class="phead__title">{title}</h1>
     {sub && <p class="phead__sub">{sub}</p>}
     {rating && <div class="phead__rating"><RatingBadge tone="on-dark" /></div>}
+    {actions && (
+      <div class="phead__actions">
+        <Button href="/contact/" variant="white" size="lg">Book a free trial class</Button>
+        <Button href={whatsappLink(actions.whatsappMessage)} variant="outline" size="lg">WhatsApp us</Button>
+      </div>
+    )}
   </div>
 </section>
 
@@ -42,7 +53,7 @@ const { eyebrow, title, sub, crumb, rating = false } = Astro.props;
     padding-block: 30px 64px;
   }
   .crumb {
-    font-size: 13px;
+    font-size: var(--fs-13);
     color: var(--c-on-primary-faint);
     display: flex;
     gap: 8px;
@@ -56,7 +67,7 @@ const { eyebrow, title, sub, crumb, rating = false } = Astro.props;
   }
   .phead__eyebrow {
     margin: 36px 0 14px;
-    font-size: 13px;
+    font-size: var(--fs-13);
     letter-spacing: 0.24em;
     text-transform: uppercase;
     color: var(--c-accent);
@@ -73,12 +84,18 @@ const { eyebrow, title, sub, crumb, rating = false } = Astro.props;
   }
   .phead__sub {
     margin: 20px 0 0;
-    font-size: 18px;
+    font-size: var(--fs-19);
     line-height: 1.6;
     color: var(--c-on-primary-soft);
     max-width: 58ch;
   }
   .phead__rating {
     margin-top: 22px;
+  }
+  .phead__actions {
+    margin-top: 26px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
   }
 </style>

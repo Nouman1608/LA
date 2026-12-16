@@ -65,10 +65,18 @@ const { title, description, canonical, ogImage, ogType, noindex } = Astro.props;
                 loaded = true;
                 gtag('js', new Date());
                 gtag('config', GA_ID, { anonymize_ip: true });
-                var s = document.createElement('script');
-                s.async = true;
-                s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
-                document.head.appendChild(s);
+                // The tag itself downloads once the page has finished loading (audit 3.3.3); what
+                // is queued above is sent then, page view included
+                var add = function () {
+                    var s = document.createElement('script');
+                    s.async = true;
+                    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+                    document.head.appendChild(s);
+                };
+                if (document.readyState === 'complete') add();
+                else window.addEventListener('load', function () {
+                    (window.requestIdleCallback || function (f) { setTimeout(f, 1); })(add);
+                }, { once: true });
             };
             var stored = null;
             try { stored = localStorage.getItem('la_consent'); } catch (e) {}

@@ -100,6 +100,7 @@ const faqs = [
     eyebrow="Rate card"
     crumb="Pricing"
     title="O Level, IGCSE and A Level tuition fees"
+    actions={{ whatsappMessage: 'Hi! I saw your fees on the pricing page and would like to ask about classes.' }}
     sub="Group tuition is charged per subject per month. Individual tuition is charged per class. Your first class is free."
   />
 
@@ -203,12 +204,12 @@ const faqs = [
     margin: 0 0 18px;
   }
   .answer__a {
-    font-size: 18px;
+    font-size: var(--fs-19);
     line-height: 1.75;
     margin: 0 0 16px;
   }
   .answer__note {
-    font-size: 16px;
+    font-size: var(--fs-16);
     line-height: 1.75;
     margin: 0;
     color: var(--c-muted, inherit);
@@ -224,7 +225,7 @@ const faqs = [
   .ratecard__sub {
     text-align: center;
     margin: 12px 0 28px;
-    font-size: 16px;
+    font-size: var(--fs-16);
     line-height: 1.7;
   }
   .ratecard__scroll {
@@ -233,7 +234,7 @@ const faqs = [
   .ratecard__table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 16px;
+    font-size: var(--fs-16);
     background: #fff;
     border: 1px solid var(--c-border);
     border-radius: var(--r-md);
@@ -256,7 +257,7 @@ const faqs = [
   }
   .ratecard__note {
     margin: 20px 0 0;
-    font-size: 15.5px;
+    font-size: var(--fs-16);
     line-height: 1.7;
   }
   .ratecard__discounts {
@@ -266,7 +267,7 @@ const faqs = [
     display: flex;
     flex-wrap: wrap;
     gap: 12px 24px;
-    font-size: 15.5px;
+    font-size: var(--fs-16);
   }
 
   .faq {
@@ -296,7 +297,7 @@ const faqs = [
     cursor: pointer;
     font-weight: 600;
     color: var(--c-primary);
-    font-size: 16px;
+    font-size: var(--fs-16);
     list-style: none;
   }
   .faq__item summary::-webkit-details-marker {
@@ -306,7 +307,7 @@ const faqs = [
     content: '+';
     float: right;
     color: var(--c-accent-soft);
-    font-size: 20px;
+    font-size: var(--fs-19);
     line-height: 1;
   }
   .faq__item[open] summary::after {
@@ -314,7 +315,7 @@ const faqs = [
   }
   .faq__item p {
     margin: 14px 0 0;
-    font-size: 15.5px;
+    font-size: var(--fs-16);
     line-height: 1.7;
   }
 </style>

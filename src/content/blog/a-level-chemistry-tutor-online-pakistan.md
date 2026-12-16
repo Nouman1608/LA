@@ -1,5 +1,6 @@
 ---
 title: "A Level Chemistry Tutor Online in Pakistan: How to Choose the Right One"
+seoTitle: "A Level Chemistry Tutor Online in Pakistan: How to Choose"
 description: "Looking for an online A Level chemistry tutor in Pakistan? What to check before you pay: board expertise, class format, real costs and trial-class questions."
 pubDate: 2026-07-20
 draft: false
@@ -39,7 +40,7 @@ Any tutor worth paying for will welcome these questions. That's also why we make
 
 ## Where we fit
 
-Learners Academy has taught A Level sciences online since 2016, with chemistry teachers drawn from schools like Aitchison College, KGS, LGS and Beaconhouse. We run board-specific chemistry classes for all three boards:
+Learners Academy has taught A Level sciences online since 2016, with chemistry taught by a teacher from schools such as Aitchison College, LGS, BISC and The City School. We run board-specific chemistry classes for all three boards:
 
 - [Cambridge A Level Chemistry — 9701](/a-levels/cambridge/chemistry/)
 - [Edexcel A Level Chemistry — YCH11](/a-levels/edexcel/chemistry/)

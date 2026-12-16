@@ -1,0 +1,53 @@
+---
+/**
+ * "Guides for families": links to our exam guides from a landing page (src/data/guides.ts).
+ * An unknown slug fails the build, so a renamed or removed guide is noticed at once.
+ */
+import { getCollection } from 'astro:content';
+
+interface Props {
+  slugs: string[];
+  heading?: string;
+}
+const { slugs, heading = 'Guides for families' } = Astro.props;
+const posts = await getCollection('blog', ({ data }) => !data.draft);
+const byId = new Map(posts.map((p) => [p.id, p]));
+const missing = slugs.filter((s) => !byId.has(s));
+if (missing.length) throw new Error(`GuideLinks: no published guide named ${missing.join(', ')}`);
+const guides = slugs.map((s) => byId.get(s)!);
+---
+{guides.length > 0 && (
+  <section class="glinks">
+    <div class="container container--narrow">
+      <h2 class="glinks__title">{heading}</h2>
+      <ul class="glinks__list">
+        {guides.map((g) => (
+          <li><a href={`/blog/${g.id}/`}>{g.data.title}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  .glinks {
+    background: var(--c-bg);
+    padding-block: 48px;
+  }
+  .glinks__title {
+    margin: 0 0 14px;
+    font-family: var(--font-serif);
+    font-size: var(--fs-24);
+    color: var(--c-primary-ink);
+  }
+  .glinks__list {
+    margin: 0;
+    padding-left: 20px;
+    display: grid;
+    gap: 8px;
+  }
+  .glinks__list a {
+    color: var(--c-primary);
+    font-weight: 600;
+  }
+</style>

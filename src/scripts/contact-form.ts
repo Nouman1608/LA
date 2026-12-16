@@ -68,6 +68,41 @@ if (form) {
     errorEl.hidden = false;
   };
 
+  // The anti-spam check's script, added only when the form comes near the screen or is touched,
+  // so it no longer slows every page's first load (audit 3.3.3). It draws itself into the
+  // .cf-turnstile box as soon as it loads.
+  let turnstileAdded = false;
+  const addTurnstile = () => {
+    if (turnstileAdded) return;
+    turnstileAdded = true;
+    const s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+    s.async = true;
+    s.defer = true;
+    document.head.appendChild(s);
+  };
+  form.addEventListener('focusin', addTurnstile, { once: true });
+  if ('IntersectionObserver' in window) {
+    const near = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        near.disconnect();
+        addTurnstile();
+      }
+    }, { rootMargin: '600px 0px' });
+    near.observe(form);
+  } else {
+    addTurnstile();
+  }
+
+  // What went wrong, in words the visitor can act on (audit 5.7.2). The server sends its own
+  // sentence for each case; these cover a missing one and a dropped connection.
+  const CALL_US = 'Please WhatsApp or call us on +92 323 9149918.';
+  const messageFor = (status: number): string =>
+    status === 400 ? 'Please check the fields marked * and the anti-spam tick, then press the button again.'
+      : status === 503 ? `Online requests are paused just now. ${CALL_US}`
+        : `We could not send your request just now. ${CALL_US}`;
+  class SendError extends Error {}
+
   form.addEventListener('submit', async (e) => {
     if (!form.checkValidity()) {
       return; // let the browser show native validation
@@ -87,7 +122,15 @@ if (form) {
         headers: { Accept: 'application/json' },
       });
 
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      if (!res.ok) {
+        let sentence = '';
+        try {
+          sentence = String(((await res.json()) as { error?: unknown }).error ?? '');
+        } catch {
+          /* not JSON: use our own sentence */
+        }
+        throw new SendError(sentence || messageFor(res.status));
+      }
 
       // Only reached on a real 2xx from /api/contact — i.e. Turnstile
       // passed, validation passed, and the lead email was actually sent.
@@ -98,8 +141,10 @@ if (form) {
         successEl.hidden = false;
         successEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
-    } catch {
-      showError('Sorry — something went wrong. Please WhatsApp or call us instead.');
+    } catch (err) {
+      showError(err instanceof SendError
+        ? err.message
+        : `Your connection dropped before the request was sent. Check it and try again, or ${CALL_US.charAt(0).toLowerCase()}${CALL_US.slice(1)}`);
       // The anti-bot token works once; get a new one so the visitor can try again.
       (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
       if (submit) {

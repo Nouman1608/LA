@@ -1,5 +1,6 @@
 ---
 title: "Online IGCSE Tuition Timings for Saudi Arabia & UAE Families (KSA/UAE Time Zone Guide)"
+seoTitle: "Online IGCSE Tuition Timings for Saudi Arabia and the UAE"
 description: "A time-zone guide for Saudi Arabia and UAE families: how our live online IGCSE and A Level classes fit KSA/UAE evenings, with sample weekly schedules."
 pubDate: 2026-08-31
 draft: false

@@ -11,6 +11,8 @@ import { levelCopy } from '../../data/level-copy';
 import JsonLd from '../../components/seo/JsonLd.astro';
 import Button from '../../components/ui/Button.astro';
 import { site } from '../../data/site';
+import GuideLinks from '../../components/sections/GuideLinks.astro';
+import { guidesByPage } from '../../data/guides';
 import { levelHubName } from '../../data/levels';
 import { compareSubjects } from '../../data/subject-order';
 
@@ -187,6 +189,8 @@ const itemListJsonLd = {
       </div>
     </section>
 
+    <GuideLinks slugs={guidesByPage[levelSlug] ?? []} />
+
     <section class="cta">
       <div class="container container--narrow cta__inner">
         <h2 class="cta__title">Not sure which board your child follows?</h2>
@@ -208,7 +212,7 @@ const itemListJsonLd = {
   .lhero__inner { position: relative; padding-block: 30px 76px; }
 
   .crumb {
-    font-size: 13px; color: var(--c-on-primary-faint);
+    font-size: var(--fs-13); color: var(--c-on-primary-faint);
     display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
   }
   .crumb a { color: inherit; }
@@ -216,7 +220,7 @@ const itemListJsonLd = {
   .crumb__current { color: var(--c-accent); }
 
   .lhero__eyebrow {
-    margin: 40px 0 16px; font-size: 13px; letter-spacing: .24em;
+    margin: 40px 0 16px; font-size: var(--fs-13); letter-spacing: .24em;
     text-transform: uppercase; color: var(--c-accent); font-weight: 600;
   }
   .lhero__title {
@@ -235,11 +239,11 @@ const itemListJsonLd = {
   .boardblock__head { margin-bottom: 18px; }
   .boardblock__title {
     margin: 0; font-family: var(--font-serif); font-weight: 600;
-    font-size: 26px; color: var(--c-primary);
+    font-size: var(--fs-24); color: var(--c-primary);
   }
   .boardblock__title a { color: inherit; }
   .boardblock__title a:hover { color: var(--c-accent); }
-  .boardblock__meta { margin: 6px 0 0; font-size: 14px; color: var(--c-muted); }
+  .boardblock__meta { margin: 6px 0 0; font-size: var(--fs-14); color: var(--c-muted); }
   .boardblock__all { color: var(--c-primary); font-weight: 600; }
   .boardblock__all:hover { color: var(--c-accent); }
 
@@ -248,17 +252,17 @@ const itemListJsonLd = {
     display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
     background: #fff; border: 1px solid var(--c-border);
     border-radius: var(--r-sm); padding: 14px 16px;
-    color: var(--c-primary-ink); font-size: 15px; font-weight: 500;
+    color: var(--c-primary-ink); font-size: var(--fs-15); font-weight: 500;
     transition: border-color .15s ease, transform .15s ease;
   }
   .card:hover { border-color: var(--c-accent); transform: translateY(-1px); }
-  .card__code { font-size: 12.5px; color: var(--c-muted); font-weight: 400; }
+  .card__code { font-size: var(--fs-13); color: var(--c-muted); font-weight: 400; }
 
   .rates { background: var(--c-bg); }
   .rates__inner { padding-block: 40px 72px; }
   .rates__title {
     margin: 0 0 20px; font-family: var(--font-serif); font-weight: 600;
-    font-size: 22px; color: var(--c-primary);
+    font-size: var(--fs-22); color: var(--c-primary);
   }
   .rates__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
   .rate {
@@ -266,10 +270,10 @@ const itemListJsonLd = {
     background: #fff; border: 1px solid var(--c-border);
     border-radius: var(--r-lg); padding: 24px;
   }
-  .rate__label { font-size: 14px; color: var(--c-muted); }
-  .rate__value { font-size: 30px; font-weight: 600; color: var(--c-primary); }
-  .rate__per { font-size: 13px; color: var(--c-muted); }
-  .rates__note { margin: 16px 0 0; font-size: 14px; color: var(--c-muted); }
+  .rate__label { font-size: var(--fs-14); color: var(--c-muted); }
+  .rate__value { font-size: var(--fs-30); font-weight: 600; color: var(--c-primary); }
+  .rate__per { font-size: var(--fs-13); color: var(--c-muted); }
+  .rates__note { margin: 16px 0 0; font-size: var(--fs-14); color: var(--c-muted); }
 
   .cta { background: var(--c-primary); color: #fff; }
   .cta__inner { padding-block: 60px; text-align: center; }
@@ -277,7 +281,7 @@ const itemListJsonLd = {
     margin: 0 auto; color: #fff; font-weight: 500;
     font-size: clamp(26px,3.2vw,40px); line-height: 1.1; max-width: 22ch;
   }
-  .cta__sub { margin: 14px auto 26px; font-size: 17px; color: var(--c-on-primary-soft); max-width: 52ch; }
+  .cta__sub { margin: 14px auto 26px; font-size: var(--fs-17); color: var(--c-on-primary-soft); max-width: 52ch; }
 
   @media (max-width: 880px) {
     .cards { grid-template-columns: repeat(2, 1fr); }

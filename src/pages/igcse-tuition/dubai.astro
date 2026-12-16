@@ -1,4 +1,6 @@
 ---
+import GuideLinks from '../../components/sections/GuideLinks.astro';
+import { guidesByPage } from '../../data/guides';
 import HomeLayout from '../../layouts/HomeLayout.astro';
 import PageHeader from '../../components/sections/PageHeader.astro';
 import Faq from '../../components/sections/Faq.astro';
@@ -173,6 +175,7 @@ const faqs = [
   </section>
 
   <Faq items={faqs} />
+  <GuideLinks slugs={guidesByPage.gulf} />
   <CtaBand
     title="Give your child a Dubai-schedule-friendly head start."
     sub="Book a free trial class — meet the teacher, see the method, no commitment."
@@ -215,7 +218,7 @@ const faqs = [
   }
   .gcard__title {
     margin: 0 0 8px;
-    font-size: 19px;
+    font-size: var(--fs-19);
     color: var(--c-primary-ink);
   }
   .gcard__body {

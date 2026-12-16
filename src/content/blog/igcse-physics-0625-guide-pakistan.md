@@ -1,5 +1,6 @@
 ---
 title: "IGCSE Physics (0625): The Complete Guide for Pakistani Students"
+seoTitle: "IGCSE Physics 0625: Complete Guide for Pakistan"
 description: "Everything Pakistani students need on IGCSE Physics 0625 — exam structure, topics, Core vs Extended, and how to prepare for May/June 2027."
 pubDate: 2026-09-27
 updatedDate: 2026-12-14

@@ -5,6 +5,7 @@ import SubjectLayout from '../../layouts/SubjectLayout.astro';
 import Button from '../../components/ui/Button.astro';
 import { marlbridgeUrlFor } from '../../data/marlbridge-links';
 import { site, whatsappLink } from '../../data/site';
+import GuideLinks from '../../components/sections/GuideLinks.astro';
 
 export async function getStaticPaths() {
   const subjects = await getCollection('subjects', ({ data }) => !data.draft);
@@ -21,7 +22,8 @@ const { entry, boardPages } = Astro.props;
 const subjectSlug = entry.id;
 const LEVEL_ORDER = ['a-levels', 'igcse', 'o-levels'];
 const LEVEL_LABELS: Record<string, string> = { 'a-levels': 'A Level', 'igcse': 'IGCSE', 'o-levels': 'O Level' };
-const BOARD_LABELS: Record<string, string> = { cambridge: 'Cambridge', edexcel: 'Edexcel', aqa: 'AQA' };
+const BOARD_LABELS: Record<string, string> = { cambridge: 'Cambridge', edexcel: 'Edexcel', aqa: 'AQA', oxfordaqa: 'OxfordAQA' };
+const BOARD_ORDER = ['cambridge', 'edexcel', 'aqa', 'oxfordaqa'];
 type BoardEntry = { subject: string; board: string; levelSlug: string; levelLabel: string; boardLabel: string; syllabusCode: string; subjectName: string; };
 const grouped: Record<string, BoardEntry[]> = {};
 const groupFees: number[] = [];
@@ -38,7 +40,22 @@ for (const bp of boardPages) {
   });
 }
 const boardLevels = LEVEL_ORDER.filter((l) => grouped[l]?.length);
+// Levels and boards come from this subject's own course pages (audit 3.1.8: the typed lists
+// claimed levels and boards some subjects do not have). A subject with no course page yet keeps
+// its typed lists.
+const offeredLevels = ['o-levels', 'igcse', 'a-levels'].filter((l) => grouped[l]?.length).map((l) => LEVEL_LABELS[l]);
+const offeredBoards = BOARD_ORDER.filter((b) => Object.values(grouped).flat().some((e) => e.board === b)).map((b) => BOARD_LABELS[b]);
+const andList = (items: string[]) => items.length > 1 ? `${items.slice(0, -1).join(', ')} & ${items[items.length - 1]}` : items[0];
 const { data } = entry;
+// Our guides on this subject: posts whose address names it (a few subjects are written shorter
+// in guide addresses), newest first, at most five
+const GUIDE_WORD: Record<string, string> = { mathematics: 'maths', 'urdu-language': 'urdu', 'english-language': 'english' };
+const guideWord = GUIDE_WORD[entry.id] ?? entry.id;
+const subjectGuides = (await getCollection('blog', ({ data: d }) => !d.draft))
+  .filter((post) => `-${post.id}-`.includes(`-${guideWord}-`))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 5)
+  .map((post) => post.id);
 const trialHref = `/contact/?${new URLSearchParams({ course: data.name })}`;
 const { Content } = await render(entry);
 
@@ -76,7 +93,7 @@ const wa = whatsappLink(`Hi! I'd like to ask about ${data.name} classes.`);
         <a href="/subjects/">Subjects</a><span aria-hidden="true">/</span>
         <span class="crumb__current">{data.name}</span>
       </nav>
-      <p class="shero__eyebrow">{data.eyebrow}</p>
+      <p class="shero__eyebrow">{offeredLevels.length ? `${offeredLevels.join(' · ')} — ${andList(offeredBoards)}` : data.eyebrow}</p>
       <h1 class="shero__title">{data.title}</h1>
       <p class="shero__sub">{data.subcopy}</p>
       <div class="shero__cta">
@@ -124,10 +141,10 @@ const wa = whatsappLink(`Hi! I'd like to ask about ${data.name} classes.`);
         <h3 class="glance__title">At a glance</h3>
         <dl class="glance__rows">
           <div class="glance__row">
-            <dt>Levels</dt><dd>{data.levels.join(' · ')}</dd>
+            <dt>Levels</dt><dd>{(offeredLevels.length ? offeredLevels : data.levels).join(' · ')}</dd>
           </div>
           <div class="glance__row">
-            <dt>Boards</dt><dd>{data.boards.join(' · ')}</dd>
+            <dt>Boards</dt><dd>{(offeredBoards.length ? offeredBoards : data.boards).join(' · ')}</dd>
           </div>
           <div class="glance__row">
             <dt>Format</dt><dd>{data.format}</dd>
@@ -174,6 +191,8 @@ const wa = whatsappLink(`Hi! I'd like to ask about ${data.name} classes.`);
   )}
 
   <!-- CTA band -->
+  <GuideLinks slugs={subjectGuides} heading={`Our ${data.name.toLowerCase()} guides`} />
+
   <section class="cta">
     <div class="container container--narrow cta__inner">
       <h2 class="cta__title">See if {data.name} online is right for your child.</h2>
@@ -201,7 +220,7 @@ const wa = whatsappLink(`Hi! I'd like to ask about ${data.name} classes.`);
     padding-block: 30px 76px;
   }
   .crumb {
-    font-size: 13px;
+    font-size: var(--fs-13);
     color: var(--c-on-primary-faint);
     display: flex;
     gap: 8px;
@@ -216,7 +235,7 @@ const wa = whatsappLink(`Hi! I'd like to ask about ${data.name} classes.`);
   }
   .shero__eyebrow {
     margin: 40px 0 16px;
-    font-size: 13px;
+    font-size: var(--fs-13);
     letter-spacing: 0.24em;
     text-transform: uppercase;
     color: var(--c-accent);
@@ -258,13 +277,13 @@ const wa = whatsappLink(`Hi! I'd like to ask about ${data.name} classes.`);
   }
   .fact__value {
     font-family: var(--font-serif);
-    font-size: 30px;
+    font-size: var(--fs-30);
     color: var(--c-primary);
     line-height: 1;
   }
   .fact__label {
     margin-top: 6px;
-    font-size: 13.5px;
+    font-size: var(--fs-14);
     color: var(--c-muted);
   }
 
@@ -286,7 +305,7 @@ const wa = whatsappLink(`Hi! I'd like to ask about ${data.name} classes.`);
   }
   .prose {
     margin-top: 20px;
-    font-size: 17px;
+    font-size: var(--fs-17);
     line-height: 1.75;
   }
   .prose :global(p) {
@@ -300,7 +319,7 @@ const wa = whatsappLink(`Hi! I'd like to ask about ${data.name} classes.`);
     margin: 36px 0 16px;
     font-family: var(--font-serif);
     font-weight: 600;
-    font-size: 23px;
+    font-size: var(--fs-22);
     color: var(--c-primary);
   }
   .topics {
@@ -316,7 +335,7 @@ const wa = whatsappLink(`Hi! I'd like to ask about ${data.name} classes.`);
     border: 1px solid var(--c-border);
     border-radius: var(--r-sm);
     padding: 12px 14px;
-    font-size: 15px;
+    font-size: var(--fs-15);
     color: var(--c-primary-ink);
   }
   .topic__bullet {
@@ -338,7 +357,7 @@ const wa = whatsappLink(`Hi! I'd like to ask about ${data.name} classes.`);
     margin: 0;
     font-family: var(--font-serif);
     font-weight: 600;
-    font-size: 22px;
+    font-size: var(--fs-22);
     color: var(--c-primary);
   }
   .glance__rows {
@@ -346,7 +365,7 @@ const wa = whatsappLink(`Hi! I'd like to ask about ${data.name} classes.`);
     display: flex;
     flex-direction: column;
     gap: 14px;
-    font-size: 15px;
+    font-size: var(--fs-15);
   }
   .glance__row {
     display: flex;
@@ -385,7 +404,7 @@ const wa = whatsappLink(`Hi! I'd like to ask about ${data.name} classes.`);
   .glance__ask:hover {
     border-color: var(--c-accent);
   }
-  .glance__mb { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: var(--c-text); text-align: center; }
+  .glance__mb { margin: 14px 0 0; font-size: var(--fs-14); line-height: 1.5; color: var(--c-text); text-align: center; }
   .glance__mb a { color: var(--c-primary); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 
   /* cta band */
@@ -407,7 +426,7 @@ const wa = whatsappLink(`Hi! I'd like to ask about ${data.name} classes.`);
   }
   .cta__sub {
     margin: 16px auto 28px;
-    font-size: 17px;
+    font-size: var(--fs-17);
     color: var(--c-on-primary-soft);
     max-width: 50ch;
   }
@@ -445,7 +464,7 @@ const wa = whatsappLink(`Hi! I'd like to ask about ${data.name} classes.`);
   .boards__level { margin-bottom: 32px; }
   .boards__level:last-child { margin-bottom: 0; }
   .boards__level-head {
-    font-size: 13px; letter-spacing: .12em; text-transform: uppercase;
+    font-size: var(--fs-13); letter-spacing: .12em; text-transform: uppercase;
     color: var(--c-muted); font-weight: 700; margin: 0 0 14px;
   }
   .boards__cards { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -453,12 +472,12 @@ const wa = whatsappLink(`Hi! I'd like to ask about ${data.name} classes.`);
     display: flex; align-items: center; gap: 12px;
     background: #fff; border: 1px solid var(--c-border);
     border-radius: var(--r-md); padding: 14px 18px;
-    font-size: 15px; color: var(--c-primary-ink); min-width: 180px;
+    font-size: var(--fs-15); color: var(--c-primary-ink); min-width: 180px;
     transition: border-color .15s, box-shadow .15s;
   }
   .boards__card:hover { border-color: var(--c-primary); box-shadow: 0 2px 12px rgba(58,72,133,.12); }
   .boards__card-board { font-weight: 600; flex: 1; }
-  .boards__card-code { font-size: 13px; color: var(--c-muted); font-family: monospace; }
+  .boards__card-code { font-size: var(--fs-13); color: var(--c-muted); font-family: monospace; }
   .boards__card-arrow { color: var(--c-primary); font-weight: 700; margin-left: auto; }
 
 </style>

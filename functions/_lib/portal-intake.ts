@@ -75,7 +75,7 @@ export function newEnquiryId(now = new Date()): string {
   return `LA-${now.toISOString().slice(2, 10).replace(/-/g, '')}-${tail}`;
 }
 
-export interface LaEnquiry { name: string; phone: string; email: string; klass: string; details: string; source: string }
+export interface LaEnquiry { name: string; phone: string; email: string; klass: string; details: string; source: string; enquirer?: 'parent' | 'student' }
 
 /** The form's fields as the portal's intake expects them */
 export function laIntakeBody(form: LaEnquiry, enquiryId: string, emailFailed: boolean, now = new Date()): IntakeBody {
@@ -90,6 +90,8 @@ export function laIntakeBody(form: LaEnquiry, enquiryId: string, emailFailed: bo
     email: clip(form.email, 255),
     level: clip(form.klass, 200),
     message: clip(form.details, 5000),
+    // Who filled in the form; the portal shows it with the enquiry (older portals ignore it)
+    enquirer: form.enquirer,
     emailFailed: emailFailed || undefined,
     // `source` is a hidden field a visitor could change: keep it to the portal's characters
     source: { page: form.source.toLowerCase().replace(/[^a-z0-9/_-]/g, '').slice(0, 40) || 'website' },
