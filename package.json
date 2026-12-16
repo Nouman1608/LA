@@ -11,7 +11,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "node --experimental-strip-types --test scripts/test-portal-intake.mjs && node --experimental-strip-types scripts/check-prices.mjs && node --experimental-strip-types scripts/test-search-snippets.mjs && node scripts/check-type-scale.mjs && node scripts/check-routes.mjs",
+    "test": "node --experimental-strip-types --test scripts/test-portal-intake.mjs scripts/test-visit-source.mjs && node --experimental-strip-types scripts/check-prices.mjs && node --experimental-strip-types scripts/test-search-snippets.mjs && node scripts/check-type-scale.mjs && node scripts/check-routes.mjs",
     "astro": "astro"
   },
   "dependencies": {

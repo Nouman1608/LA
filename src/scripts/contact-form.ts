@@ -3,6 +3,8 @@
  * Without JS the form natively POSTs to /api/contact, which redirects to
  * /contact/?sent=1. With JS we submit via fetch and swap in the success panel.
  */
+import { recordVisit } from './visit-source';
+
 const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
 
 /**
@@ -32,20 +34,21 @@ if (form) {
   if (!grade.value) grade.value = (params.get('level') ?? '').slice(0, 80);
   if (!details.value) details.value = (params.get('course') ?? '').slice(0, 240);
 
-  // Where the enquiry came from, for the staff email: the page, the site that sent the visitor,
-  // and any utm_ campaign tags the visitor arrived with (kept in this tab's storage across pages)
-  try {
-    const keep = ['utm_source', 'utm_medium', 'utm_campaign'].map((k) => [k, params.get(k)] as const).filter(([, v]) => v);
-    if (keep.length) sessionStorage.setItem('la_campaign', keep.map(([k, v]) => `${k}=${v}`).join('&'));
-    const set = (name: string, value: string) => {
-      const input = form.elements.namedItem(name) as HTMLInputElement | null;
-      if (input) input.value = value.slice(0, 300);
-    };
-    set('page', window.location.pathname);
-    set('referrer', document.referrer);
-    set('campaign', sessionStorage.getItem('la_campaign') ?? '');
-  } catch {
-    /* storage can be blocked: the enquiry still goes */
+  // Where the enquiry came from, for the staff email (see visit-source.ts)
+  const visit = recordVisit();
+  const set = (name: string, value: string) => {
+    const input = form.elements.namedItem(name) as HTMLInputElement | null;
+    if (input) input.value = value.slice(0, 300);
+  };
+  set('page', window.location.pathname);
+  if (visit) {
+    const { first, latest } = visit;
+    set('landing', first.landing);
+    set('referrer', first.referrer);
+    set('campaign', first.campaign);
+    if (JSON.stringify(first) !== JSON.stringify(latest)) {
+      set('latest', [latest.landing, latest.referrer, latest.campaign].filter(Boolean).join(' · '));
+    }
   }
 
   const submit = form.querySelector<HTMLButtonElement>('[data-form-submit]');
