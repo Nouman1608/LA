@@ -79,6 +79,16 @@ const pageTitle = `${searchTitle} | ${site.name}`.length <= 60 ? `${searchTitle}
     </div>
   </article>
 
+  <script>
+    // Fills <span data-weeks-until="YYYY-MM-DD"> in a post with the weeks left on the day it is
+    // read. Once under a week remains, or without JavaScript, the sentence shows the date alone.
+    for (const el of document.querySelectorAll<HTMLElement>('[data-weeks-until]')) {
+      const days = (Date.parse(`${el.dataset.weeksUntil}T00:00:00+05:00`) - Date.now()) / 86_400_000;
+      const weeks = Math.round(days / 7);
+      if (days >= 7) el.textContent = `, about ${weeks} ${weeks === 1 ? 'week' : 'weeks'} from today`;
+    }
+  </script>
+
   {entry.id !== 'a-level-psychology-9990-guide-pakistan' && <CtaBand
     title="Want results like these for your child?"
     sub="Book a free trial class with an experienced, board-trained teacher — no commitment."

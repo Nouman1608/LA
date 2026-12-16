@@ -11,6 +11,9 @@
  *  Boundaries are UTC midnight (05:00 PKT), matching the original logic.
  *  Renders nothing after 26 Apr 2027 (the first May/June paper). */
 import Button from '../ui/Button.astro';
+import { publishedSubjects } from '../../data/catalogue';
+
+const subjectCount = (await publishedSubjects()).length;
 
 /** [phase, exclusive end date]. Single source of truth — the build-time render
  *  and the runtime script below both read this, so they cannot drift apart. */
@@ -56,7 +59,7 @@ const copy = {
   retakes: {
     eyebrow: 'October/November 2026 series',
     title: 'Retaking this November? Three months is enough — six weeks is not.',
-    sub: 'Focused retake classes across 20 subjects, built around the paper that cost you the marks.',
+    sub: `Focused retake classes across ${subjectCount} subjects, built around the paper that cost you the marks.`,
     cta: 'See retake options',
     href: '/november-2026-retakes/',
   },

@@ -1,6 +1,9 @@
 ---
 import Button from '../ui/Button.astro';
 import RatingBadge from '../ui/RatingBadge.astro';
+import { publishedSubjects } from '../../data/catalogue';
+
+const subjectCount = (await publishedSubjects()).length;
 
 interface Stat {
   value: string;
@@ -15,7 +18,7 @@ const { showStats = true } = Astro.props;
 const stats: Stat[] = [
   { value: '4,200+', label: 'Individual IGCSE and A Level subject grades at A or A* since 2016', href: '/results/' },
   { value: '9+', label: 'Years teaching' },
-  { value: '20', label: 'Subjects offered' },
+  { value: String(subjectCount), label: 'Subjects offered' },
   { value: '4', label: 'Exam boards' },
   { value: '8', label: 'Countries served' },
 ];
