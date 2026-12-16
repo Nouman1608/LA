@@ -25,6 +25,8 @@ export const site = {
   ],
   /** Opening hours of both campuses (owner, 16 December 2026). */
   campusHours: '9:00 AM to 9:00 PM',
+  /** What both campuses offer (owner, 16 December 2026). */
+  campusClasses: 'Aitchison entrance test preparation, classes for Grades 2–8, and IGCSE and A Level Chemistry, Physics, Maths, Computer Science and English',
   /** Approximate campus coordinates for LocalBusiness/Place schema. */
   geo: { lat: '31.3862971869072', lng: '74.1955190661404' },
   description:
