@@ -10,7 +10,7 @@ Every year, thousands of families across Pakistan — and Pakistani families abr
 
 The good news is that the process is predictable. Families who understand each stage and prepare early give their sons a genuine advantage. This guide walks through every step for 2027-28 entry.
 
-**Checked on 14 December 2026** against Aitchison College's [important dates](https://aitchison.edu.pk/admission/important-dates-admission), [points of entry](https://aitchison.edu.pk/admission/points-of-entry-into-aitchison), [fee structure](https://aitchison.edu.pk/admission/fee-structure), application forms and admissions FAQs. Day scholar applications closed on 30 November 2026. **Boarding applications close on 31 December 2026.**
+**Checked on 14 December 2026** against Aitchison College's [important dates](https://aitchison.edu.pk/admission/important-dates-admission), [points of entry](https://aitchison.edu.pk/admission/points-of-entry-into-aitchison), [fee structure](https://aitchison.edu.pk/admission/fee-structure), application forms and admissions FAQs. Day scholar applications closed on 30 November 2026. <strong data-until="2027-01-01">Boarding applications close on 31 December 2026.</strong><strong data-from="2027-01-01" hidden>Boarding applications closed on 31 December 2026, so 2027-28 entry is no longer open.</strong>
 
 ## Step 1: Check the age guidelines first
 
@@ -90,6 +90,6 @@ Aitchison does not publish marks or a merit list. Families are told the outcome 
 
 ## When should preparation start?
 
-Work backwards from the dates: boarding applications close on 31 December 2026 and the written tests are in the first week of June 2027. That leaves under six months of preparation from today's check, so **now is the right time to start**.
+Work backwards from the dates: the boarding deadline was set at 31 December 2026 and the written tests are in the first week of June 2027. <span data-until="2027-01-01">Apply first, then start preparing: <strong>now is the right time</strong>.</span><span data-from="2027-01-01" hidden>If you applied, <strong>now is the time to prepare</strong> for June. If not, start early for the 2028-29 cycle.</span>
 
 If you would like a structured plan — live classes in English, Maths and Urdu, marked written work, timed mocks and interview rehearsal — see our [Aitchison test preparation programme](/aitchison-test/) or [talk to us](/contact/) about a free trial class. Preparing for cadet colleges instead? We cover those too in our [cadet college test preparation guide](/cadet-colleges-test/).
