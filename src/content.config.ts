@@ -43,6 +43,9 @@ const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
   schema: z.object({
     title: z.string(),
+    /** A shorter title for search results when `title` is over 60 characters (the page heading
+        keeps `title`). Checked by scripts/test-search-snippets.mjs. */
+    seoTitle: z.string().max(60).optional(),
     description: z.string(),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),

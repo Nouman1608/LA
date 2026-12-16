@@ -33,6 +33,7 @@ export const footerPrograms: NavLink[] = [
   { label: 'Edexcel Tuition', href: '/edexcel-online-tuition-classes-in-pakistan/' },
   { label: 'AQA Tuition', href: '/aqa-online-tuition-classes-in-pakistan/' },
   { label: 'Retakes & Resits', href: '/november-2026-retakes/' },
+  { label: 'May/June 2027 Revision', href: '/may-june-2027-revision/' },
   { label: 'O Level Tuition Lahore', href: '/o-level-tuition-lahore/' },
   { label: 'O Level Tuition Karachi', href: '/o-level-tuition-karachi/' },
   { label: 'Junior Campus (Grade 2–8)', href: '/junior-campus/' },

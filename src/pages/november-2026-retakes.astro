@@ -1,4 +1,6 @@
 ---
+import GuideLinks from '../components/sections/GuideLinks.astro';
+import { guidesByPage } from '../data/guides';
 import HomeLayout from '../layouts/HomeLayout.astro';
 import PageHeader from '../components/sections/PageHeader.astro';
 import LandingBody from '../components/sections/LandingBody.astro';
@@ -110,5 +112,6 @@ const courseSchema = course({
 
   <Faq items={faqs} />
 
+  <GuideLinks slugs={guidesByPage.retakes} />
   <CtaBand title="May/June 2027 papers start 26 April. Book a free trial class and plan your resit." />
 </HomeLayout>

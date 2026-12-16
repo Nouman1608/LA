@@ -1,4 +1,6 @@
 ---
+import GuideLinks from '../components/sections/GuideLinks.astro';
+import { guidesByPage } from '../data/guides';
 import HomeLayout from '../layouts/HomeLayout.astro';
 import PageHeader from '../components/sections/PageHeader.astro';
 import Faq from '../components/sections/Faq.astro';
@@ -171,6 +173,7 @@ const faqs = [
   </section>
 
   <Faq items={faqs} />
+  <GuideLinks slugs={guidesByPage.gulf} />
   <CtaBand
     title="Home-standard teaching, wherever home is right now."
     sub="Book a free trial class — meet the teacher, see the method, no commitment."

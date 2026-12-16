@@ -5,6 +5,7 @@ import SubjectLayout from '../../layouts/SubjectLayout.astro';
 import Button from '../../components/ui/Button.astro';
 import { marlbridgeUrlFor } from '../../data/marlbridge-links';
 import { site, whatsappLink } from '../../data/site';
+import GuideLinks from '../../components/sections/GuideLinks.astro';
 
 export async function getStaticPaths() {
   const subjects = await getCollection('subjects', ({ data }) => !data.draft);
@@ -21,7 +22,8 @@ const { entry, boardPages } = Astro.props;
 const subjectSlug = entry.id;
 const LEVEL_ORDER = ['a-levels', 'igcse', 'o-levels'];
 const LEVEL_LABELS: Record<string, string> = { 'a-levels': 'A Level', 'igcse': 'IGCSE', 'o-levels': 'O Level' };
-const BOARD_LABELS: Record<string, string> = { cambridge: 'Cambridge', edexcel: 'Edexcel', aqa: 'AQA' };
+const BOARD_LABELS: Record<string, string> = { cambridge: 'Cambridge', edexcel: 'Edexcel', aqa: 'AQA', oxfordaqa: 'OxfordAQA' };
+const BOARD_ORDER = ['cambridge', 'edexcel', 'aqa', 'oxfordaqa'];
 type BoardEntry = { subject: string; board: string; levelSlug: string; levelLabel: string; boardLabel: string; syllabusCode: string; subjectName: string; };
 const grouped: Record<string, BoardEntry[]> = {};
 const groupFees: number[] = [];
@@ -38,7 +40,22 @@ for (const bp of boardPages) {
   });
 }
 const boardLevels = LEVEL_ORDER.filter((l) => grouped[l]?.length);
+// Levels and boards come from this subject's own course pages (audit 3.1.8: the typed lists
+// claimed levels and boards some subjects do not have). A subject with no course page yet keeps
+// its typed lists.
+const offeredLevels = ['o-levels', 'igcse', 'a-levels'].filter((l) => grouped[l]?.length).map((l) => LEVEL_LABELS[l]);
+const offeredBoards = BOARD_ORDER.filter((b) => Object.values(grouped).flat().some((e) => e.board === b)).map((b) => BOARD_LABELS[b]);
+const andList = (items: string[]) => items.length > 1 ? `${items.slice(0, -1).join(', ')} & ${items[items.length - 1]}` : items[0];
 const { data } = entry;
+// Our guides on this subject: posts whose address names it (a few subjects are written shorter
+// in guide addresses), newest first, at most five
+const GUIDE_WORD: Record<string, string> = { mathematics: 'maths', 'urdu-language': 'urdu', 'english-language': 'english' };
+const guideWord = GUIDE_WORD[entry.id] ?? entry.id;
+const subjectGuides = (await getCollection('blog', ({ data: d }) => !d.draft))
+  .filter((post) => `-${post.id}-`.includes(`-${guideWord}-`))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 5)
+  .map((post) => post.id);
 const trialHref = `/contact/?${new URLSearchParams({ course: data.name })}`;
 const { Content } = await render(entry);
 
@@ -76,7 +93,7 @@ const wa = whatsappLink(`Hi! I'd like to ask about ${data.name} classes.`);
         <a href="/subjects/">Subjects</a><span aria-hidden="true">/</span>
         <span class="crumb__current">{data.name}</span>
       </nav>
-      <p class="shero__eyebrow">{data.eyebrow}</p>
+      <p class="shero__eyebrow">{offeredLevels.length ? `${offeredLevels.join(' · ')} — ${andList(offeredBoards)}` : data.eyebrow}</p>
       <h1 class="shero__title">{data.title}</h1>
       <p class="shero__sub">{data.subcopy}</p>
       <div class="shero__cta">
@@ -124,10 +141,10 @@ const wa = whatsappLink(`Hi! I'd like to ask about ${data.name} classes.`);
         <h3 class="glance__title">At a glance</h3>
         <dl class="glance__rows">
           <div class="glance__row">
-            <dt>Levels</dt><dd>{data.levels.join(' · ')}</dd>
+            <dt>Levels</dt><dd>{(offeredLevels.length ? offeredLevels : data.levels).join(' · ')}</dd>
           </div>
           <div class="glance__row">
-            <dt>Boards</dt><dd>{data.boards.join(' · ')}</dd>
+            <dt>Boards</dt><dd>{(offeredBoards.length ? offeredBoards : data.boards).join(' · ')}</dd>
           </div>
           <div class="glance__row">
             <dt>Format</dt><dd>{data.format}</dd>
@@ -174,6 +191,8 @@ const wa = whatsappLink(`Hi! I'd like to ask about ${data.name} classes.`);
   )}
 
   <!-- CTA band -->
+  <GuideLinks slugs={subjectGuides} heading={`Our ${data.name.toLowerCase()} guides`} />
+
   <section class="cta">
     <div class="container container--narrow cta__inner">
       <h2 class="cta__title">See if {data.name} online is right for your child.</h2>

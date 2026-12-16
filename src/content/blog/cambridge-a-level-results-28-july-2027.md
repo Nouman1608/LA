@@ -1,5 +1,6 @@
 ---
 title: "Cambridge A Level Results Move to 28 July 2027: What It Means"
+seoTitle: "Cambridge A Level Results on 28 July 2027: What It Means"
 description: "From 2027, Cambridge AS & A Level June results come out on 28 July, almost two weeks earlier. What changes for Pakistani and Gulf students, and what stays the same."
 pubDate: 2026-11-15
 draft: false

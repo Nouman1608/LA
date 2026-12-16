@@ -53,6 +53,18 @@ for (const [name, src] of read('src/content/subjects')) {
   check(`subjects/${name}`, seoDescription(src) ?? field(src, 'subcopy'), fee);
   hubs++;
 }
+// Blog posts: the title search results show (the short `seoTitle`, else the title) fits in 60
+// characters (audit 3.2.4); the page heading keeps the full title
+let posts = 0;
+for (const name of readdirSync('src/content/blog').filter((n) => n.endsWith('.md'))) {
+  const src = readFileSync(join('src/content/blog', name), 'utf8');
+  if (/^draft: true/m.test(src)) continue;
+  const shown = field(src, 'seoTitle') ?? field(src, 'title');
+  if (!shown) { problems.push(`blog/${name}: no title`); continue; }
+  if (shown.length > 60) problems.push(`blog/${name}: search title is ${shown.length} characters (limit 60); add a shorter seoTitle`);
+  posts++;
+}
+
 // The helper itself: a description already saying both is left alone
 const both = 'Chemistry from ₨ 19,000/month. Free trial class.';
 if (withPriceAndTrial(both, '19,000') !== both) problems.push('a description with both facts was changed');
@@ -61,4 +73,4 @@ if (problems.length) {
   console.error(`Search descriptions:\n${problems.join('\n')}`);
   process.exit(1);
 }
-console.log(`Search descriptions: ${courses} course pages and ${hubs} subject hubs carry the price and the free trial class, all within ${SNIPPET_MAX} characters.`);
+console.log(`Search descriptions: ${courses} course pages and ${hubs} subject hubs carry the price and the free trial class, all within ${SNIPPET_MAX} characters; ${posts} blog titles fit in 60.`);

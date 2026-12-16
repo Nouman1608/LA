@@ -11,6 +11,8 @@ import { levelCopy } from '../../data/level-copy';
 import JsonLd from '../../components/seo/JsonLd.astro';
 import Button from '../../components/ui/Button.astro';
 import { site } from '../../data/site';
+import GuideLinks from '../../components/sections/GuideLinks.astro';
+import { guidesByPage } from '../../data/guides';
 import { levelHubName } from '../../data/levels';
 import { compareSubjects } from '../../data/subject-order';
 
@@ -186,6 +188,8 @@ const itemListJsonLd = {
         </p>
       </div>
     </section>
+
+    <GuideLinks slugs={guidesByPage[levelSlug] ?? []} />
 
     <section class="cta">
       <div class="container container--narrow cta__inner">

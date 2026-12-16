@@ -1,4 +1,6 @@
 ---
+import GuideLinks from '../components/sections/GuideLinks.astro';
+import { guidesByPage } from '../data/guides';
 import HomeLayout from '../layouts/HomeLayout.astro';
 import PageHeader from '../components/sections/PageHeader.astro';
 import LandingBody from '../components/sections/LandingBody.astro';
@@ -252,6 +254,7 @@ const faqs = [
     ]}
   />
   <Faq items={faqs} />
+  <GuideLinks slugs={guidesByPage.aitchison} />
   <CtaBand
     title="Give your child the best shot at Aitchison."
     sub="Start with a free trial class — meet the teacher, see the method, no commitment."

@@ -30,7 +30,7 @@ const walk = (dir) => {
     if (statSync(path).isDirectory()) walk(path);
     else if (/\.(astro|ts|md|mdx)$/.test(name)) {
       readFileSync(path, 'utf8').split('\n').forEach((line, i) => {
-        for (const m of line.matchAll(/(?:Rs\.? ?|₨ ?)(\d{1,3}(?:,\d{3})+|\d{4,})/g)) {
+        for (const m of line.matchAll(/(?:Rs\.? ?|₨ ?|PKR ?)(\d{1,3}(?:,\d{3})+|\d{4,})/g)) {
           const amount = Number(m[1].replace(/,/g, ''));
           if (!allowed.has(Math.round(amount))) found.push(`${path}:${i + 1}  ${m[0]}`);
         }

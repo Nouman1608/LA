@@ -1,0 +1,102 @@
+---
+import HomeLayout from '../layouts/HomeLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import LandingBody from '../components/sections/LandingBody.astro';
+import Faq from '../components/sections/Faq.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+import GuideLinks from '../components/sections/GuideLinks.astro';
+import JsonLd from '../components/seo/JsonLd.astro';
+import { course } from '../components/seo/schemas';
+import { site } from '../data/site';
+import { pkFees, rupees } from '../data/pricing';
+
+// May/June 2027 revision (audit 3.4: the next seasonal page, before the home page banner's
+// November results phase ends on 28 January). Dates as on the timetable guide
+// (/blog/cambridge-may-june-2027-exam-timetable-pakistan/) and the retakes page.
+const title = `May/June 2027 Revision Classes for IGCSE, O & A Level | ${site.name}`;
+const description = `Cambridge May/June 2027 papers run from 26 April to 11 June. Live online revision for IGCSE, O Level and A Level, from ${rupees(pkFees.groupIgcse)}/month. Free trial class.`;
+
+const points = [
+  {
+    title: 'Papers run from 26 April to 11 June 2027',
+    body: 'That is the Cambridge Zone 4 window that Pakistan has used in previous series; your centre confirms the zone and your exact papers. AS and A Level results for the series come out on 28 July 2027.',
+  },
+  {
+    title: 'Start from the papers, not the textbook',
+    body: 'Revision is built around timed past papers, marked by your teacher, so the weeks go into the components and command words that cost marks rather than re-reading the whole syllabus.',
+  },
+  {
+    title: 'The board your school follows',
+    body: 'Classes are board-specific: Cambridge, Pearson Edexcel, AQA or OxfordAQA, taught from the official specification by experienced, board-trained teachers.',
+  },
+  {
+    title: 'Live, with recordings and marked work',
+    body: 'Every class is live, so students ask questions as they go. Written work is marked every week, each class is recorded for revision, and parents get progress reports.',
+  },
+  {
+    title: 'First sitting or resit, one subject or several',
+    body: 'Students sitting for the first time and students resitting a November grade join the same way. Fees are per subject, so take only the subjects you need.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'When are the May/June 2027 exams in Pakistan?',
+    a: 'Written papers run from Monday 26 April to Friday 11 June 2027 on Cambridge\'s Zone 4 timetable. Our timetable guide lists the key IGCSE, O Level and A Level dates; always confirm your own papers with your school or exam centre.',
+  },
+  {
+    q: 'When do private-candidate entries close?',
+    a: 'Through British Council Pakistan: Cambridge International, normal stage Thursday 4 February 2027 and late stage 1 Wednesday 17 March 2027 (extra fee); Pearson Edexcel, normal stage 12 March 2027 and late stage 13 April 2027; OxfordAQA, normal stage 22 February 2027. An entry is submitted only once the fee is paid.',
+  },
+  {
+    q: 'How much do revision classes cost?',
+    a: `The same as our standard rates: ${rupees(pkFees.groupIgcse)} per subject per month for O Level and IGCSE groups, and ${rupees(pkFees.groupALevel)} for A Level. One-to-one classes are ${rupees(pkFees.oneToOneIgcse)} per class at O Level and IGCSE and ${rupees(pkFees.oneToOneALevel)} at A Level. 20% off from three subjects, and 10% off for up to two siblings.`,
+  },
+  {
+    q: 'Is it too late to start?',
+    a: 'The earlier the better, but a focused plan on the paper that matters most still pays off in the weeks before the first exam. Tell us the papers and dates, and we will suggest what to prioritise.',
+  },
+  {
+    q: 'Is there a free trial class?',
+    a: 'Yes: one full free trial class with the teacher who would take you, before you commit to anything.',
+  },
+];
+
+const courseSchema = course({
+  name: 'May/June 2027 Revision for IGCSE, O Level and A Level',
+  description: 'Live online revision for the Cambridge May/June 2027 series and the matching Pearson Edexcel, AQA and OxfordAQA sittings, for first-time candidates and resits.',
+  url: '/may-june-2027-revision/',
+});
+---
+
+<HomeLayout title={title} description={description} canonical="/may-june-2027-revision/" topBar={false}>
+  <JsonLd slot="head" data={courseSchema} />
+
+  <PageHeader
+    eyebrow="May/June 2027 series"
+    crumb="May/June 2027 Revision"
+    title="Revise properly for May/June 2027."
+    sub="Papers run from 26 April to 11 June 2027. Live online revision for IGCSE, O Level and A Level, built around past papers."
+    actions={{ whatsappMessage: 'Hi! I would like to ask about May/June 2027 revision classes.' }}
+  />
+
+  <LandingBody
+    lead="Whether this is the first sitting or a resit after November, the months before 26 April decide the grade. Our revision classes are the same live, board-specific classes as the rest of the year, focused on past papers and the components that cost marks."
+    pointsTitle="How our revision classes work"
+    points={points}
+    relatedTitle="Popular subjects"
+    related={[
+      { label: 'Chemistry', href: '/subjects/chemistry/' },
+      { label: 'Physics', href: '/subjects/physics/' },
+      { label: 'Biology', href: '/subjects/biology/' },
+      { label: 'Mathematics', href: '/subjects/mathematics/' },
+      { label: 'Economics', href: '/subjects/economics/' },
+      { label: 'All subjects', href: '/subjects/' },
+    ]}
+  />
+
+  <Faq items={faqs} />
+
+  <GuideLinks slugs={['cambridge-may-june-2027-exam-timetable-pakistan', 'private-candidate-registration-may-june-2027-pakistan', 'how-to-use-past-papers-effectively', 'mock-exams-o-level-a-level-pakistan-guide', 'cambridge-a-level-results-28-july-2027']} />
+  <CtaBand title="May/June 2027 papers start 26 April. Book a free trial class." />
+</HomeLayout>

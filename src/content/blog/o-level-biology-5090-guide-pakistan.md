@@ -1,5 +1,6 @@
 ---
 title: "O Level Biology (5090): The Complete Guide for Pakistani Students"
+seoTitle: "O Level Biology 5090: Complete Guide for Pakistan"
 description: "Everything Pakistani students need on Cambridge O Level Biology 5090 — syllabus, papers, marks, past papers and how to prepare for an A* in 2026/2027."
 pubDate: 2026-09-15
 draft: false

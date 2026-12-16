@@ -1,5 +1,6 @@
 ---
 title: "A Level Chemistry Tutor Online in Pakistan: How to Choose the Right One"
+seoTitle: "A Level Chemistry Tutor Online in Pakistan: How to Choose"
 description: "Looking for an online A Level chemistry tutor in Pakistan? What to check before you pay: board expertise, class format, real costs and trial-class questions."
 pubDate: 2026-07-20
 draft: false
