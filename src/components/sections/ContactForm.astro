@@ -40,9 +40,7 @@ const sitekey =
     data-contact-form
   >
     {source !== 'contact-page' && <h3 class="leadform__title">{heading}</h3>}
-    <p class="leadform__note">{source === 'contact-page'
-      ? 'Fields marked * are required.'
-      : 'Phone is required so we can arrange your trial. Email is optional.'}</p>
+    <p class="leadform__note">Fields marked * are required. We use your phone number to arrange the free trial class.</p>
 
     <input type="hidden" name="source" value={source} />
     <input type="hidden" name="redirect" value="/contact/?sent=1" />
@@ -58,27 +56,35 @@ const sitekey =
     </div>
 
     <div class="leadform__fields">
+      <!-- Who fills in the form, so the school portal files the name as a parent's or a student's -->
+      <fieldset class="choice">
+        <legend class="field__label">Who is filling in this form? *</legend>
+        <div class="choice__options">
+          <label class="choice__option"><input type="radio" name="enquirer" value="parent" required /> A parent or guardian</label>
+          <label class="choice__option"><input type="radio" name="enquirer" value="student" /> The student</label>
+        </div>
+      </fieldset>
       <label class="field">
-        <span class="visually-hidden">Full name</span>
-        <input name="name" placeholder="Full name" autocomplete="name" required />
+        <span class="field__label">Your full name *</span>
+        <input name="name" placeholder="e.g. Ayesha Khan" autocomplete="name" required />
       </label>
       <div class="field-row">
         <label class="field">
-          <span class="visually-hidden">Email</span>
-          <input name="email" type="email" placeholder="Email (optional)" autocomplete="email" />
+          <span class="field__label">Email (optional)</span>
+          <input name="email" type="email" placeholder="you@example.com" autocomplete="email" />
         </label>
         <label class="field">
-          <span class="visually-hidden">Phone</span>
-          <input name="phone" type="tel" placeholder="Phone" autocomplete="tel" required />
+          <span class="field__label">Phone or WhatsApp *</span>
+          <input name="phone" type="tel" placeholder="+92 300 1234567" autocomplete="tel" required />
         </label>
       </div>
       <label class="field">
-        <span class="visually-hidden">Class or grade</span>
-        <input name="class" placeholder="Class / grade (e.g. A Level Year 1)" required />
+        <span class="field__label">Class or grade *</span>
+        <input name="class" placeholder="e.g. A Level Year 1" required />
       </label>
       <label class="field">
-        <span class="visually-hidden">Subjects of interest or other details</span>
-        <textarea name="details" rows="3" placeholder="Subjects of interest / other details" required></textarea>
+        <span class="field__label">Subjects and anything else we should know *</span>
+        <textarea name="details" rows="3" placeholder="e.g. Chemistry and Physics, weekday evenings" required></textarea>
       </label>
 
       <div class="cf-turnstile" data-sitekey={sitekey} data-theme="light"></div>
@@ -120,11 +126,11 @@ const sitekey =
     padding: 32px;
     box-shadow: var(--shadow-float);
   }
+  /* A plain note, not error red: nothing is wrong before anything is typed (audit 3.1.6) */
   .leadform__note {
     margin: -12px 0 14px;
     font-size: 13px;
-    font-weight: 600;
-    color: #dc2626;
+    color: var(--c-muted);
   }
   .leadform__title {
     margin: 0 0 6px;
@@ -141,15 +147,39 @@ const sitekey =
     display: block;
     position: relative;
   }
-  .field:has([required])::after {
-    content: '*';
-    position: absolute;
-    top: 12px;
-    right: 13px;
-    color: #dc2626;
-    font-size: 16px;
-    font-weight: 700;
-    pointer-events: none;
+  /* Visible labels (audit 5.7.2): a placeholder disappears as soon as someone types */
+  .field__label {
+    display: block;
+    margin: 0 0 5px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--c-text);
+  }
+  .choice {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .choice__options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+  }
+  .choice__option {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-size: 15px;
+    color: var(--c-text);
+    cursor: pointer;
+  }
+  .leadform .choice__option input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    padding: 0;
+    accent-color: var(--c-primary);
   }
   .field-row {
     display: flex;
@@ -163,7 +193,7 @@ const sitekey =
   .leadform input,
   .leadform textarea {
     width: 100%;
-    padding: 13px 28px 13px 15px;
+    padding: 13px 15px;
     border: 1px solid var(--c-field-border);
     border-radius: var(--r-sm);
     font-size: 15px;
@@ -236,6 +266,6 @@ const sitekey =
   }
 </style>
 
-<!-- Cloudflare Turnstile widget script (loads only on pages with the form). -->
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer is:inline></script>
+<!-- The Cloudflare Turnstile script is added by contact-form.ts once the form is near the screen
+     or touched, so pages load faster (audit 3.3.3). -->
 <script src="../../scripts/contact-form.ts"></script>

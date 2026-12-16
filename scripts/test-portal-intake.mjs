@@ -45,44 +45,79 @@ test('a portal that is down is tried twice and never throws; a refusal is not re
   }
 });
 
-async function submit(extraEnv, handler) {
+// The anti-spam check is always configured in these tests and always answers yes; its own call is
+// left out of `calls`, so each test sees only the emails and the portal copy
+const passVerification = (handler) => (url) => url.startsWith('https://challenges.cloudflare.com/') ? new Response('{"success":true}') : handler(url);
+const withoutVerification = (calls) => calls.filter((c) => !c.url.startsWith('https://challenges.cloudflare.com/'));
+// The calls to one address, in order (the staff email and the acknowledgement share the mail address)
+const to = (calls, url) => calls.filter((c) => c.url.startsWith(url));
+const MAIL = 'https://api.resend.com/emails';
+
+async function submit(extraEnv, handler, fields = {}) {
   const data = new FormData();
-  for (const [k, v] of Object.entries({ name: form.name, phone: form.phone, email: form.email, class: form.klass, details: form.details, source: form.source })) data.set(k, v);
+  for (const [k, v] of Object.entries({ name: form.name, phone: form.phone, email: form.email, class: form.klass, details: form.details, source: form.source, 'cf-turnstile-response': 'token', ...fields })) data.set(k, v);
   const request = new Request('https://learnersacademy.com.pk/api/contact', { method: 'POST', body: data, headers: { accept: 'application/json' } });
   const pending = [];
   let result;
-  await withFetch(handler, async (calls) => {
-    const response = await onRequestPost({ request, env: { RESEND_API_KEY: 'test-only', CONTACT_TO: 'office@example.test', CONTACT_FROM: 'web@example.test', ...extraEnv }, waitUntil: (p) => pending.push(p) });
+  await withFetch(passVerification(handler), async (calls) => {
+    const response = await onRequestPost({ request, env: { TURNSTILE_SECRET: 'test-only', RESEND_API_KEY: 'test-only', CONTACT_TO: 'office@example.test', CONTACT_FROM: 'web@example.test', ...extraEnv }, waitUntil: (p) => pending.push(p) });
     await Promise.all(pending);
-    result = { status: response.status, calls };
+    result = { status: response.status, calls: withoutVerification(calls), body: await response.clone().text() };
   });
   return result;
 }
 
-test('the form sends the same email as before, then the portal copy, and a dead portal changes nothing', async () => {
+test('the form sends the staff email, then the portal copy, then the family\'s acknowledgement, and a dead portal changes nothing', async () => {
   const ok = () => new Response('{}', { status: 200 });
   const without = await submit({}, ok);
   const withPortal = await submit(env, (url) => { if (url.startsWith(env.PORTAL_INTAKE_URL)) throw new Error('down'); return new Response('{}'); });
-  assert.deepEqual([without.status, without.calls.length, withPortal.status], [200, 1, 200]);
-  assert.equal(withPortal.calls[0].url, 'https://api.resend.com/emails');
+  assert.deepEqual([without.status, without.calls.length, withPortal.status], [200, 2, 200]);
+  assert.equal(withPortal.calls[0].url, MAIL);
   assert.equal(withPortal.calls[0].init.body, without.calls[0].init.body);
-  assert.equal(withPortal.calls[1].url, env.PORTAL_INTAKE_URL);
+  assert.equal(to(withPortal.calls, env.PORTAL_INTAKE_URL).length, 2); // tried twice: it is down
+  // The acknowledgement goes to the family, replies reach the office, and repeats nothing typed
+  const ack = JSON.parse(to(without.calls, MAIL)[1].init.body);
+  assert.deepEqual([ack.to, ack.reply_to], [[form.email], 'office@example.test']);
+  for (const typed of [form.name, form.details, form.phone]) assert.ok(!ack.html.includes(typed), typed);
+});
+
+test('no acknowledgement without an email address, or when the staff email failed', async () => {
+  const noEmail = await submit({}, () => new Response('{}'), { email: '' });
+  assert.deepEqual([noEmail.status, noEmail.calls.length], [200, 1]);
+  const failed = await submit({}, () => new Response('{}', { status: 500 }));
+  assert.deepEqual([failed.status, failed.calls.length], [502, 1]);
 });
 
 test('a failed staff email still reaches the portal, and says so', async () => {
   const result = await submit(env, (url) => new Response('{}', { status: url.includes('resend') ? 500 : 201 }));
   assert.equal(result.status, 502);
-  assert.equal(JSON.parse(result.calls[1].init.body).emailFailed, true);
+  assert.equal(JSON.parse(to(result.calls, env.PORTAL_INTAKE_URL)[0].init.body).emailFailed, true);
+});
+
+test('without the anti-spam secret every request is refused, and nothing is sent', async () => {
+  const result = await submit({ TURNSTILE_SECRET: '' }, () => new Response('{}'));
+  assert.deepEqual([result.status, result.calls.length], [503, 0]);
+  assert.match(JSON.parse(result.body).error, /WhatsApp or call us/);
+});
+
+test('who filled in the form reaches the staff email and the portal; any other value is dropped', async () => {
+  const parent = await submit(env, () => new Response('{}'), { enquirer: 'parent' });
+  assert.match(JSON.parse(parent.calls[0].init.body).html, /Filled in by:<\/strong> A parent or guardian/);
+  assert.equal(JSON.parse(to(parent.calls, env.PORTAL_INTAKE_URL)[0].init.body).enquirer, 'parent');
+  const odd = await submit(env, () => new Response('{}'), { enquirer: '<b>x</b>' });
+  assert.equal(JSON.parse(to(odd.calls, env.PORTAL_INTAKE_URL)[0].init.body).enquirer, undefined);
+  assert.match(JSON.parse(odd.calls[0].init.body).html, /Filled in by:<\/strong> Not said/);
 });
 
 test('without JavaScript, only a path on this site is a redirect target, and a failure shows no provider text', async () => {
   const post = async (redirect, resendStatus = 200) => {
     const data = new FormData();
     for (const [k, v] of Object.entries({ name: 'A', phone: '1', class: 'O Level', details: 'x', redirect })) data.set(k, v);
+    data.set('cf-turnstile-response', 'token');
     const request = new Request('https://learnersacademy.com.pk/api/contact', { method: 'POST', body: data });
     let response;
-    await withFetch(() => new Response('PROVIDER SECRET DETAIL', { status: resendStatus }), async () => {
-      response = await onRequestPost({ request, env: { RESEND_API_KEY: 'k', CONTACT_TO: 'o@example.test', CONTACT_FROM: 'w@example.test' } });
+    await withFetch(passVerification(() => new Response('PROVIDER SECRET DETAIL', { status: resendStatus })), async () => {
+      response = await onRequestPost({ request, env: { TURNSTILE_SECRET: 'k', RESEND_API_KEY: 'k', CONTACT_TO: 'o@example.test', CONTACT_FROM: 'w@example.test' } });
     });
     return response;
   };
