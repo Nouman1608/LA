@@ -67,5 +67,7 @@ Usually yes, for one or two subjects, if you start immediately and focus on the 
 
 Learners Academy has taught Cambridge, Edexcel and AQA students since 2016, live online from Bahria Town, Lahore, to families in Pakistan, the Gulf and the UK. Send us your grades and target and we will suggest a plan for free.
 
+For a resit in May/June 2027, see our [retake classes](/november-2026-retakes/). Courses by level: [A Level](/a-levels/), [IGCSE](/igcse/) and [O Level](/o-levels/). Group classes are ₨ 19,000 per subject per month for IGCSE and O Level and ₨ 24,000 for A Level; see [all fees](/pricing/).
+
 - Book a free trial class: [learnersacademy.com.pk/contact/](https://learnersacademy.com.pk/contact/)
 - WhatsApp: [+92 323 9149918](https://wa.me/923239149918)

@@ -217,9 +217,9 @@ export const teachers: Teacher[] = [
   {
     slug: 'salman-ahmad',
     name: 'Dr Salman Ahmad',
-    subject: 'Economics',
-    subjectKeys: ['economics'],
-    subjectPages: ['economics'],
+    subject: 'Economics & Business Studies',
+    subjectKeys: ['economics', 'business'],
+    subjectPages: ['economics', 'business'],
     years: 50,
     schools: ['GCU', 'LSE', 'Comsats', 'UCP'],
     blurb: 'Half a century of making markets and money make sense.',

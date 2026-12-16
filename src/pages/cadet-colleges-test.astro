@@ -7,6 +7,7 @@ import CtaBand from '../components/sections/CtaBand.astro';
 import JsonLd from '../components/seo/JsonLd.astro';
 import { course, breadcrumbList } from '../components/seo/schemas';
 import { site } from '../data/site';
+import { entryTestPrepOffer } from '../data/pricing';
 
 const title = `Cadet College Entry Test 2027: Guide & Prep | ${site.name}`;
 const description =
@@ -26,6 +27,26 @@ const breadcrumb = breadcrumbList([
 
 const checkedOn = '14 December 2026';
 
+// The colleges still taking applications for 2027 entry, worked out from their last dates each
+// time the site is built (Pakistan time), so the page never calls a closed college open
+const pkToday = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Karachi' }).format(new Date());
+const deadlines = [
+  { college: 'Hasan Abdal', last: '2026-12-15', lastText: '15 December 2026', test: '27 December 2026' },
+  { college: 'Petaro', last: '2026-12-31', lastText: '31 December 2026', test: '17 January 2027' },
+];
+const stillOpen = deadlines.filter((d) => d.last >= pkToday);
+const nowClosed = deadlines.filter((d) => d.last < pkToday);
+const listNames = (names: string[]) => names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0];
+const whenToApply = [
+  stillOpen.length
+    ? `Now, for the ${stillOpen.length === 1 ? 'college' : 'colleges'} still open: ${stillOpen.map((d) => `${d.college}’s last date is ${d.lastText} (test ${d.test})`).join(' and ')}.`
+    : 'Registration for 2027 entry has closed at all four colleges, so prepare for their next cycle.',
+  nowClosed.length
+    ? `${listNames(nowClosed.map((d) => `${d.college} (last date ${d.lastText}, test ${d.test})`))}, Kohat and PAF Sargodha have closed for 2027 entry, so prepare for their next cycle.`
+    : 'Kohat and PAF Sargodha registration for 2027 entry has closed, so prepare for their next cycle.',
+].filter((s, i) => i === 0 || stillOpen.length).join(' ');
+const hasanAbdalClosed = nowClosed.some((d) => d.college === 'Hasan Abdal');
+
 const glance = [
   { label: 'Main entry point', value: 'Class 7 or 8 (some colleges also admit at O Level / 1st Year)' },
   { label: 'Written papers', value: 'English, Urdu, Maths + intelligence/reasoning' },
@@ -33,6 +54,7 @@ const glance = [
   { label: 'Typical ages', value: 'Roughly 11–14, strictly checked per college' },
   { label: 'Test season', value: 'Varies by college: September 2026 to January 2027 for 2027 entry' },
   { label: 'Selection basis', value: 'Open merit — seats are limited and competitive' },
+  { label: 'Our preparation classes', value: entryTestPrepOffer() },
 ];
 
 const subjects = [
@@ -58,7 +80,7 @@ const colleges = [
   {
     name: 'Cadet College Hasan Abdal',
     detail:
-      'The flagship, with an intake of 120. For 2027 entry to Class 8 (O Level) the college gives 15 December 2026 as the last date to apply and 27 December 2026 as the entry test. One three-hour written test booklet covers Mathematics, English with Islamiat, and Urdu with General Science; successful boys are then called for interview and medical examination. Ages: at least 12 and not over 14 on 1 August of the year of entry (another page on cch.edu.pk still says 1 April, so confirm with the college).',
+      `The flagship, with an intake of 120. For 2027 entry to Class 8 (O Level) the college gave 15 December 2026 as the last date to apply${hasanAbdalClosed ? ' (now closed)' : ''} and 27 December 2026 as the entry test. One three-hour written test booklet covers Mathematics, English with Islamiat, and Urdu with General Science; successful boys are then called for interview and medical examination. Ages: at least 12 and not over 14 on 1 August of the year of entry (another page on cch.edu.pk still says 1 April, so confirm with the college).`,
   },
   {
     name: 'Cadet College Petaro',
@@ -138,7 +160,7 @@ const faqs = [
   },
   {
     q: 'When should we apply for the 2027 session?',
-    a: `Now, for the colleges still open. Hasan Abdal’s last date is 15 December 2026 (test 27 December 2026) and Petaro’s is 31 December 2026 (test 17 January 2027). Kohat and PAF Sargodha registration for 2027 entry has closed, so prepare for their next cycle. Checked on ${checkedOn}; confirm on each college’s website.`,
+    a: `${whenToApply} Checked on ${checkedOn}; confirm on each college’s website.`,
   },
   {
     q: 'What happens after the written test?',
@@ -147,6 +169,10 @@ const faqs = [
   {
     q: 'How competitive is admission?',
     a: 'Very. Hasan Abdal takes around 120 boys a year from applicants across Pakistan on pure merit. The written test eliminates most candidates, which is why structured practice — especially in reasoning, the section schools never teach — makes the biggest difference.',
+  },
+  {
+    q: 'What do your preparation classes cost?',
+    a: entryTestPrepOffer(),
   },
   {
     q: 'Can my son prepare online from another city or overseas?',

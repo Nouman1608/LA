@@ -7,6 +7,7 @@ import CtaBand from '../components/sections/CtaBand.astro';
 import JsonLd from '../components/seo/JsonLd.astro';
 import { course, breadcrumbList } from '../components/seo/schemas';
 import { site } from '../data/site';
+import { entryTestPrepOffer } from '../data/pricing';
 
 const title = `Aitchison College Entry Test 2027-28: Guide & Prep | ${site.name}`;
 const description =
@@ -34,6 +35,7 @@ const glance = [
   { label: 'Age criteria', value: 'Strictly enforced — no waivers' },
   { label: 'Test venue', value: 'Aitchison College, Lahore (on campus)' },
   { label: 'Results', value: 'Letter from the Principal — no public merit list' },
+  { label: 'Our preparation classes', value: entryTestPrepOffer() },
 ];
 
 const subjects = [
@@ -145,6 +147,10 @@ const faqs = [
   {
     q: 'My son studies overseas — can he still apply?',
     a: 'Yes. There is an international application form for boarding places, due by 31 December 2026. Testing takes place only at Aitchison College on the scheduled dates, although international interviews may be held on Zoom. Our live online classes are built for exactly this — your son prepares from anywhere on a schedule that fits your time zone.',
+  },
+  {
+    q: 'What do your preparation classes cost?',
+    a: entryTestPrepOffer(),
   },
   {
     q: 'Are your preparation classes online or in person?',

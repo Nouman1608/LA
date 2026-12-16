@@ -4,7 +4,10 @@ import { join } from 'node:path';
 import { pkFees } from '../src/data/pricing.ts';
 
 const fees = [pkFees.groupIgcse, pkFees.groupALevel];
-const allowed = new Set([...fees, pkFees.oneToOneIgcse, pkFees.oneToOneALevel, pkFees.junior]);
+const allowed = new Set([...fees, pkFees.oneToOneIgcse, pkFees.oneToOneALevel, pkFees.junior, pkFees.entryTestPrep]);
+// Entry-test preparation: 20% off from three subjects
+allowed.add(pkFees.entryTestPrep * pkFees.entryTestPrepDiscountFrom);
+allowed.add(Math.round(pkFees.entryTestPrep * pkFees.entryTestPrepDiscountFrom * (1 - pkFees.multiSubjectDiscount)));
 for (const fee of fees) {
   for (const subjects of [2, 3, 4]) {
     const full = fee * subjects;
