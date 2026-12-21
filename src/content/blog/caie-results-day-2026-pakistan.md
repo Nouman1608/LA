@@ -1,6 +1,7 @@
 ---
 title: "CAIE Results Day 2026: What to Do Next in Pakistan"
-description: "Cambridge A Level results land 11 August and IGCSE/O Level on 18 August 2026. Remark deadlines, Pakistan retake dates and your next steps, explained."
+seoTitle: "CAIE May/June 2026 Results: 11 & 18 Aug Dates | Pakistan"
+description: "A Level results 11 August 2026, IGCSE and O Level 18 August 2026. How to request a remark by 18 September, Oct/Nov 2026 retake deadlines and next steps."
 pubDate: 2026-08-01
 draft: false
 ---
