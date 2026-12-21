@@ -33,8 +33,6 @@ export const guidesByPage: Record<string, string[]> = {
     'cambridge-remarking-access-to-scripts-retakes-pakistan',
     'private-candidate-registration-may-june-2027-pakistan',
     'cambridge-may-june-2027-exam-timetable-pakistan',
-    'caie-results-day-2026-pakistan',
-    'oct-nov-2026-revision-timetable',
     'cambridge-grade-thresholds-explained',
   ],
   aitchison: ['how-to-get-into-aitchison-college'],
