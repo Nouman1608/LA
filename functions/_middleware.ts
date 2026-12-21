@@ -92,10 +92,15 @@ const retiredResources = new Map([
 // Exact match only, so hashed preview URLs (<hash>.learners-academy.pages.dev) keep working.
 const DUPLICATE_HOST = 'learners-academy.pages.dev';
 
-// Landing pages merged into the level hubs on 14 December 2026.
+// Pages merged into another page (301). One entry covers both slash forms and stays out of the
+// capped public/_redirects table.
 const mergedPages = new Map([
+  // 14 Dec 2026: landing pages merged into the level hubs
   ['/a-level-online-tuition-classes-in-pakistan', '/a-levels/'],
   ['/igcse-online-tuition-classes-in-pakistan', '/igcse/'],
+  // 21 Dec 2026: spent results-season posts fold into the November 2026 results-day guide
+  ['/blog/caie-results-day-2026-pakistan', '/blog/cambridge-november-2026-results-day/'],
+  ['/blog/oct-nov-2026-revision-timetable', '/blog/cambridge-november-2026-results-day/'],
 ]);
 
 interface MiddlewareContext {
