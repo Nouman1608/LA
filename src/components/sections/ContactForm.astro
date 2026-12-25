@@ -1,10 +1,16 @@
 ---
+import { site, whatsappLink } from '../../data/site';
+
 interface Props {
   heading?: string;
   /** Tag identifying which page/section the lead came from. */
   source?: string;
+  /** Fills in "Class or grade" on a page about one level, e.g. "A Level" */
+  level?: string;
+  /** Fills in the subjects box on a page about one course, e.g. "Cambridge Chemistry (9701)" */
+  course?: string;
 }
-const { heading = 'Book your free trial class', source = 'homepage' } = Astro.props;
+const { heading = 'Book your free trial class', source = 'homepage', level = '', course = '' } = Astro.props;
 
 // Cloudflare Turnstile sitekey. Falls back to the public test key so the form
 // renders in dev/preview before real keys are set in the Pages dashboard.
@@ -25,13 +31,29 @@ const sitekey =
 <div class:list={['formwrap', { 'formwrap--booking': source === 'contact-page' }]}>
   <!-- Success panel (revealed by JS after a successful fetch; also the
        no-JS server redirect lands on /contact/?sent=1). -->
-  <div class="thanks" data-form-success hidden>
+  <div class="thanks" id="request-sent" data-form-success hidden>
     <div class="thanks__check" aria-hidden="true">✓</div>
     <h3 class="thanks__title">Thank you!</h3>
     <p class="thanks__body">
-      We've received your request and will respond shortly to schedule your free trial class.
+      We have your request. We will WhatsApp or call you from {site.contact.phone} to arrange your
+      free trial class, usually the same day (Pakistan time).
+    </p>
+    <p class="thanks__ref" data-form-ref hidden>Your reference: <strong data-form-ref-value></strong></p>
+    <p class="thanks__next">
+      Want to talk sooner?
+      <a href={whatsappLink()} target="_blank" rel="noopener">Chat on WhatsApp</a>
     </p>
   </div>
+
+  <!-- Shown by the page address alone when a request sent without JavaScript comes back (the
+       function redirects to /contact/#request-check or #request-failed), so it needs no script. -->
+  <p class="leadform__notice" id="request-check" hidden role="alert">
+    Your request was not sent. Please fill in every field marked *, check the phone number and wait
+    for the anti-spam tick, then press the button again. Or WhatsApp or call us on {site.contact.phone}.
+  </p>
+  <p class="leadform__notice" id="request-failed" hidden role="alert">
+    We could not send your request just now. Please WhatsApp or call us on {site.contact.phone}.
+  </p>
 
   <form
     class="leadform"
@@ -43,13 +65,16 @@ const sitekey =
     <p class="leadform__note">Fields marked * are required. We use your phone number to arrange the free trial class.</p>
 
     <input type="hidden" name="source" value={source} />
-    <input type="hidden" name="redirect" value="/contact/?sent=1" />
+    <input type="hidden" name="redirect" value="/contact/?sent=1#request-sent" />
+    <!-- Filled in by the page script: one reference per page load, so a second try is not a second enquiry -->
+    <input type="hidden" name="ref" value="" />
     <!-- Filled in by the page script: which page and campaign the visitor came from -->
     <input type="hidden" name="page" value="" />
     <input type="hidden" name="referrer" value="" />
     <input type="hidden" name="campaign" value="" />
     <input type="hidden" name="landing" value="" />
     <input type="hidden" name="latest" value="" />
+    <input type="hidden" name="reading" value="" />
 
     <!-- Honeypot: hidden from users; bots fill it and get rejected. The name must not look
          like anything a browser autofills: "company" was filled, and real enquiries were dropped. -->
@@ -77,19 +102,27 @@ const sitekey =
         </label>
         <label class="field">
           <span class="field__label">Phone or WhatsApp *</span>
-          <input name="phone" type="tel" placeholder="+92 300 1234567" autocomplete="tel" required />
+          <input name="phone" type="tel" inputmode="tel" placeholder="+92 300 1234567" autocomplete="tel" required
+            pattern="[0-9+ \-\(\)\.]{7,24}" title="Digits only, starting with your country code if you are outside Pakistan" />
+          <span class="field__hint">Outside Pakistan? Start with your country code, for example +971.</span>
         </label>
       </div>
       <label class="field">
         <span class="field__label">Class or grade *</span>
-        <input name="class" placeholder="e.g. A Level Year 1" required />
+        <input name="class" placeholder="e.g. A Level Year 1" value={level || undefined} required />
       </label>
       <label class="field">
         <span class="field__label">Subjects and anything else we should know *</span>
-        <textarea name="details" rows="3" placeholder="e.g. Chemistry and Physics, weekday evenings" required></textarea>
+        <textarea name="details" rows="3" placeholder="e.g. Chemistry and Physics, weekday evenings" required>{course}</textarea>
       </label>
 
       <div class="cf-turnstile" data-sitekey={sitekey} data-theme="light"></div>
+      <noscript>
+        <p class="leadform__noscript">
+          This form needs JavaScript for its anti-spam check. If it is switched off or blocked in
+          your browser, please WhatsApp or call us on {site.contact.phone} instead.
+        </p>
+      </noscript>
 
       <p class="leadform__error" data-form-error hidden role="alert"></p>
 
@@ -226,10 +259,31 @@ const sitekey =
     opacity: 0.6;
     cursor: progress;
   }
-  .leadform__error {
+  .leadform__error,
+  .leadform__notice,
+  .leadform__noscript {
     margin: 0;
     color: #b4232a;
     font-size: var(--fs-14);
+  }
+  .leadform__notice {
+    margin: 0 0 14px;
+    font-weight: 600;
+  }
+  /* A request sent without JavaScript comes back to /contact/#request-sent, #request-check or
+     #request-failed: the address alone shows the right panel, and a sent request hides the form */
+  .thanks[hidden]:target,
+  .leadform__notice[hidden]:target {
+    display: block;
+  }
+  .thanks:target ~ .leadform {
+    display: none;
+  }
+  .field__hint {
+    display: block;
+    margin: 5px 0 0;
+    font-size: var(--fs-13);
+    color: var(--c-muted);
   }
   .hp {
     position: absolute;
@@ -265,6 +319,18 @@ const sitekey =
     margin: 0;
     color: var(--c-text);
     font-size: var(--fs-16);
+  }
+  .thanks__ref,
+  .thanks__next {
+    margin: 12px 0 0;
+    color: var(--c-text);
+    font-size: var(--fs-15);
+  }
+  .thanks__next a {
+    display: inline-block;
+    padding: 10px 4px;
+    font-weight: 700;
+    color: var(--c-primary);
   }
 </style>
 

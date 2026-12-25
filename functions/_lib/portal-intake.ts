@@ -40,11 +40,13 @@ export function intakeSettings(env: IntakeEnv): { url: string; secret: string } 
 
 /**
  * Sends one enquiry to the portal, with one more try if the portal is slow or down. It never
- * throws: the staff email is the fallback, so a failure is only logged (no personal data).
+ * throws. The answer says what happened, so the caller can tell the office when a copy is
+ * missing: 'off' (the two settings are not there), 'accepted' (the portal has it), 'failed' (it
+ * does not). The log line holds the reference only (no personal data).
  */
-export async function sendToPortal(env: IntakeEnv, body: IntakeBody, timeoutMs = 4000): Promise<void> {
+export async function sendToPortal(env: IntakeEnv, body: IntakeBody, timeoutMs = 4000): Promise<'off' | 'accepted' | 'failed'> {
   const settings = intakeSettings(env);
-  if (!settings) return;
+  if (!settings) return 'off';
   let failure = '';
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
@@ -57,7 +59,7 @@ export async function sendToPortal(env: IntakeEnv, body: IntakeBody, timeoutMs =
         redirect: 'manual',
         signal: AbortSignal.timeout(timeoutMs),
       });
-      if (response.ok) return;
+      if (response.ok) return 'accepted';
       failure = `status ${response.status}`;
       // Refused (bad secret, bad data, too many): asking again would get the same answer
       if (response.status < 500) break;
@@ -66,6 +68,7 @@ export async function sendToPortal(env: IntakeEnv, body: IntakeBody, timeoutMs =
     }
   }
   console.error('portal intake failed', body.enquiryId, failure);
+  return 'failed';
 }
 
 // The same alphabet as marlbridge.com's references: no 0/O/1/I
@@ -75,7 +78,16 @@ export function newEnquiryId(now = new Date()): string {
   return `LA-${now.toISOString().slice(2, 10).replace(/-/g, '')}-${tail}`;
 }
 
-export interface LaEnquiry { name: string; phone: string; email: string; klass: string; details: string; source: string; enquirer?: 'parent' | 'student' }
+/** A reference in the shape above. The form makes one per page load and sends it with every try. */
+export const isEnquiryId = (value: string): boolean => /^LA-\d{6}-[2-9A-HJ-NP-Z]{6}$/.test(value);
+
+export interface LaEnquiry {
+  name: string; phone: string; email: string; klass: string; details: string; source: string; enquirer?: 'parent' | 'student';
+  /** Where the enquiry came from: the form's page, then the first arrival's referrer, campaign tags and landing page */
+  page?: string; referrer?: string; campaign?: string; landing?: string;
+  /** The page they were reading before the form (its heading and path) */
+  reading?: string;
+}
 
 /** The form's fields as the portal's intake expects them */
 export function laIntakeBody(form: LaEnquiry, enquiryId: string, emailFailed: boolean, now = new Date()): IntakeBody {
@@ -93,7 +105,16 @@ export function laIntakeBody(form: LaEnquiry, enquiryId: string, emailFailed: bo
     // Who filled in the form; the portal shows it with the enquiry (older portals ignore it)
     enquirer: form.enquirer,
     emailFailed: emailFailed || undefined,
-    // `source` is a hidden field a visitor could change: keep it to the portal's characters
-    source: { page: form.source.toLowerCase().replace(/[^a-z0-9/_-]/g, '').slice(0, 40) || 'website' },
+    source: {
+      // `source` is a hidden field a visitor could change: keep it to the portal's characters
+      page: form.source.toLowerCase().replace(/[^a-z0-9/_-]/g, '').slice(0, 40) || 'website',
+      // What they were reading: the portal already shows `course` beside the page
+      course: clip(form.reading, 200),
+      // Where the enquiry came from. A portal that does not know these fields yet ignores them.
+      path: clip(form.page, 300),
+      referrer: clip(form.referrer, 300),
+      campaign: clip(form.campaign, 300),
+      landing: clip(form.landing, 300),
+    },
   };
 }
