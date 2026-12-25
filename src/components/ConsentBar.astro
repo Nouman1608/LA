@@ -110,6 +110,23 @@
             } catch (e) {}
         }
 
+        // Tell the page how tall the bar is while it shows, so the floating WhatsApp button
+        // (WhatsAppFab.astro) moves up and never covers Reject or Accept.
+        function syncHeight() {
+            try {
+                document.documentElement.style.setProperty('--la-consent-h', (bar.hidden ? 0 : bar.offsetHeight) + 'px');
+            } catch (e) {}
+        }
+        function setShown(shown) {
+            bar.hidden = !shown;
+            syncHeight();
+        }
+        // The bar's height changes when its text wraps (rotation, resize, fonts arriving)
+        if (window.ResizeObserver) {
+            try { new ResizeObserver(syncHeight).observe(bar); } catch (e) {}
+        }
+        window.addEventListener('resize', syncHeight);
+
         var implied = !!window.__laImpliedConsentRegion;
         if (implied) {
             bar.querySelector('[data-consent-copy-optin]').hidden = true;
@@ -126,7 +143,7 @@
             applyZaraz(true);
         } else {
             // Opt-in regions (EEA, UK, Switzerland, unknown): ask first.
-            bar.hidden = false;
+            setShown(true);
         }
 
         function clearGaCookies() {
@@ -154,12 +171,12 @@
                 clearGaCookies();
             }
             applyZaraz(granted);
-            bar.hidden = true;
+            setShown(false);
         }
 
         document.addEventListener('click', function (e) {
             var t = e.target && e.target.closest && e.target.closest('[data-consent-open]');
-            if (t) { e.preventDefault(); bar.hidden = false; }
+            if (t) { e.preventDefault(); setShown(true); }
         });
 
         bar.querySelector('[data-consent-accept]').addEventListener('click', function () { choose('granted'); });
