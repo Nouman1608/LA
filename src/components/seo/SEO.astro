@@ -1,5 +1,6 @@
 ---
 import { site } from '../../data/site';
+import { searchTitle } from '../../data/search-snippet';
 
 interface Props {
   title: string;
@@ -24,7 +25,7 @@ const canonicalURL = new URL(canonical ?? Astro.url.pathname, site.domain);
 const ogImageURL = new URL(ogImage, site.domain);
 ---
 
-<title>{title}</title>
+<title>{searchTitle(title, site.name)}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonicalURL.href} />
 {noindex && <meta name="robots" content="noindex, nofollow" />}

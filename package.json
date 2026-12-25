@@ -9,6 +9,7 @@
     "start": "astro dev",
     "prebuild": "npm test",
     "build": "astro build",
+    "postbuild": "node scripts/check-built-titles.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "test": "node --experimental-strip-types --test scripts/test-portal-intake.mjs scripts/test-visit-source.mjs && node --experimental-strip-types scripts/check-prices.mjs && node --experimental-strip-types scripts/test-search-snippets.mjs && node scripts/check-type-scale.mjs && node scripts/check-routes.mjs",
