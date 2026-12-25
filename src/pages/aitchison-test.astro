@@ -5,7 +5,7 @@ import HomeLayout from '../layouts/HomeLayout.astro';
 import PageHeader from '../components/sections/PageHeader.astro';
 import LandingBody from '../components/sections/LandingBody.astro';
 import Faq from '../components/sections/Faq.astro';
-import CtaBand from '../components/sections/CtaBand.astro';
+import TrialContact from '../components/sections/TrialContact.astro';
 import JsonLd from '../components/seo/JsonLd.astro';
 import { course, breadcrumbList } from '../components/seo/schemas';
 import { site } from '../data/site';
@@ -266,9 +266,11 @@ const faqs = [
   />
   <Faq items={faqs} />
   <GuideLinks slugs={guidesByPage.aitchison} />
-  <CtaBand
-    title="Give your child the best shot at Aitchison."
-    sub="Start with a free trial class — meet the teacher, see the method, no commitment."
+  <TrialContact
+    source="aitchison-test"
+    heading="Give your child the best shot at Aitchison."
+    copy="Start with a free trial class — meet the teacher, see the method, no commitment. Enter the class your child is in now and the class they are applying for."
+    course="Aitchison College entry test preparation"
   />
 </HomeLayout>
 

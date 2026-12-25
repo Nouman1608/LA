@@ -2,7 +2,7 @@
 import HomeLayout from '../layouts/HomeLayout.astro';
 import PageHeader from '../components/sections/PageHeader.astro';
 import Faq from '../components/sections/Faq.astro';
-import CtaBand from '../components/sections/CtaBand.astro';
+import TrialContact from '../components/sections/TrialContact.astro';
 import Button from '../components/ui/Button.astro';
 import JsonLd from '../components/seo/JsonLd.astro';
 import { breadcrumbList } from '../components/seo/schemas';
@@ -157,9 +157,11 @@ const faqs = [
   </section>
 
   <Faq items={faqs} />
-  <CtaBand
-    title="Build the foundation now, not in the exam year."
-    sub="Book a free trial class — meet the teacher, see the method, no commitment."
+  <TrialContact
+    source="junior-classes"
+    heading="Build the foundation now, not in the exam year."
+    copy="Book a free trial class — meet the teacher, see the method, no commitment. Enter the student’s grade and the subjects you want to try."
+    course="Junior classes (Grades 6–8)"
   />
 </HomeLayout>
 

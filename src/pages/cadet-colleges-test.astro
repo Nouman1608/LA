@@ -3,7 +3,7 @@ import HomeLayout from '../layouts/HomeLayout.astro';
 import PageHeader from '../components/sections/PageHeader.astro';
 import LandingBody from '../components/sections/LandingBody.astro';
 import Faq from '../components/sections/Faq.astro';
-import CtaBand from '../components/sections/CtaBand.astro';
+import TrialContact from '../components/sections/TrialContact.astro';
 import JsonLd from '../components/seo/JsonLd.astro';
 import { course, breadcrumbList } from '../components/seo/schemas';
 import { site } from '../data/site';
@@ -294,9 +294,11 @@ const faqs = [
     ]}
   />
   <Faq items={faqs} />
-  <CtaBand
-    title="Prepare for the cadet college test with people who’ve done it before."
-    sub="Start with a free trial class — meet the teacher, see the method, no commitment."
+  <TrialContact
+    source="cadet-colleges-test"
+    heading="Prepare for the cadet college test with people who’ve done it before."
+    copy="Start with a free trial class — meet the teacher, see the method, no commitment. Enter the class your child is in now and the college you are aiming for."
+    course="Cadet college entry test preparation"
   />
 </HomeLayout>
 

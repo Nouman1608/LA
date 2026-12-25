@@ -2,6 +2,7 @@
 import { withPriceAndTrial } from '../../../data/search-snippet';
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import TrialContact from '../../../components/sections/TrialContact.astro';
 import Header from '../../../components/layout/Header.astro';
 import Footer from '../../../components/layout/Footer.astro';
 import JsonLd from '../../../components/seo/JsonLd.astro';
@@ -28,7 +29,11 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { data } = entry;
-const trialHref = `/contact/?${new URLSearchParams({ level: data.level, course: `${data.boardName} ${data.subjectName} (${data.syllabusCode})` })}`;
+// What the trial form on this page starts with, and the same for the contact page (the header's button)
+const trialCourse = `${data.boardName} ${data.subjectName} (${data.syllabusCode})`;
+const trialHref = `/contact/?${new URLSearchParams({ level: data.level, course: trialCourse })}`;
+// Buttons in the page body go to the form further down this page
+const trialHere = '#trial';
 const { Content } = await render(entry);
 
 const canonical = `/${data.levelSlug}/${data.board}/${data.subject}/`;
@@ -83,7 +88,7 @@ const defaultFaqs = [
   },
   {
     q: `Can students outside Pakistan join ${data.subjectName} classes?`,
-    a: 'Yes — we teach students in the UAE, Saudi Arabia, the UK and beyond. Gulf time zones are one to two hours behind Pakistan, so after-school slots line up naturally.',
+    a: 'Yes — we teach students in the UAE, Saudi Arabia, the UK and beyond. Gulf time zones are one to two hours behind Pakistan, so after-school slots line up naturally. Classes can be joined from anywhere, but exam entries cannot: before you enrol, check with your school or exam centre that this course can be sat in the country where your child will take the exam.',
   },
   {
     q: 'How do we start?',
@@ -191,7 +196,7 @@ const seoTitle =
         <h1 class="bhero__title">{data.title}</h1>
         <p class="bhero__sub">{data.subcopy}</p>
         <div class="bhero__cta">
-          <Button href={trialHref} variant="white" size="lg">Book a free trial class</Button>
+          <Button href={trialHere} variant="white" size="lg">Book a free trial class</Button>
           <Button href="#syllabus" variant="outline" size="lg">View syllabus</Button>
         </div>
       </div>
@@ -255,7 +260,7 @@ const seoTitle =
               <dt>1-to-1</dt><dd>₨ {data.oneToOne} / class</dd>
             </div>
           </dl>
-          <Button href={trialHref} variant="primary" block class="glance__cta">Book free trial</Button>
+          <Button href={trialHere} variant="primary" block class="glance__cta">Book free trial</Button>
           <a href={wa} class="glance__ask" target="_blank" rel="noopener">Ask on WhatsApp</a>
           {data.board === 'aqa' && (
             <p class="glance__mb">
@@ -328,14 +333,14 @@ const seoTitle =
       </section>
     )}
 
-    <!-- CTA band -->
-    <section class="cta">
-      <div class="container container--narrow cta__inner">
-        <h2 class="cta__title">Ready to get started with {data.subjectName}?</h2>
-        <p class="cta__sub">Your first class is free — no commitment, instant response.</p>
-        <Button href={trialHref} variant="white" size="lg">Book a free trial class</Button>
-      </div>
-    </section>
+    <!-- The trial form, with this course already filled in -->
+    <TrialContact
+      source="course-page"
+      heading={`Ready to get started with ${data.subjectName}?`}
+      copy="Your first class is free — no commitment. Check the class and subject below, add anything we should know, and we’ll contact you to arrange it."
+      level={data.level}
+      course={trialCourse}
+    />
 
     <!-- Related classes — cross-links between board pages -->
     {(sameBoard.length > 0 || sameSubject.length > 0 || hasSubjectHub) && (
@@ -474,14 +479,6 @@ const seoTitle =
   .glance__ask:hover { border-color: var(--c-accent); }
   .glance__mb { margin: 14px 0 0; font-size: var(--fs-14); line-height: 1.5; color: var(--c-text); text-align: center; }
   .glance__mb a { color: var(--c-primary); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
-
-  .cta { background: var(--c-primary); color: #fff; }
-  .cta__inner { padding-block: 60px; text-align: center; }
-  .cta__title {
-    margin: 0 auto; color: #fff; font-weight: 500;
-    font-size: clamp(26px,3.2vw,40px); line-height: 1.1; max-width: 22ch;
-  }
-  .cta__sub { margin: 14px auto 26px; font-size: var(--fs-17); color: var(--c-on-primary-soft); max-width: 50ch; }
 
   @media (max-width: 880px) {
     .body__grid { grid-template-columns: 1fr; gap: 36px; }
