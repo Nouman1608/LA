@@ -5,8 +5,9 @@ import { getCollection } from 'astro:content';
 import { site } from '../../data/site';
 import { isPublished } from '../../data/blog';
 
+// Newest first; posts with the same date go A–Z by address, so every build lists them the same way
 const posts = (await getCollection('blog', ({ id, data }) => isPublished(id, data.draft))).sort(
-  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime() || a.id.localeCompare(b.id)
 );
 
 const fmt = (d: Date) =>

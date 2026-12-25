@@ -39,6 +39,15 @@ for (const bp of boardPages) {
     syllabusCode: bp.data.syllabusCode, subjectName: bp.data.subjectName,
   });
 }
+// Boards in one fixed order (the menu's), then by syllabus code, so every build lists them the same way
+for (const list of Object.values(grouped)) {
+  list.sort(
+    (a, b) =>
+      BOARD_ORDER.indexOf(a.board) - BOARD_ORDER.indexOf(b.board) ||
+      a.syllabusCode.localeCompare(b.syllabusCode) ||
+      a.subject.localeCompare(b.subject),
+  );
+}
 const boardLevels = LEVEL_ORDER.filter((l) => grouped[l]?.length);
 // Levels and boards come from this subject's own course pages (audit 3.1.8: the typed lists
 // claimed levels and boards some subjects do not have). A subject with no course page yet keeps
@@ -53,7 +62,7 @@ const GUIDE_WORD: Record<string, string> = { mathematics: 'maths', 'urdu-languag
 const guideWord = GUIDE_WORD[entry.id] ?? entry.id;
 const subjectGuides = (await getCollection('blog', ({ data: d }) => !d.draft))
   .filter((post) => `-${post.id}-`.includes(`-${guideWord}-`))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id))
   .slice(0, 5)
   .map((post) => post.id);
 const trialHref = `/contact/?${new URLSearchParams({ course: data.name })}`;

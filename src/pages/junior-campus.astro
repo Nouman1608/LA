@@ -394,11 +394,11 @@ const waMsg = 'Hi! I would like to ask about admission at the Junior Campus (Gra
   }
   .guide__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
     gap: 16px;
   }
   .guide__grid--2 {
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   }
   .gcard {
     background: var(--c-card);

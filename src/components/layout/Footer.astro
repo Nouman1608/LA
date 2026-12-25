@@ -119,7 +119,15 @@ const year = new Date().getFullYear();
   }
   .footer__legal {
     display: flex;
-    gap: 18px;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+  }
+  /* at least 24px tall to tap (WCAG 2.5.8) */
+  .footer__legal a,
+  .footer__slimlinks a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
   }
   .footer__legal a:hover {
     color: #fff;

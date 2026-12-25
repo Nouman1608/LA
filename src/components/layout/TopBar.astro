@@ -44,6 +44,8 @@ import { site, whatsappLink } from '../../data/site';
     display: inline-flex;
     align-items: center;
     gap: 7px;
+    /* at least 24px tall to tap (WCAG 2.5.8) */
+    min-height: 24px;
   }
   .topbar__icon {
     color: var(--c-accent);

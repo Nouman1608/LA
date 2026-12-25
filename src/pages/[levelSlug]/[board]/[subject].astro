@@ -10,9 +10,9 @@ import Button from '../../../components/ui/Button.astro';
 import Faq from '../../../components/sections/Faq.astro';
 import { marlbridgeUrlFor } from '../../../data/marlbridge-links';
 import { site, whatsappLink } from '../../../data/site';
-import { levelHubName } from '../../../data/levels';
+import { levelCrumbName } from '../../../data/levels';
 import { teachersForSubject } from '../../../data/teachers';
-import { AQA_RESTRICTIONS_URL, oxfordAqaEquivalent } from '../../../data/oxfordaqa-equivalents';
+import { AQA_PRIVATE_CANDIDATES_URL, AQA_RESTRICTIONS_URL, oxfordAqaEquivalent, oxfordAqaSameSubject } from '../../../data/oxfordaqa-equivalents';
 
 export async function getStaticPaths() {
   const pages = await getCollection('subjectBoards', ({ data }) => !data.draft);
@@ -35,6 +35,8 @@ const canonical = `/${data.levelSlug}/${data.board}/${data.subject}/`;
 const marlbridgeUrl = marlbridgeUrlFor(canonical);
 const subjectHub = data.subjectHub ?? data.subject;
 const oxfordAqaCode = data.board === 'aqa' ? oxfordAqaEquivalent[data.syllabusCode] : undefined;
+// An OxfordAQA specification in the same subject that AQA's restriction notice does not list
+const oxfordAqaOther = data.board === 'aqa' ? oxfordAqaSameSubject[data.syllabusCode] : undefined;
 const campusSubject = ['igcse', 'a-levels'].includes(data.levelSlug)
   && ['chemistry', 'physics', 'mathematics', 'computer-science', 'english-language'].includes(subjectHub);
 const url = new URL(canonical, site.domain).href;
@@ -45,7 +47,7 @@ const breadcrumbJsonLd = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: site.domain + '/' },
-    { '@type': 'ListItem', position: 2, name: levelHubName(data.levelSlug, data.level), item: site.domain + `/${data.levelSlug}/` },
+    { '@type': 'ListItem', position: 2, name: levelCrumbName(data.levelSlug, data.level), item: site.domain + `/${data.levelSlug}/` },
     { '@type': 'ListItem', position: 3, name: data.boardName, item: site.domain + `/${data.levelSlug}/${data.board}/` },
     { '@type': 'ListItem', position: 4, name: data.subjectName, item: url },
   ],
@@ -67,7 +69,9 @@ const courseJsonLd = course({
 const defaultFaqs = [
   {
     q: `Which syllabus code does this ${data.boardName} ${data.level} ${data.subjectName} class follow?`,
-    a: `We teach the official ${data.boardName} specification, syllabus code ${data.syllabusCode}, working directly from the specification document — the same content your child follows at school.`,
+    a: data.board === 'aqa'
+      ? `AQA's UK ${data.level} specification, code ${data.syllabusCode}, taught directly from the specification document. AQA accepts private candidates only in the UK, and a school outside the UK can enter students only if it is an AQA-approved centre.${oxfordAqaCode ?? oxfordAqaOther ? ` OxfordAQA ${oxfordAqaCode ?? oxfordAqaOther} is a separate specification with its own papers.` : ''} Check the code on your statement of entry before you book.`
+      : `We teach the official ${data.boardName} specification, syllabus code ${data.syllabusCode}, working directly from the specification document — the same content your child follows at school.`,
   },
   {
     q: `How much does ${data.level} ${data.subjectName} tuition cost?`,
@@ -138,7 +142,11 @@ const sameSubject = allBoards
       (e.data.subjectHub ?? e.data.subject) === subjectHub &&
       (e.data.board !== data.board || e.data.levelSlug !== data.levelSlug),
   )
-  .sort((a, b) => (a.data.boardName + a.data.level).localeCompare(b.data.boardName + b.data.level));
+  .sort(
+    (a, b) =>
+      (a.data.boardName + a.data.level).localeCompare(b.data.boardName + b.data.level) ||
+      a.id.localeCompare(b.id),
+  );
 
 /* Subject hub (/subjects/<slug>/) — only linked when that hub page exists. */
 const subjectHubs = await getCollection('subjects', ({ data: d }) => !d.draft);
@@ -175,7 +183,7 @@ const seoTitle =
       <div class="container container--narrow bhero__inner">
         <nav class="crumb" aria-label="Breadcrumb">
           <a href="/">Home</a><span aria-hidden="true">/</span>
-          <a href={`/${data.levelSlug}/`}>{levelHubName(data.levelSlug, data.level)}</a><span aria-hidden="true">/</span>
+          <a href={`/${data.levelSlug}/`}>{levelCrumbName(data.levelSlug, data.level)}</a><span aria-hidden="true">/</span>
           <a href={`/${data.levelSlug}/${data.board}/`}>{data.boardName}</a><span aria-hidden="true">/</span>
           <span class="crumb__current">{data.subjectName}</span>
         </nav>
@@ -204,7 +212,7 @@ const seoTitle =
             <tbody>
               {data.assessment.map((row) => (
                 <tr>
-                  <td class="assess__label">{row.label}</td>
+                  <th scope="row" class="assess__label">{row.label}</th>
                   <td class="assess__value">{row.value}</td>
                 </tr>
               ))}
@@ -249,11 +257,21 @@ const seoTitle =
           </dl>
           <Button href={trialHref} variant="primary" block class="glance__cta">Book free trial</Button>
           <a href={wa} class="glance__ask" target="_blank" rel="noopener">Ask on WhatsApp</a>
-          {oxfordAqaCode && (
+          {data.board === 'aqa' && (
             <p class="glance__mb">
-              Sitting outside the UK? AQA <a href={AQA_RESTRICTIONS_URL}>restricts some international centres</a> from
-              entering {data.syllabusCode} where OxfordAQA {oxfordAqaCode} is available. They are separate
-              specifications, so check the code on your statement of entry.
+              Who can sit it: {data.syllabusCode} is AQA's UK {data.level}. AQA takes{' '}
+              <a href={AQA_PRIVATE_CANDIDATES_URL}>private candidates only in the UK</a>, and a school
+              outside the UK can enter students only as an AQA-approved centre.
+              {oxfordAqaCode && (
+                <>
+                  {' '}AQA <a href={AQA_RESTRICTIONS_URL}>may restrict international schools</a> to
+                  OxfordAQA {oxfordAqaCode}, a separate specification with its own papers.
+                </>
+              )}
+              {oxfordAqaOther && (
+                <>{' '}OxfordAQA, a separate board, has its own specification, {oxfordAqaOther}.</>
+              )}
+              {' '}Check the code on your statement of entry.
             </p>
           )}
           {guides.map((post) => (
@@ -421,7 +439,7 @@ const seoTitle =
 
   .assess { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
   .assess tr { border-bottom: 1px solid var(--c-border); }
-  .assess__label { padding: 10px 12px 10px 0; font-size: var(--fs-15); font-weight: 500; color: var(--c-primary-ink); width: 55%; }
+  .assess__label { padding: 10px 12px 10px 0; font-size: var(--fs-15); font-weight: 500; color: var(--c-primary-ink); width: 55%; text-align: left; }
   .assess__value { padding: 10px 0; font-size: var(--fs-14); color: var(--c-muted); text-align: right; }
 
   .topics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }

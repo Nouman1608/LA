@@ -122,6 +122,14 @@ h4 {
   border: 0;
 }
 
+/* Breadcrumb links are at least 24px tall to tap (WCAG 2.5.8). Each page styles its own .crumb;
+   this one rule covers them all. */
+.crumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
 /* ---- long-form article prose (blog) ---- */
 .prose {
   font-size: var(--fs-17);
