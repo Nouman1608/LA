@@ -12,7 +12,7 @@ import Faq from '../../../components/sections/Faq.astro';
 import { boardIntros } from '../../../data/board-intros';
 import { compareSubjects } from '../../../data/subject-order';
 import { site, whatsappLink } from '../../../data/site';
-import { levelHubName } from '../../../data/levels';
+import { levelCrumbName } from '../../../data/levels';
 
 export async function getStaticPaths() {
   const pages = await getCollection('subjectBoards', ({ data }) => !data.draft);
@@ -52,9 +52,9 @@ export async function getStaticPaths() {
 
 const { levelSlug, board } = Astro.params;
 const { levelName, boardName, priceFrom, oneToOne, subjects } = Astro.props;
-// Breadcrumb parent: the hub's own name (IGCSE), which can differ from the
-// qualification these courses lead to (AQA: GCSE).
-const hubName = levelHubName(levelSlug, levelName);
+// Breadcrumb parent: the hub's own name (IGCSE), or "IGCSE & GCSE" where these courses lead to
+// the UK GCSE (AQA), so the trail does not call a GCSE an IGCSE.
+const hubName = levelCrumbName(levelSlug, levelName);
 
 const intro = boardIntros[`${levelSlug}|${board}`];
 
