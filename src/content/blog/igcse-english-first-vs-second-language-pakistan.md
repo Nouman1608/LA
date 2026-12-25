@@ -2,6 +2,7 @@
 title: "IGCSE English: First or Second Language? Pakistan"
 description: "IGCSE English First Language or English as a Second Language? How to choose, what universities accept, and how to prepare in Pakistan."
 pubDate: 2026-12-10
+updatedDate: 2026-12-26
 draft: false
 ---
 
@@ -16,7 +17,7 @@ This guide explains what the two qualifications are, who each one suits, what un
 
 Cambridge also has 9–1 graded versions of these syllabuses with different codes, but not every code is offered in every country. Your school or exam centre will tell you which codes are available to you in Pakistan.
 
-Cambridge states that learners finishing the Second Language course are expected to reach the equivalent of CEFR level B2, which is a solid upper-intermediate standard. The First Language syllabus assesses reading and writing at a level where English is the student's strongest and main language.
+Cambridge ties this to a result, not to finishing the course: the 0510 syllabus for 2027 to 2029 says a candidate with grade C overall and grade 2 in Speaking can be considered to be at a level equivalent to CEFR B2, which is a solid upper-intermediate standard. A lower result does not show B2. The First Language syllabus assesses reading and writing at a level where English is the student's strongest and main language.
 
 Cambridge also states that both qualifications are recognised by a significant number of universities worldwide, including in the UK, as proof of English proficiency.
 
@@ -49,7 +50,7 @@ It is the more demanding of the two in terms of language expectations. Students 
 English as a Second Language usually suits:
 
 1. Students who are comfortable in English but still think and speak mainly in Urdu or another language at home.
-2. Students who want a well-defined target (a B2 standard) rather than literary-style analysis.
+2. Students who want a well-defined target (grade C with grade 2 in Speaking is treated as B2) rather than literary-style analysis.
 3. Students whose strongest subjects are science and maths and who want to give those subjects the most revision time.
 
 Do not treat it as the "easy option". A student who is not secure in English can still struggle with the listening and writing demands, and a weak English result can limit options later because many universities use English grades as an entry requirement.

@@ -2,11 +2,11 @@
 title: "Cambridge May/June 2027 Entries: Pakistan Guide"
 description: "Cambridge May/June 2027 in Pakistan: written papers run 26 April to 11 June 2027, A Level results come 28 July. Entry deadlines, what to do now and a revision plan."
 pubDate: 2026-10-24
-updatedDate: 2026-12-16
+updatedDate: 2026-12-26
 draft: false
 ---
 
-**Updated 15 November 2026.** Cambridge has now published the final May/June 2027 timetable. In Pakistan (administrative zone 4, which also covers the UAE and Oman), written papers run from **Monday 26 April 2027 to Friday 11 June 2027**. And from 2027, **AS and A Level June results come out on 28 July 2027**, almost two weeks earlier than before.
+**Updated 26 December 2026.** Cambridge has published the final May/June 2027 timetable. In Pakistan (administrative zone 4, which also covers the UAE and Oman), written papers run from **Monday 26 April 2027 to Friday 11 June 2027**. And from 2027, **AS and A Level June results come out on 28 July 2027**, almost two weeks earlier than before.
 
 With the Oct/Nov 2026 series finished, the May/June 2027 series is the next one for most students, with the first paper on 26 April 2027<span data-weeks-until="2027-04-26"></span>. This guide explains what is confirmed, what is still to come, and how to use the time well.
 
@@ -16,17 +16,22 @@ With the Oct/Nov 2026 series finished, the May/June 2027 series is the next one 
 
 - **Exam window (Pakistan, zone 4):** 26 April to 11 June 2027 for written papers. Check your own subjects on the timetable your school or centre gives you, because some components (practicals, speaking tests, coursework) run on separate dates.
 - **AS and A Level results:** **28 July 2027**. Cambridge moved the June results date almost two weeks earlier to give students more time for university confirmation, visas and travel. [What the earlier results date means for you](/blog/cambridge-a-level-results-28-july-2027/).
-- **IGCSE and O Level results:** the date is unchanged from previous years. For reference, May/June 2026 IGCSE/O Level results came out on 18 August 2026.
+- **IGCSE and O Level results:** **17 August 2027**. In 2026 they came out on 18 August.
+- **Cambridge's own entry deadlines for schools:** final entries by 21 February 2027 and late entries by 17 April 2027, on [Cambridge's key dates for the June 2027 series](https://www.cambridgeinternational.org/Images/766680-key-dates-for-june-2027-series-international-.pdf). Schools set earlier internal deadlines, and private candidates in Pakistan follow the British Council dates below.
 
-**British Council Pakistan private-candidate deadlines for May/June 2027** (checked 11 December 2026):
+**British Council Pakistan private-candidate deadlines for May/June 2027** (checked 26 December 2026):
 
 | Board | Normal deadline | Late deadline (extra fee) |
 |---|---|---|
 | Cambridge International | Thursday 4 February 2027 | Wednesday 17 March 2027 (late stage 1) |
-| Pearson Edexcel | 12 March 2027 | Tuesday 13 April 2027 |
+| Pearson Edexcel | Mid-March 2027: confirm the day (see the note below) | Tuesday 13 April 2027 |
 | OxfordAQA | Monday 22 February 2027 | Wednesday 14 April 2027 (late stage 1) |
 
-The fee must be paid by the deadline, not just the registration submitted. For a step-by-step walkthrough, read our [private candidate registration guide for May/June 2027](/blog/private-candidate-registration-may-june-2027-pakistan/). Always confirm dates and fees on [britishcouncil.pk](https://www.britishcouncil.pk/exam/school/register) before paying.
+The Cambridge normal deadline is the first to pass. After Thursday 4 February 2027, Cambridge entries go in at the late stage, with an extra fee, until Wednesday 17 March 2027.
+
+For Pearson Edexcel, the British Council page prints the normal deadline as "Monday, 12 March 2027", but 12 March 2027 is a Friday. We could not confirm which is meant, so pay by Monday 8 March 2027 to be safe, or ask the British Council.
+
+The fee must be paid by the deadline, not just the registration submitted. For a step-by-step walkthrough, read our [private candidate registration guide for May/June 2027](/blog/private-candidate-registration-may-june-2027-pakistan/). Always confirm dates and fees on [britishcouncil.pk](https://www.britishcouncil.pk/exam/international-schools-igcse-a-levels/private-candidates/registration) before paying.
 
 Edexcel runs its own calendar and publishes its own dates, so Edexcel candidates should check Pearson's official information separately.
 
@@ -38,11 +43,11 @@ How you register depends on your situation. School candidates are entered by the
 
 The first paper is on 26 April 2027<span data-weeks-until="2027-04-26"></span>. A simple structure:
 
-**Now to the end of December:** finish the syllabus. Any topic not yet taught should be covered by the end of the year, so that January onward is for practice, not first-time learning.
+**By the end of January:** finish the syllabus. Any topic not yet taught should be covered by then, so that February onward is for practice, not first-time learning.
 
-**January to February:** complete topic-by-topic past paper questions. Use the Oct/Nov 2026 results (out on 7 January for AS/A Level and 14 January for IGCSE/O Level) as a signal: if you sat a retake, adjust your plan accordingly.
+**February to mid-March:** complete topic-by-topic past paper questions. Use the Oct/Nov 2026 results (7 January 2027 for AS/A Level and 14 January 2027 for IGCSE/O Level) as a signal: if you sat a retake, adjust your plan accordingly.
 
-**March to mid-April:** full timed papers, marked against official mark schemes. If you are weighing a March series, ask your centre whether it is offered to you in Pakistan.
+**Mid-March to mid-April:** full timed papers, marked against official mark schemes. Cambridge's March series is for India only, so candidates in Pakistan cannot use it.
 
 **Final weeks:** error-log review, formula and definition recall, and exam-day logistics.
 
@@ -60,7 +65,7 @@ If you are still deciding between IGCSE and O Level, or between boards, decide b
 
 Many of our students are Pakistani families based in the Gulf, where exam centres, fees and deadlines can differ from those in Pakistan. If you live outside Pakistan, confirm the details with your local Cambridge centre rather than relying on Pakistan-specific information. Our classes are live and online, so students can join from abroad; see [online IGCSE tuition timings for Saudi Arabia and UAE families](/blog/online-igcse-tuition-timings-saudi-uae-time-zone-guide/) for what that looks like in practice.
 
-## What to ask your school or centre this month
+## What to ask your school or centre in January
 
 1. What is the internal and final entries deadline?
 2. Which syllabus codes will I be entered for? (Check these carefully; a wrong code is hard to fix later.)
@@ -73,9 +78,9 @@ Many of our students are Pakistani families based in the Gulf, where exam centre
 
 **Assuming every subject runs the same way.** Some subjects have separate papers, practical components or options. Ask your teacher for the syllabus PDF for each subject and read the assessment section, so you know exactly how many papers you will sit and how long each is.
 
-**Registering late.** Late entries normally carry extra fees, and seats at exam centres can fill up. If you are a private candidate, start the process as soon as registration opens rather than at the deadline.
+**Registering late.** Late entries normally carry extra fees, and seats at exam centres can fill up. If you are a private candidate, register now rather than at the deadline: British Council Pakistan registration for May/June 2027 is open.
 
-**Leaving weak topics until the end.** Be honest about your weakest two or three topics in each subject and book time for them now. A topic you fix in November takes a few hours; the same topic in April takes a panic.
+**Leaving weak topics until the end.** Be honest about your weakest two or three topics in each subject and book time for them now. A topic you fix in January takes a few hours; the same topic in April takes a panic.
 
 **Ignoring clashes.** Now that the timetable is out, check for papers on the same day or consecutive days with heavy workload, and adjust your revision order accordingly. Cambridge arranges clash resolution through your centre, so tell them early.
 

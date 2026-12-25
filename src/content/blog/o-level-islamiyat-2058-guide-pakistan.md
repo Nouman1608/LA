@@ -2,6 +2,7 @@
 title: "O Level Islamiyat 2058: Complete Guide for Pakistan"
 description: "O Level Islamiyat (2058) explained: two papers, 50 marks each, topics for both papers, and a revision plan for Pakistani students sitting 2027."
 pubDate: 2026-12-10
+updatedDate: 2026-12-26
 draft: false
 ---
 
@@ -23,21 +24,23 @@ In the May/June 2027 Zone 4 timetable, Paper 1 is on 26 April and Paper 2 on 5 M
 
 ## How the two papers work
 
-Each paper has five questions. You answer **Question 1, Question 2, and two other questions** from the remaining ones. In practice that means you cannot skip the first two questions, and you have a small amount of choice on the long-answer questions.
+*Checked against the [Cambridge 2058 syllabus for exams in 2026 and 2027](https://www.cambridgeinternational.org/Images/697279-2026-2027-syllabus.pdf) (version 1) on 26 December 2026.*
+
+Each paper has five questions. You answer **Question 1, Question 2, and two of Questions 3 to 5**. In practice that means you cannot skip the first two questions, and you have a small amount of choice on the long-answer questions.
+
+Each paper covers four content areas. Questions 1 and 2 are always on the first two areas. Questions 3 to 5 are shared between the last two areas: Cambridge sets one or two questions on each, so the split changes from paper to paper. Do not expect a fixed topic for a fixed question number.
 
 ### Paper 1: Qur'an, the Prophet and the first community
 
-- **Question 1 (8 marks):** Major themes of the Qur'an. You are given three set passages from the syllabus and answer on any two.
-- **Question 2 (14 marks):** The history and importance of the Qur'an.
-- **Question 3 (14 marks):** The life and importance of the Prophet Muhammad (peace be upon him).
-- **Question 4 (14 marks):** The first Islamic community, including the Prophet's wives, descendants and leading Companions.
+- **Question 1 (8 marks, compulsory):** Major themes of the Qur'an. You are given three set passages from the syllabus and answer on any two.
+- **Question 2 (14 marks, compulsory):** The history and importance of the Qur'an.
+- **Questions 3 to 5 (14 marks each, answer any two):** set on two areas. One is the life and importance of the Prophet Muhammad (peace be upon him). The other is the first Islamic community, including the Prophet's wives, descendants and leading Companions.
 
 ### Paper 2: Hadith, the Caliphs and beliefs
 
-- **Question 1 (8 marks):** Major teachings in the Hadiths. You are given four set passages and answer on any two.
-- **Question 2 (14 marks):** The history and importance of the Hadiths, including how collections were compiled and how Hadiths are tested.
-- **Question 3 (14 marks):** The period of rule of the Rightly Guided Caliphs.
-- **Question 4 (14 marks):** The Articles of Faith and the Pillars of Islam.
+- **Question 1 (8 marks, compulsory):** Major teachings in the Hadiths. You are given four set passages and answer on any two.
+- **Question 2 (14 marks, compulsory):** The history and importance of the Hadiths, including how collections were compiled and how Hadiths are tested.
+- **Questions 3 to 5 (14 marks each, answer any two):** set on two areas. One is the period of rule of the Rightly Guided Caliphs and their importance as leaders. The other is the Articles of Faith and the Pillars of Islam.
 
 ## Why students lose marks in Islamiyat
 
@@ -54,7 +57,7 @@ Whether you are sitting in May/June 2027 or a later series, this simple structur
 
 ### Step 1: Build a topic checklist from the syllabus
 
-Print the syllabus content list and tick each bullet only when you can explain it from memory. Split it into the eight areas above (four per paper).
+Print the syllabus content list and tick each bullet only when you can explain it from memory. Split it into the eight content areas above (four per paper).
 
 ### Step 2: Learn the set passages early
 
@@ -62,11 +65,11 @@ Start the Qur'anic passages and Hadiths well before mock exams. Aim for a short 
 
 ### Step 3: Write timed answers every week
 
-Take one 14-mark question per week and write it in about 15 to 18 minutes. Check your answer against the mark scheme and note which points you missed. Our guide on [how to use past papers effectively](/blog/how-to-use-past-papers-effectively/) explains how to turn each paper into a targeted revision tool.
+Take one 14-mark question per week and write it in about 25 minutes. Each paper gives 90 minutes for 50 marks, which is about 14 minutes for the 8-mark question and about 25 minutes for each 14-mark question. Check your answer against the mark scheme and note which points you missed. Our guide on [how to use past papers effectively](/blog/how-to-use-past-papers-effectively/) explains how to turn each paper into a targeted revision tool.
 
 ### Step 4: Use a one-page summary per question type
 
-For each of the eight question areas, make a single page: key dates, names, events, and two or three "why it matters" sentences. Revise these pages in the final weeks.
+For each of the eight content areas, make a single page: key dates, names, events, and two or three "why it matters" sentences. Revise these pages in the final weeks.
 
 ### Step 5: Do full papers under exam conditions
 

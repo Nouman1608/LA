@@ -1,5 +1,5 @@
 ---
-title: "IGCSE Subject Combinations in Pakistan: How to Choose the Right Subjects (2026 Guide)"
+title: "IGCSE Subject Combinations in Pakistan: How to Choose the Right Subjects"
 seoTitle: "IGCSE Subject Combinations in Pakistan: How to Choose"
 description: "How Pakistani students should choose IGCSE subjects for medicine, engineering, business or arts — board differences explained, with real syllabus codes."
 pubDate: 2026-09-21

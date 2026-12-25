@@ -10,19 +10,23 @@ import JsonLd from '../components/seo/JsonLd.astro';
 import { course } from '../components/seo/schemas';
 
 // The address keeps "november-2026" for its links; the title and description point at the
-// registration that is open now (May/June 2027 resits) rather than the finished series
+// registration that is open now (May/June 2027 resits) rather than the finished series.
+// Dates checked on 26 December 2026 (Cambridge key dates, British Council Pakistan). The body is
+// written so it stays true after each date passes; review the title and description on
+// 4 February 2027 (normal deadline passes) and 17 March 2027 (late stage ends), and the whole
+// page on 26 April 2027 (first paper).
 const title = 'Cambridge Retakes June 2027: Register by 4 Feb | Pakistan';
 const description =
   'Register for Cambridge May/June 2027 retakes by 4 February 2027 (late stage 17 March). Results 7 & 14 January, papers from 26 April. Online resit classes.';
 
 const points = [
   {
-    title: 'The Oct/Nov 2026 series is over. Results come in January',
-    body: 'The October/November 2026 exams ended on 13 November. Cambridge releases AS and A Level results on 7 January 2027 and IGCSE and O Level results on 14 January 2027, at 06:00 GMT (11:00 am in Pakistan).',
+    title: 'The Oct/Nov 2026 series is over. Results day is in January 2027',
+    body: 'The October/November 2026 exams ended on 13 November 2026. Results day is 7 January 2027 for AS and A Level and 14 January 2027 for IGCSE and O Level, at 06:00 GMT (11:00 am in Pakistan).',
   },
   {
     title: 'The next Cambridge series is May/June 2027',
-    body: 'Written papers run from 26 April to 11 June 2027 in Pakistan. If a November result is not what you need, a May/June resit gives you about 15 weeks of preparation from results day. Private candidates register through British Council Pakistan: the Cambridge normal deadline is Thursday 4 February 2027 (late stage 1 with an extra fee: Wednesday 17 March 2027), and an entry only counts once the fee is paid.',
+    body: 'Written papers run from 26 April to 11 June 2027 in Pakistan. If a November result is not what you need, a May/June resit gives you about 15 weeks of preparation from results day. Private candidates register through British Council Pakistan: the Cambridge normal deadline is Thursday 4 February 2027. After that date entries go in at late stage 1, with an extra fee, until Wednesday 17 March 2027. An entry only counts once the fee is paid.',
   },
   {
     title: 'Diagnose before you re-teach',
@@ -41,15 +45,15 @@ const points = [
 const faqs = [
   {
     q: 'When are the Oct/Nov 2026 results released?',
-    a: 'Cambridge releases AS and A Level results on Thursday 7 January 2027 and IGCSE and O Level results on Thursday 14 January 2027, both at 06:00 GMT, which is 11:00 am in Pakistan. Your school or exam centre tells you how to access them.',
+    a: 'Results day is Thursday 7 January 2027 for AS and A Level and Thursday 14 January 2027 for IGCSE and O Level, both at 06:00 GMT, which is 11:00 am in Pakistan. Your school or exam centre tells you how to access them.',
   },
   {
     q: 'My November result was not good enough. What are my options?',
-    a: 'Two main ones. First, if the grade looks wrong, ask your exam centre about a review of results (remark) as soon as results come out, because enquiries open on results day and the windows are short. Second, resit in the Cambridge May/June 2027 series, whose written papers run from 26 April to 11 June 2027 in Pakistan. That is about 15 weeks of preparation from results day.',
+    a: 'Two main ones. First, if the grade looks wrong, ask your exam centre about a review of results (remark) straight after results day. Enquiries open on results day, Cambridge\'s deadline for the November 2026 series is 26 February 2027, and centres usually set an earlier date of their own. Second, resit in the Cambridge May/June 2027 series, whose written papers run from 26 April to 11 June 2027 in Pakistan. That is about 15 weeks of preparation from results day.',
   },
   {
     q: 'When do May/June 2027 entries close in Pakistan?',
-    a: 'British Council Pakistan\'s May/June 2027 private-candidate deadlines are: Cambridge International, normal stage Thursday 4 February 2027 and late stage 1 Wednesday 17 March 2027 (extra fee); Pearson Edexcel, normal stage 12 March 2027 and late stage 13 April 2027; OxfordAQA, normal stage 22 February 2027. Pay the fee by the deadline, because an unpaid registration is not an entry. Deadlines checked 11 December 2026; confirm on britishcouncil.pk before paying.',
+    a: 'British Council Pakistan\'s May/June 2027 private-candidate deadlines are: Cambridge International, normal stage Thursday 4 February 2027 and late stage 1 Wednesday 17 March 2027 (extra fee); OxfordAQA, normal stage Monday 22 February 2027 and late stage 1 Wednesday 14 April 2027; Pearson Edexcel, normal stage in mid-March 2027 and late stage Tuesday 13 April 2027. The British Council page prints the Edexcel normal deadline as "Monday, 12 March 2027", but 12 March 2027 is a Friday, so pay by Monday 8 March to be safe or ask the British Council which day it means. Pay the fee by the deadline, because an unpaid registration is not an entry. Deadlines checked on 26 December 2026; confirm on britishcouncil.pk before paying.',
   },
   {
     q: 'Can I retake just one subject?',
@@ -92,12 +96,12 @@ const courseSchema = course({
   <PageHeader
     eyebrow="October/November 2026 series"
     crumb="Oct/Nov 2026 Retakes"
-    title="Sat a retake in October/November 2026?"
-    sub="Results come out on 7 January (AS & A Level) and 14 January 2027 (IGCSE & O Level). If you need another attempt, May/June 2027 papers start on 26 April."
+    title="Sat Cambridge exams in October/November 2026?"
+    sub="Results day is 7 January 2027 (AS & A Level) and 14 January 2027 (IGCSE & O Level). If you need another attempt, May/June 2027 papers start on 26 April and the Cambridge registration deadline is 4 February 2027."
   />
 
   <LandingBody
-    lead="The October/November 2026 series finished on 13 November, and results follow in January: AS and A Level on 7 January 2027 and IGCSE and O Level on 14 January 2027, both at 11:00 am Pakistan time. Whatever the result, plan the next step that week. If the grade looks wrong, ask your exam centre about a remark straight away, because enquiries open on results day and the windows are short. If you need another attempt, the next Cambridge series is May/June 2027, with written papers from 26 April to 11 June 2027 in Pakistan. That gives about 15 weeks of preparation from results day, enough for a focused resit if you start immediately. Private candidates register through British Council Pakistan by Thursday 4 February 2027 for Cambridge (late stage 1 until 17 March with an extra fee), and must pay the fee by the deadline. Our resit classes are built around the job that remains: read the paper that produced the grade, isolate the component that cost the marks, and drill it under timed conditions with a teacher who knows the mark scheme."
+    lead="The October/November 2026 series finished on 13 November 2026. Results day is 7 January 2027 for AS and A Level and 14 January 2027 for IGCSE and O Level, both at 11:00 am Pakistan time. Whatever the result, plan the next step that week. If the grade looks wrong, ask your exam centre about a remark straight away: enquiries open on results day and Cambridge's deadline is 26 February 2027. If you need another attempt, the next Cambridge series is May/June 2027, with written papers from 26 April to 11 June 2027 in Pakistan. That gives about 15 weeks of preparation from results day, enough for a focused resit if you start immediately. Private candidates register through British Council Pakistan by Thursday 4 February 2027 for Cambridge. After that date the late stage, with an extra fee, runs until Wednesday 17 March 2027. The fee must be paid by the deadline. Our resit classes are built around the job that remains: read the paper that produced the grade, isolate the component that cost the marks, and drill it under timed conditions with a teacher who knows the mark scheme."
     pointsTitle="How our retake classes work"
     points={points}
     relatedTitle="Popular retake subjects"

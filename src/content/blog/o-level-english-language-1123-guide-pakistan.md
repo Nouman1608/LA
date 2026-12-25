@@ -2,12 +2,13 @@
 title: "O Level English 1123: Paper 1 & 2 Guide for 2027"
 description: "O Level English Language 1123 explained for 2027: Reading and Writing papers, marks, word limits, summary tips and a revision plan for Pakistani students."
 pubDate: 2026-12-10
+updatedDate: 2026-12-26
 draft: false
 ---
 
 O Level English Language (1123) is the one subject nearly every Pakistani O Level student sits, and the one many find hardest to revise for. There's no formula to memorise and no list of definitions. But the exam is very predictable once you know exactly what each question is testing.
 
-With the **May/June 2027** series five months away, now is the right time to understand the format and build a plan. This guide uses Cambridge's official **1123 syllabus for 2027 and 2028**, so every mark and word limit below comes from the source.
+In the **May/June 2027** series in Pakistan (Zone 4 timetable), Paper 2 Writing is on **Thursday 29 April 2027** and Paper 1 Reading on **Thursday 6 May 2027**, both in the morning. Both papers are over in the first two weeks of the series, so now is the right time to understand the format and build a plan. This guide uses Cambridge's official **1123 syllabus for 2027 and 2028**, so every mark and word limit below comes from the source.
 
 ## Has the 1123 syllabus changed for 2027?
 
@@ -91,17 +92,19 @@ The five writing skills (W1–W5) are worth knowing by name, because examiner fe
 
 Accuracy (W5) on its own won't get a high grade, but frequent errors pull every writing answer down. A daily 15-minute habit of proofreading your own work is one of the most effective things you can do.
 
-## A five-month revision plan for May/June 2027
+## A revision plan for May/June 2027
 
-**December–January: diagnose.** Sit one full 2024+ Paper 1 and Paper 2 under timed conditions. Identify the weakest question: for most students it is the summary or Directed Writing evaluation.
+The plan counts back from the real dates: Writing on 29 April 2027 and Reading on 6 May 2027.
 
-**February: summary and language.** One summary every week, kept to 150 words and checked by a teacher. Alternate with Use of Language practice using quote → meaning → effect.
+**December: diagnose.** Sit one full 2024+ Paper 1 and Paper 2 under timed conditions. Identify the weakest question: for most students it is the summary or Directed Writing evaluation.
 
-**March: Directed Writing.** Practise each form (speech, email, report, letter, article) at least once. Focus on evaluating the source texts, not repeating them.
+**January: summary and language.** One summary every week, kept to 150 words and checked by a teacher. Alternate with Use of Language practice using quote → meaning → effect.
 
-**April: composition and full papers.** Alternate descriptive and narrative pieces; build a bank of strong vocabulary and openings. Sit at least two full timed papers.
+**February: Directed Writing.** Practise each form (speech, email, report, letter, article) at least once. Focus on evaluating the source texts, not repeating them.
 
-**May–June: polish.** Short timed drills, error-log review and rest before exam day.
+**March: composition and full papers.** Alternate descriptive and narrative pieces; build a bank of strong vocabulary and openings. Sit at least two full timed papers.
+
+**April: polish.** Short timed drills, error-log review and rest before the Writing paper on 29 April. Keep the week between the two papers for Reading practice.
 
 For a step-by-step method that works across every subject, see our guide to [using past papers effectively](/blog/how-to-use-past-papers-effectively/). If you haven't yet registered for the summer series, check the deadlines in our [Cambridge May/June 2027 entries guide](/blog/cambridge-may-june-2027-entries-pakistan/).
 

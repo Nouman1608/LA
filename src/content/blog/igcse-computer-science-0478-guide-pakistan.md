@@ -2,6 +2,7 @@
 title: "IGCSE Computer Science 0478: Guide for Pakistan"
 description: "IGCSE Computer Science 0478 for Pakistani students: two papers, 10 topics, pseudocode rules, the 2029 Python change, and a study plan for 2027."
 pubDate: 2026-12-10
+updatedDate: 2026-12-26
 draft: false
 ---
 
@@ -69,7 +70,7 @@ The syllabus advises students to learn programming in one of Python, VB.NET or J
 - Arrays usually start at index 1.
 - Indentation of four spaces is used to show structure.
 
-Practise these conventions early. Students who learn only Python often lose marks because they write Python-style code in a pseudocode question.
+Practise these conventions early. Students who learn only Python often lose marks because they write Python-style code in a pseudocode question. On Paper 2, answers written in program code earn no marks, with one exception: the final scenario question, worth 15 of the 75 marks, may be answered in pseudocode or in Python, Visual Basic or Java.
 
 ## Where Pakistani students lose marks
 

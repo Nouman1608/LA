@@ -2,6 +2,7 @@
 title: "A Level Business 9609: Complete Guide for Pakistan"
 description: "A Level Business (9609) explained for Pakistani students: papers, topics, command words, how to write evaluation answers and how to prepare for the exam."
 pubDate: 2026-12-10
+updatedDate: 2026-12-26
 draft: false
 ---
 
@@ -33,14 +34,15 @@ Papers 1 and 2 are based on the AS content. Papers 3 and 4 are based on the A Le
 
 ## The main topic areas
 
-The syllabus is organised around the core functions of a business. In plain language, you will study:
+The syllabus for exams in 2026, 2027 and 2028 is organised into five areas, each with AS topics and A Level topics. In plain language, you will study:
 
 - **Business and its environment:** what enterprise is, different types of business structure, business size and growth, stakeholders, and the external influences (economic, political, legal, social and technological) that affect a business.
-- **People in organisations:** management and leadership styles, motivation theories, organisational structure, communication, and human resource planning.
+- **Human resource management:** human resource management, motivation and management at AS; organisational structure, business communication, leadership and human resource management strategy at A Level.
 - **Marketing:** understanding the market, marketing research and planning, the marketing mix, and (at A Level) marketing strategy.
 - **Operations management:** capacity, inventory, quality, location decisions and operations strategy.
 - **Finance and accounting:** sources of finance, costs, break-even analysis, budgets, ratio analysis and investment appraisal, plus financial strategy at A Level.
-- **Strategic management (A Level):** analysing a business's position, choosing a strategy, implementing it and managing change.
+
+There is no separate strategy area. At A Level, strategy sits inside each of the five: business strategy (6.2), human resource management strategy (7.4), marketing strategy (8.2), operations strategy (9.3) and finance and accounting strategy (10.4). Notes written for an older syllabus with headings such as "People in organisations" or "Strategic management" do not match this list.
 
 You can see how we organise this on our [A Level Cambridge Business page](/a-levels/cambridge/business/).
 
@@ -59,11 +61,14 @@ Most students who struggle in A Level Business fall into one of three groups.
 Cambridge uses command words to tell you exactly what to do. Learn what each one demands:
 
 - **Define / Identify:** a short, precise statement. One or two lines.
+- **Calculate:** work out the answer from the figures given, and show your working.
 - **Explain:** give a reason and develop it ("this leads to... which means...").
-- **Apply:** use the case study. Name the business, its product, its numbers.
 - **Analyse:** break an issue into cause and effect, linking each step.
-- **Evaluate / Discuss / To what extent:** weigh both sides and reach a justified conclusion.
-- **Recommend:** choose an option and say why, referring to the evidence given.
+- **Assess / Evaluate:** weigh both sides and reach a justified judgement. Phrases such as "To what extent ...?" ask for the same thing.
+- **Advise:** suggest a course of action for the situation in the case.
+- **Justify:** support a decision with evidence and argument.
+
+Those are the nine command words in the 2026 to 2028 syllabus. "Apply" is not one of them. Application is an assessment objective: in every answer beyond a definition, use the case study. Name the business, its product, its numbers.
 
 Always check the official command word list in the syllabus, and before you write, underline the command word and the key business term in the question.
 
@@ -104,7 +109,7 @@ Business combines well with Economics, Mathematics, Accounting and English. If y
 
 ## How Learners Academy helps
 
-Learners Academy has been teaching British curriculum students since 2016 from Bahria Town, Lahore. All classes are live and online, taught by experienced, board-trained teachers, so you can join from anywhere in Pakistan or abroad.
+Learners Academy has been teaching British curriculum students since 2016 from Bahria Town, Lahore. A Level Business is taught live online by experienced, board-trained teachers, so you can join from anywhere in Pakistan or abroad.
 
 - **Group classes:** Rs 24,000 per month per subject (A Level)
 - **1-to-1 classes:** Rs 4,000 per class (A Level)

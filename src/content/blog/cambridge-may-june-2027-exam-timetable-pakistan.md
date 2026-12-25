@@ -2,10 +2,11 @@
 title: "Cambridge May/June 2027 Timetable: Key Dates (Pakistan)"
 description: "Cambridge's May/June 2027 timetable is out. See the 26 April–11 June window and key IGCSE, O Level and A Level paper dates for Pakistani students."
 pubDate: 2026-12-10
+updatedDate: 2026-12-26
 draft: false
 ---
 
-Cambridge has published the final timetable for the May/June 2027 series. If your child is sitting IGCSE, O Level or A Level papers next summer, this is the document that decides how the next five months should be planned. Below we explain how to read it, what the dates mean for Pakistani candidates, and how to turn them into a realistic study calendar.
+Cambridge has published the final timetable for the May/June 2027 series. If your child is sitting IGCSE, O Level or A Level papers next summer, this is the document that decides how the months before the first paper should be planned. Below we explain how to read it, what the dates mean for Pakistani candidates, and how to turn them into a realistic study calendar.
 
 > **Check before you rely on it.** The dates below come from Cambridge's *Final Exam Timetable June 2027, Administrative zone 4*. Always confirm your own child's papers, variant numbers and session (AM/PM) against the official PDF and with your exam centre or the British Council, because individual candidates can be assigned different components.
 
@@ -68,9 +69,9 @@ If your child studies a subject not listed here, the timetable PDF has it by syl
 
 **5. Use the gaps.** Between a chemistry practical on 13 May and an MCQ on 10 June there are four weeks. That gap is for past papers in other subjects, not for relaxing.
 
-## A simple five-month plan from December
+## A simple plan from December to the exams
 
-- **December–January:** finish the syllabus content for any topic still unfinished. Students who took Oct/Nov papers should wait for results on 7 January (A Level) and 14 January (IGCSE/O Level) before deciding on resits.
+- **December–January:** finish the syllabus content for any topic still unfinished. Students who took Oct/Nov papers get results on 7 January 2027 (AS and A Level) and 14 January 2027 (IGCSE and O Level); private candidates who then want a resit register with British Council Pakistan by Thursday 4 February 2027.
 - **February–March:** topic-by-topic past papers, with marking against the official mark scheme.
 - **April:** full timed papers in exam conditions. Do the first-week subjects first.
 - **May–June:** short, daily practice; sleep, food and routine matter more than a new textbook.
@@ -83,7 +84,7 @@ For entries, fees and private-candidate registration, read our companion guide, 
 
 **Can dates change?** Cambridge can reschedule papers in exceptional circumstances. Always check the Cambridge International and British Council Pakistan pages for notices.
 
-**Is it too late to start tuition?** No. With roughly five months to the first paper, structured teaching, weekly past-paper practice and teacher feedback can still change a result, but earlier is better.
+**Is it too late to start tuition?** No. With the first paper on 26 April 2027, structured teaching, weekly past-paper practice and teacher feedback can still change a result, but earlier is better.
 
 ## How Learners Academy can help
 

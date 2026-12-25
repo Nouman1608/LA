@@ -3,6 +3,7 @@ title: "How Pakistani Expat Students in Dubai & Riyadh Can Prepare for IGCSE/A L
 seoTitle: "IGCSE & A Level Results Day for Expats in Dubai and Riyadh"
 description: "A step-by-step guide for Pakistani expat families in Dubai and Riyadh on IGCSE/A Level results day — checking grades, remarks, retakes and IBCC equivalence."
 pubDate: 2026-08-31
+updatedDate: 2026-12-26
 draft: false
 ---
 
@@ -10,8 +11,9 @@ Results day is stressful enough without also being several time zones away from 
 
 ## Before results day
 
-* Confirm how your child will receive results — through the school portal, CAIE Direct, or the school office — and check the exact release time in your local time zone, not Pakistan's or the UK's.
-* Note the deadlines for remarks (Enquiries About Results) and retakes early. These windows are short and close quickly once results are out.
+* Confirm how your child will receive results. Cambridge says the school tells you: your child may collect them from school, or the school may give a password for Cambridge's secure results website. Check the exact release time in your local time zone, not Pakistan's or the UK's.
+* The next Cambridge results days are 7 January 2027 (AS and A Level) and 14 January 2027 (IGCSE and O Level), for the November 2026 series. Cambridge releases them at 06:00 GMT, which is 9:00 am in Saudi Arabia and 10:00 am in the UAE. Our [November 2026 results day guide](/blog/cambridge-november-2026-results-day/) has the detail.
+* Note the deadlines for remarks (Enquiries About Results) and retakes early. For the November 2026 series, Cambridge's deadline for enquiries is 26 February 2027, and schools usually set an earlier date of their own. Entry deadlines for a retake are set by your school or local exam centre.
 * If your child is applying to university in Pakistan, start gathering what IBCC equivalence will need alongside the results — it's one less thing to do under time pressure.
 
 ## On the day

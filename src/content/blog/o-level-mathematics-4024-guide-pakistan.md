@@ -2,6 +2,7 @@
 title: "O Level Maths (4024) Guide for Pakistan 2026-27"
 description: "Cambridge O Level Mathematics 4024 explained: two 2-hour papers, what changed, how to revise and when to get a tutor. Free trial class."
 pubDate: 2026-10-24
+updatedDate: 2026-12-26
 draft: false
 ---
 
@@ -24,6 +25,8 @@ According to Cambridge's official "Getting ready" factsheet for O Level Mathemat
 | Calculator | Not allowed | Required |
 | Question types | Structured and unstructured | Structured and unstructured |
 
+In the May/June 2027 Zone 4 timetable, Paper 1 is on Wednesday 28 April and Paper 2 on Wednesday 5 May, both in the afternoon session. See our [May/June 2027 timetable guide](/blog/cambridge-may-june-2027-exam-timetable-pakistan/).
+
 Both papers test two assessment objectives. AO1 (knowledge and routine procedures) carries roughly 40–50% and AO2 (analysing and solving problems in context) roughly 50–60%. In plain terms: more than half the marks reward applying maths to unfamiliar problems, not just repeating methods.
 
 A formula sheet is printed at the front of each question paper and is the same every series, so do not waste revision time memorising what is already provided. Learn what is on it, though, so you know instantly what you still have to remember.
@@ -34,7 +37,7 @@ Cambridge updated the 4024 content. Based on the official factsheet:
 
 **Added:** surds, exponential growth and decay, recurring decimal notation and conversion, expanding more than two brackets, finding roots graphically, composite functions, recognising and sketching graphs (up to quadratic), and the alternate segment theorem.
 
-**Removed:** loci, matrices, proper subsets, increasing and decreasing a quantity by a given ratio, showing that two shapes are congruent, and constructions of simple shapes and bisectors.
+**Removed:** loci, matrices, proper subsets, increasing and decreasing a quantity by a given ratio, showing that two shapes are congruent (knowledge of congruence itself is still in the syllabus), and constructions of simple shapes and bisectors (construction of a triangle is still in the syllabus).
 
 Why this matters for Pakistani students: many old textbooks, notes and past papers still include matrices, loci and constructions. If you are practising from older papers, skip questions on removed topics and make sure you add practice on the new ones. Your teacher should be working from the current syllabus.
 

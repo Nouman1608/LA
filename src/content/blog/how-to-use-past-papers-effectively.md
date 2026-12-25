@@ -1,13 +1,14 @@
 ---
-title: "How to Use Past Papers to Raise Your Grade in 2026"
+title: "How to Use Past Papers to Raise Your Grade"
 description: "A step-by-step system for using Cambridge, Edexcel and AQA past papers to close grade gaps before your next exam — practice that actually works."
 pubDate: 2026-08-08
+updatedDate: 2026-12-26
 draft: false
 ---
 
 Almost every Cambridge, Edexcel and AQA student has heard the same advice: "do past papers." Most do — and a lot of them barely move their grade doing it. The difference isn't how many papers you complete. It's whether you're using them as an active diagnostic tool or as a way to feel busy without addressing what's actually costing you marks.
 
-Whether you're preparing for an October/November 2026 retake after this month's results, starting your first IGCSE or A Level exam series, or simply want a study system that works, here's how to use past papers properly.
+Whether you're preparing for a retake, starting your first IGCSE, O Level or A Level exam series, or simply want a study system that works, here's how to use past papers properly.
 
 ## Why Past Papers Beat Re-Reading Notes
 
@@ -53,11 +54,13 @@ There's no universal number, but more papers without proper review is close to w
 
 ## Building a Past-Paper Timetable Before Your Exam
 
-If you're working toward the October/November 2026 series, you likely have a window of roughly eight to twelve weeks from results day. A workable structure:
+Count back from your first paper. For the Cambridge May/June 2027 series in Pakistan, written papers start on Monday 26 April 2027, so twelve weeks before is Monday 1 February 2027. A workable structure:
 
-- **Weeks 1–3: Diagnose.** Use one past paper per subject to identify your specific weak topics and question types, without worrying yet about full-paper timing.
-- **Weeks 4–8: Fix and drill.** Target the specific gaps you found, then retest with a fresh past paper under timed conditions every one to two weeks.
+- **12 to 10 weeks before: Diagnose.** Use one past paper per subject to identify your specific weak topics and question types, without worrying yet about full-paper timing.
+- **9 to 3 weeks before: Fix and drill.** Target the specific gaps you found, then retest with a fresh past paper under timed conditions every one to two weeks.
 - **Final 2 weeks: Full timed papers only**, mimicking real exam-day conditions as closely as possible, with mark-scheme review straight after each one.
+
+If you have fewer weeks, for example for a resit after January results, keep the same three stages and shorten the middle one.
 
 ## When to Get a Second Pair of Eyes
 

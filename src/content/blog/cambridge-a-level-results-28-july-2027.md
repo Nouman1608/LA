@@ -3,6 +3,7 @@ title: "Cambridge A Level Results Move to 28 July 2027: What It Means"
 seoTitle: "Cambridge A Level Results on 28 July 2027: What It Means"
 description: "From 2027, Cambridge AS & A Level June results come out on 28 July, almost two weeks earlier. What changes for Pakistani and Gulf students, and what stays the same."
 pubDate: 2026-11-15
+updatedDate: 2026-12-26
 draft: false
 ---
 
@@ -17,10 +18,12 @@ For students in Pakistan and the Gulf applying to universities in the UK, Pakist
 
 ## What does not change
 
-- **IGCSE and O Level June results:** same timing as before. For reference, May/June 2026 IGCSE and O Level results came out on 18 August 2026.
+- **IGCSE and O Level June results:** **17 August 2027**, the usual mid-August timing. In 2026 they came out on 18 August.
 - **March and November series:** AS and A Level results dates are unchanged. For example, November 2026 results come out on 7 January 2027.
-- **Post-results service deadlines** are unchanged, according to Cambridge.
+- **Post-results service deadlines** are unchanged, according to Cambridge. For the June 2027 series, Cambridge's deadline for enquiries about results is 20 September 2027 and the last date to download scripts through Access to Scripts is 4 October 2027.
 - **The exam timetable itself:** in Pakistan, May/June 2027 written papers run from 26 April to 11 June 2027.
+
+*Dates checked against Cambridge's [key dates for the June 2027 series](https://www.cambridgeinternational.org/Images/766680-key-dates-for-june-2027-series-international-.pdf) on 26 December 2026.*
 
 ## Why it matters for Pakistani and Gulf students
 
@@ -36,7 +39,7 @@ For students in Pakistan and the Gulf applying to universities in the UK, Pakist
 
 1. **Note the date:** 28 July 2027. Plan family travel and summer commitments around it.
 2. **Check your offer conditions** and which components you are sitting in May/June 2027.
-3. **Build your revision backwards from 26 April 2027**, the first written paper in Pakistan. Our [May/June 2027 Pakistan guide](/blog/cambridge-may-june-2027-entries-pakistan/) has a week-by-week plan.
+3. **Build your revision backwards from 26 April 2027**, the first written paper in Pakistan. Our [May/June 2027 Pakistan guide](/blog/cambridge-may-june-2027-entries-pakistan/) has a revision plan.
 4. **Fix weak components now.** The date of the results has moved, but the grades you need have not.
 
 ## Frequently asked questions
@@ -47,7 +50,7 @@ For the June 2027 series, Cambridge AS and A Level results come out on 28 July 2
 
 ### Are IGCSE and O Level results also earlier in 2027?
 
-No. The earlier date applies only to AS and A Level in the June series. IGCSE and O Level June results stay on their usual timing, which was 18 August in 2026.
+No. The earlier date applies only to AS and A Level in the June series. IGCSE and O Level June 2027 results come out on 17 August 2027. In 2026 the date was 18 August.
 
 ### Does the earlier date change the exam timetable?
 
@@ -55,7 +58,7 @@ No. In Pakistan, May/June 2027 written papers still run from 26 April to 11 June
 
 ### When can I request a remark in 2027?
 
-Enquiries about results open on results day, so for June 2027 AS and A Level that is 28 July 2027. Your school or exam centre submits the request.
+Enquiries about results open on results day, so for June 2027 AS and A Level that is 28 July 2027. Cambridge's deadline for June 2027 enquiries is 20 September 2027. Your school or exam centre submits the request and usually sets its own earlier deadline.
 
 ## Get ready for A2 with a specialist
 

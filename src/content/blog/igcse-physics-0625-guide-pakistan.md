@@ -3,7 +3,7 @@ title: "IGCSE Physics (0625): The Complete Guide for Pakistani Students"
 seoTitle: "IGCSE Physics 0625: Complete Guide for Pakistan"
 description: "Everything Pakistani students need on IGCSE Physics 0625 — exam structure, topics, Core vs Extended, and how to prepare for May/June 2027."
 pubDate: 2026-09-27
-updatedDate: 2026-12-14
+updatedDate: 2026-12-26
 draft: false
 ---
 
@@ -25,7 +25,20 @@ Cambridge IGCSE Physics is assessed through a Multiple Choice paper, a Theory pa
 - **Theory** — longer, structured questions requiring calculations, explanations and diagram-based answers. This is usually the paper that carries the most weight and the one students spend the most revision time on.
 - **Practical Test or Alternative to Practical** — depending on how your school is set up, you'll either sit a hands-on practical test or a written paper that tests practical skills (planning, measuring, handling data) without requiring lab equipment.
 
-Exact paper numbers, timings and weightings are reviewed by Cambridge periodically, so always confirm the current combination with your teacher or the latest syllabus document rather than relying on last year's structure alone.
+For exams in 2026, 2027 and 2028 every candidate takes three papers. Core candidates take Papers 1 and 3 and are eligible for grades C to G. Extended candidates take Papers 2 and 4 and are eligible for grades A* to G. Everyone also takes Paper 5 or Paper 6.
+
+| Paper | Who sits it | Time | Marks | Weighting |
+|---|---|---|---|---|
+| 1 Multiple Choice (Core) | Core | 45 min | 40 | 30% |
+| 2 Multiple Choice (Extended) | Extended | 45 min | 40 | 30% |
+| 3 Theory (Core) | Core | 1 hour 15 min | 80 | 50% |
+| 4 Theory (Extended) | Extended | 1 hour 15 min | 80 | 50% |
+| 5 Practical Test | Either tier (or Paper 6) | 1 hour 15 min | 40 | 20% |
+| 6 Alternative to Practical | Either tier (or Paper 5) | 1 hour | 40 | 20% |
+
+In the May/June 2027 Zone 4 timetable, the theory papers (3 and 4) are on Friday 7 May, the practical papers (5 and 6) on Tuesday 25 May and the multiple-choice papers (1 and 2) on Wednesday 2 June, all in the morning session. See our [May/June 2027 timetable guide](/blog/cambridge-may-june-2027-exam-timetable-pakistan/).
+
+*Checked against the [Cambridge 0625 syllabus for exams in 2026, 2027 and 2028](https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf) (version 2) and the June 2027 Zone 4 timetable on 26 December 2026.*
 
 ## Core topics you'll need to know
 

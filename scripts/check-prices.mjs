@@ -21,8 +21,9 @@ allowed.add(Math.round(pkFees.junior * 3 * (1 - pkFees.multiSubjectDiscount)));
 allowed.add(pkFees.junior * 2);
 allowed.add(pkFees.junior * 3);
 allowed.add(pkFees.sat);
-// Fees that are not ours: Aitchison College's application fees, cadet colleges' registration fees
-for (const outside of [60000, 30000, 5000, 7000]) allowed.add(outside);
+// Fees that are not ours: Aitchison College's application fees, cadet colleges' registration fees,
+// IBCC's equivalence fees (normal and urgent)
+for (const outside of [60000, 30000, 5000, 7000, 6000, 12000]) allowed.add(outside);
 
 const found = [];
 const walk = (dir) => {

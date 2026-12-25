@@ -3,6 +3,7 @@ title: "O Level Chemistry (5070): The Complete Guide for Pakistani Students"
 seoTitle: "O Level Chemistry 5070: Complete Guide for Pakistan"
 description: "Cambridge O Level Chemistry 5070 for Pakistani students and parents: papers, marks, topics, common mistakes and how to prepare for an A*."
 pubDate: 2026-07-20
+updatedDate: 2026-12-26
 draft: false
 ---
 
@@ -20,11 +21,13 @@ It matters more than most students realise: the concepts built here — the mole
 
 Under the current 2026–2028 syllabus, every candidate takes three components:
 
-**Paper 1 — Multiple Choice.** 40 questions, 40 marks, worth 30% of the qualification. Sounds friendly; isn't. MCQ papers punish half-understood concepts because every wrong option is written to catch a specific misconception.
+**Paper 1 — Multiple Choice.** 1 hour, 40 questions, 40 marks, worth 30% of the qualification. Sounds friendly; isn't. MCQ papers punish half-understood concepts because every wrong option is written to catch a specific misconception.
 
-**Paper 2 — Theory.** Short-answer and structured questions, 80 marks, worth 50%. This is where the qualification is won or lost. Examiners want precise chemical language and complete working for calculations — "the reaction gets faster because particles move more" scores nothing; "rate increases because more particles have energy greater than the activation energy, so the frequency of successful collisions rises" scores full marks.
+**Paper 2 — Theory.** 1 hour 45 minutes of short-answer and structured questions, 80 marks, worth 50%. This is where the qualification is won or lost. Examiners want precise chemical language and complete working for calculations — "the reaction gets faster because particles move more" scores nothing; "rate increases because more particles have energy greater than the activation energy, so the frequency of successful collisions rises" scores full marks.
 
-**Paper 3 or Paper 4 — Practical.** 40 marks, worth 20%. Your child's school enters them for either the hands-on Practical Test or the written Alternative to Practical. Either way, the skills are the same: accurate observation, correct units, and conclusions that follow from the data — skills that must be practised, not read about.
+**Paper 3 or Paper 4 — Practical.** 40 marks, worth 20%. Your child's school enters them for either the hands-on Practical Test (1 hour 30 minutes) or the written Alternative to Practical (1 hour). Either way, the skills are the same: accurate observation, correct units, and conclusions that follow from the data — skills that must be practised, not read about.
+
+In the May/June 2027 Zone 4 timetable the theory paper comes early: Paper 2 is on Tuesday 27 April 2027, the second day of the series. Paper 3 or Paper 4 is on Thursday 13 May and Paper 1 on Thursday 10 June, all in the morning session. See our [May/June 2027 timetable guide](/blog/cambridge-may-june-2027-exam-timetable-pakistan/).
 
 ## What's in the syllabus
 
