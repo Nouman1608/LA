@@ -54,8 +54,8 @@ export const site = {
    */
   googleReviews: {
     rating: '4.7',
-    count: 32,
-    checked: '15 December 2026',
+    count: 38,
+    checked: '26 December 2026',
     profileUrl: 'https://g.page/r/CY7Oo82BPlnIEBM',
     writeUrl: 'https://g.page/r/CY7Oo82BPlnIEBM/review',
     mapsUrl: 'https://maps.google.com/?cid=14436638807734603406',
