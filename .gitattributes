@@ -1,0 +1,16 @@
+# Line endings: text files are stored and checked out with LF on every machine.
+# Without this, a default Windows clone (core.autocrlf=true) converts them to CRLF, and
+# scripts/test-search-snippets.mjs then fails, which stops "npm test" and the build.
+* text=auto eol=lf
+
+# Binary files: never converted and never compared as text.
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.gif binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.pdf binary
