@@ -2,6 +2,9 @@
 import Button from '../ui/Button.astro';
 import RatingBadge from '../ui/RatingBadge.astro';
 import { publishedSubjects } from '../../data/catalogue';
+import { boards } from '../../data/boards';
+import { site } from '../../data/site';
+import { yearsTeachingLabel } from '../../data/teachers';
 
 const subjectCount = (await publishedSubjects()).length;
 
@@ -16,17 +19,18 @@ interface Props {
 const { showStats = true } = Astro.props;
 
 const stats: Stat[] = [
-  { value: '4,200+', label: 'Individual IGCSE and A Level subject grades at A or A* since 2016', href: '/results/' },
-  { value: '9+', label: 'Years teaching' },
+  { value: '4,200+', label: `Individual IGCSE and A Level subject grades at A or A* since ${site.founded}`, href: '/results/' },
+  // Worked out from site.founded, the same figure as the teachers page
+  { value: yearsTeachingLabel(), label: 'Years teaching' },
   { value: String(subjectCount), label: 'Subjects offered' },
-  { value: '4', label: 'Exam boards' },
+  { value: String(boards.length), label: 'Exam boards' },
   { value: '8', label: 'Countries served' },
 ];
 ---
 <section class="hero">
   <div class="hero__glow" aria-hidden="true"></div>
   <div class="container hero__inner">
-    <p class="hero__eyebrow">Online Academy · Est. 2016</p>
+    <p class="hero__eyebrow">Online Academy · Est. {site.founded}</p>
     <h1 class="hero__title">
       Aim for top grades in <em>IGCSE</em> &amp; <em>A&nbsp;Level</em>, taught live online.
     </h1>

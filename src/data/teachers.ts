@@ -1,3 +1,5 @@
+import { site } from './site';
+
 /**
  * Faculty. Source of truth for /teachers/ and the "taught by" strip on board
  * pages. `subjectKeys` must match the `subject` values used by the
@@ -288,6 +290,21 @@ export const teachers: Teacher[] = [
 
 /** Combined recorded classroom years across the faculty. */
 export const combinedYears = teachers.reduce((n, t) => n + (t.years ?? 0), 0);
+
+/** Combined years as the pages print them: rounded down to the ten, e.g. "270+". */
+export const combinedYearsLabel = `${Math.floor(combinedYears / 10) * 10}+`;
+
+/** The shortest and longest recorded classroom experience on the faculty, in years. */
+const recordedYears = teachers.flatMap((t) => (t.years ? [t.years] : []));
+export const experienceRange = { min: Math.min(...recordedYears), max: Math.max(...recordedYears) };
+
+/**
+ * Years the academy has been teaching, from `site.founded`: the one figure for the home page and
+ * the teachers page. Only the founding year is recorded, so this counts the full years that have
+ * certainly passed (the year before the current one) and the pages print it with a "+".
+ */
+export const yearsTeaching = (now = new Date()): number => now.getFullYear() - site.founded - 1;
+export const yearsTeachingLabel = (now = new Date()): string => `${yearsTeaching(now)}+`;
 
 /** Teachers who cover a given subjectBoards subject slug. */
 export function teachersForSubject(subject: string): Teacher[] {

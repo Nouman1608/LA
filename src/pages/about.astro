@@ -8,13 +8,13 @@ import { site } from '../data/site';
 
 const title = `About Learners Academy — Online O & A Level Academy, Lahore | ${site.name}`;
 const description =
-  'Learners Academy teaches IGCSE, O and A Level (Cambridge, Edexcel, AQA) live online from Bahria Town, Lahore since 2016. Meet our teachers and leadership team.';
+  `Learners Academy teaches IGCSE, O and A Level (Cambridge, Edexcel, AQA) live online from Bahria Town, Lahore since ${site.founded}. Meet our teachers and leadership team.`;
 ---
 <HomeLayout title={title} description={description} canonical="/about/" topBar={false}>
   <PageHeader
     eyebrow="About us"
     crumb="About"
-    title="A Lahore academy, teaching the world online since 2016."
+    title={`A Lahore academy, teaching the world online since ${site.founded}.`}
     sub="We bring examiner-aware teachers and a real virtual classroom to IGCSE and A Level students in Pakistan, and to Pakistani families abroad."
   />
   <AboutWhyUs />
