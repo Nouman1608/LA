@@ -1,6 +1,8 @@
 {
   "version": 1,
-  "include": ["/*"],
+  "include": [
+    "/*"
+  ],
   "exclude": [
     "/_astro/*",
     "/teachers/aizaz-raoof-ali.jpg",
@@ -23,6 +25,7 @@
     "/teachers/salman-ahmad.jpg",
     "/teachers/zain-ud-din-ahmed.jpg",
     "/og/*",
+    "/favicon.ico",
     "/favicon.svg",
     "/apple-touch-icon.png",
     "/logo-indigo.png",

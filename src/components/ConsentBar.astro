@@ -1,13 +1,15 @@
 ---
 // Slim, non-blocking analytics consent bar.
 // Google Analytics is gated via Consent Mode v2 (defaults set in BaseLayout).
-// Microsoft Clarity is gated via the Cloudflare Zaraz Consent API.
+// Nothing else is gated here: Microsoft Clarity and Cloudflare Zaraz are not on the site. The
+// applyZaraz calls below do nothing unless Zaraz is switched on one day; if it is, the privacy
+// page must name what it loads.
 ---
 
 <div data-consent-banner role="region" aria-label="Cookie consent" class="consent-bar" hidden>
     <div class="consent-bar__inner">
         <p class="consent-bar__text" data-consent-copy-optin>
-            We'd like to use analytics to understand how visitors use this site.
+            We'd like to use Google Analytics to understand how visitors use this site.
             No analytics cookie is set unless you accept.
             See our <a href="/privacy/">Privacy Policy</a>.
         </p>
@@ -139,7 +141,7 @@
             applyZaraz(false);
         } else if (implied) {
             // Rest of the world, no stored choice: GA already runs (BaseLayout),
-            // no bar; Microsoft Clarity runs by default too.
+            // no bar.
             applyZaraz(true);
         } else {
             // Opt-in regions (EEA, UK, Switzerland, unknown): ask first.

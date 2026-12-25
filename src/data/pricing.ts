@@ -21,6 +21,7 @@ export const pkFees = {
   junior: 15000, // Junior Campus, per subject (see site.ts); online Junior classes (Grades 6-8) too (owner, 16 Dec 2026)
   entryTestPrep: 15000, // Aitchison and cadet-college entry-test preparation, per subject (owner, 16 Dec 2026)
   entryTestPrepDiscountFrom: 3, // 20% off (multiSubjectDiscount) from three subjects
+  sat: 5000, // SAT preparation, per one-hour class, as the SAT page has always stated it
 } as const;
 
 /** "₨ 15,000": a fee as the pages write it */

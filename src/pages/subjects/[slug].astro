@@ -25,6 +25,9 @@ const LEVEL_LABELS: Record<string, string> = { 'a-levels': 'A Level', 'igcse': '
 const BOARD_LABELS: Record<string, string> = { cambridge: 'Cambridge', edexcel: 'Edexcel', aqa: 'AQA', oxfordaqa: 'OxfordAQA' };
 const BOARD_ORDER = ['cambridge', 'edexcel', 'aqa', 'oxfordaqa'];
 type BoardEntry = { subject: string; board: string; levelSlug: string; levelLabel: string; boardLabel: string; syllabusCode: string; subjectName: string; };
+// A course whose name carries a qualifier, such as "Mathematics (UK)" or "Urdu (UK GCSE)", shows
+// it on its card, so two courses from one board at one level can be told apart.
+const qualifier = (name: string) => name.match(/\(([^)]+)\)$/)?.[0] ?? '';
 const grouped: Record<string, BoardEntry[]> = {};
 const groupFees: number[] = [];
 for (const bp of boardPages) {
@@ -187,7 +190,7 @@ const wa = whatsappLink(`Hi! I'd like to ask about ${data.name} classes.`);
             <div class="boards__cards">
               {grouped[ls].map((bp) => (
                 <a href={`/${bp.levelSlug}/${bp.board}/${bp.subject}/`} class="boards__card">
-                  <span class="boards__card-board">{bp.boardLabel}</span>
+                  <span class="boards__card-board">{[bp.boardLabel, qualifier(bp.subjectName)].filter(Boolean).join(' ')}</span>
                   <span class="boards__card-code">{bp.syllabusCode}</span>
                   <span class="boards__card-arrow">→</span>
                 </a>

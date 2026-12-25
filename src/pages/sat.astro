@@ -3,8 +3,10 @@ import HomeLayout from '../layouts/HomeLayout.astro';
 import PageHeader from '../components/sections/PageHeader.astro';
 import TrialContact from '../components/sections/TrialContact.astro';
 
-// The fee as this page has always stated it (it is not yet in src/data/pricing.ts)
-const fee = 'Rs 5,000';
+import { pkFees } from '../data/pricing';
+
+// The fee comes from the price file, written the way this page has always written it
+const fee = `Rs ${pkFees.sat.toLocaleString('en-US')}`;
 
 // College Board, "SAT Dates and Deadlines" and "SAT structure" pages
 const checkedOn = '26 December 2026';
