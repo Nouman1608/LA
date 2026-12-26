@@ -23,7 +23,7 @@ export const GET: APIRoute = async () => {
 ## Campuses in Lahore
 ${site.campuses.map((c) => `- ${c.name}: ${c.address}`).join('\n')}
 - Hours at both campuses: ${site.campusHours}
-- Taught in person at both campuses: ${site.campusClasses}. Every subject is also taught live online.
+- Taught in person at both campuses: ${site.campusClasses}
 
 ## Portal sign-in
 - Junior Campus families: ${site.portal.juniorLogin}
