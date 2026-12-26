@@ -18,6 +18,7 @@
 #   'unsafe-inline' (script)    the analytics consent script in BaseLayout, the cookie bar, the small
 #                               scripts Astro inlines, Cloudflare email obfuscation
 #   'unsafe-inline' (style)     the small stylesheets Astro inlines, the pricing region styles
+#   data: (font)                a few small font files the build writes into the stylesheet itself
 #   challenges.cloudflare.com   the anti-spam widget on the form (script and frame)
 #   googletagmanager.com, google-analytics.com, analytics.google.com   Google Analytics 4
 #   static.cloudflareinsights.com, cloudflareinsights.com              Cloudflare Web Analytics
@@ -31,4 +32,4 @@
   X-Frame-Options: SAMEORIGIN
   Strict-Transport-Security: max-age=31536000
   Permissions-Policy: camera=(), display-capture=(), geolocation=(), microphone=(), payment=(), usb=()
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://*.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://*.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
