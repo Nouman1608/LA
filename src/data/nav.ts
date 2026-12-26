@@ -36,6 +36,7 @@ export const footerPrograms: NavLink[] = [
   { label: 'May/June 2027 Revision', href: '/may-june-2027-revision/' },
   { label: 'O Level Tuition Lahore', href: '/o-level-tuition-lahore/' },
   { label: 'O Level Tuition Karachi', href: '/o-level-tuition-karachi/' },
+  { label: 'Al-Kabir Town Campus', href: '/al-kabir-town-campus/' },
   { label: 'Junior Campus (Grade 2–8)', href: '/junior-campus/' },
   { label: 'Junior Classes Online (Grade 6–8)', href: '/junior-classes/' },
   { label: 'Aitchison Test Prep', href: '/aitchison-test/' },
