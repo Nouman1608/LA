@@ -23,7 +23,7 @@ export const site = {
   /** Both campuses (owner, 14 December 2026). `address` above is the Bahria Town one. */
   campuses: [
     { name: 'Bahria Town campus', address: '63 Commercial, Umer Block, Main Boulevard, Bahria Town, Lahore, Punjab 53720' },
-    { name: 'Al-Kabir Town campus', address: 'Commercial 17/18, Block B, Al-Kabir Town, Lahore, Pakistan' },
+    { name: 'Al-Kabir Town campus', address: 'Commercial 17/18, Block B, Al-Kabir Town, Lahore, Pakistan', page: '/al-kabir-town-campus/' },
   ],
   /** Opening hours of both campuses (owner, 16 December 2026). */
   campusHours: '9:00 AM to 9:00 PM',

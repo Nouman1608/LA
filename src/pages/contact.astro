@@ -12,7 +12,7 @@ const description =
   <section class="campuses">
     <div class="container container--narrow">
       <h2 class="campuses__h2">Our campuses in Lahore</h2>
-      {site.campuses.map((c) => <p class="campuses__item"><strong>{c.name}:</strong> {c.address}</p>)}
+      {site.campuses.map((c) => <p class="campuses__item"><strong>{c.name}:</strong> {c.address}{'page' in c && <Fragment> <a href={c.page}>About this campus</a></Fragment>}</p>)}
       <p class="campuses__item"><strong>Hours at these two campuses:</strong> {site.campusHours}</p>
       <p class="campuses__item"><strong>Taught at these two campuses:</strong> {site.campusClasses}.</p>
       <p class="campuses__item">

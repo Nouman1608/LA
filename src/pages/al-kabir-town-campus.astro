@@ -1,0 +1,188 @@
+---
+import HomeLayout from '../layouts/HomeLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import Faq from '../components/sections/Faq.astro';
+import TrialContact from '../components/sections/TrialContact.astro';
+import Button from '../components/ui/Button.astro';
+import JsonLd from '../components/seo/JsonLd.astro';
+import { breadcrumbList } from '../components/seo/schemas';
+import { pkFees, rupees } from '../data/pricing';
+import { site, whatsappLink } from '../data/site';
+
+// Every campus fact comes from site.ts. The campus has no Google Maps listing yet (owner, 26 December
+// 2026): add a map link here, and to the structured data below, once it has one.
+const campus = site.campuses.find((c) => c.name === 'Al-Kabir Town campus')!;
+const url = `${site.domain}/al-kabir-town-campus/`;
+const title = `Tuition in Al-Kabir Town, Lahore: IGCSE, A Level, Grades 2–8 | ${site.name}`;
+const description =
+  'In-person tuition at our Al-Kabir Town campus, Lahore: Grades 2–8, IGCSE and A Level sciences, Maths, Computer Science and English, and Aitchison test prep.';
+const directions = "Hi! Please send me directions to your Al-Kabir Town campus.";
+
+const campusSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['EducationalOrganization', 'LocalBusiness'],
+  '@id': `${url}#campus`,
+  name: `${site.name}, ${campus.name}`,
+  description: `In-person tuition in Al-Kabir Town, Lahore: ${site.campusClasses}.`,
+  url,
+  telephone: site.contact.phone,
+  image: `${site.domain}/og/og-default.jpg`,
+  parentOrganization: { '@id': `${site.domain}/#organization` },
+  address: campus.address,
+};
+const breadcrumb = breadcrumbList([
+  { name: 'Home', url: `${site.domain}/` },
+  { name: 'Al-Kabir Town campus', url },
+]);
+
+const taught = [
+  { title: 'Grades 2–8', body: 'Classes for primary and middle school students, to build the basics before the exam years.' },
+  { title: 'IGCSE and A Level', body: 'Chemistry, Physics, Maths, Computer Science and English, taught to the syllabus your child will be examined on.' },
+  { title: 'Aitchison entrance test', body: 'Preparation for the Aitchison College entrance test.', href: '/aitchison-test/', link: 'About the test and our preparation' },
+];
+
+const faqs = [
+  {
+    q: 'Where is the Al-Kabir Town campus?',
+    a: `${campus.address}. It is not on Google Maps yet, so message us on WhatsApp and we will send you directions.`,
+  },
+  { q: 'When is the campus open?', a: `${site.campusHours}. Message us before you visit, so that someone is free to meet you and confirm your class time.` },
+  {
+    q: 'Which subjects are taught in person there?',
+    a: `${site.campusClasses}. For any other subject, ask us about our live online classes.`,
+  },
+  {
+    q: 'What does it cost?',
+    a: `Group classes are ${rupees(pkFees.groupIgcse)} per subject per month at IGCSE and ${rupees(pkFees.groupALevel)} at A Level, with 20% off from three subjects. Aitchison test preparation is ${rupees(pkFees.entryTestPrep)} per subject per month. For Grades 2–8, message us for the fee. The first class is a free trial class.`,
+  },
+  {
+    q: 'Is this the same as the Junior Campus?',
+    a: 'No. The Junior Campus is a separate building in Bahria Town, only for Grades 2 to 8. The Al-Kabir Town campus teaches Grades 2–8 as well as IGCSE and A Level.',
+  },
+];
+---
+<HomeLayout title={title} description={description} canonical="/al-kabir-town-campus/" topBar={false}>
+  <JsonLd slot="head" data={campusSchema} />
+  <JsonLd slot="head" data={breadcrumb} />
+  <PageHeader
+    eyebrow="Al-Kabir Town · Lahore"
+    crumb="Al-Kabir Town campus"
+    title="Tuition at our Al-Kabir Town campus."
+    sub="In-person classes in Lahore for Grades 2–8, IGCSE and A Level, and the Aitchison entrance test."
+  />
+
+  <section class="guide">
+    <div class="container container--narrow">
+      <p class="guide__lead">
+        Our Al-Kabir Town campus is at <strong>{campus.address}</strong>. It is open {site.campusHours},
+        and the first class is a free trial class.
+      </p>
+
+      <h2 class="guide__h2">What we teach here</h2>
+      <div class="guide__grid">
+        {
+          taught.map((t) => (
+            <div class="gcard">
+              <h3 class="gcard__title">{t.title}</h3>
+              <p class="gcard__body">{t.body}</p>
+              {t.href && <a class="guide__plink" href={t.href}>{t.link} →</a>}
+            </div>
+          ))
+        }
+      </div>
+
+      <h2 class="guide__h2">Finding us</h2>
+      <p class="guide__text">
+        The campus is not on Google Maps yet. Message us on WhatsApp and we will send you directions and
+        confirm a time to visit. Our other main campus is in Bahria Town; both addresses are on the
+        <a href="/contact/">contact page</a>.
+      </p>
+      <div class="guide__actions">
+        <Button href={whatsappLink(directions)} variant="primary" size="lg">Ask for directions on WhatsApp</Button>
+        <a class="guide__plink" href="/pricing/">See pricing →</a>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faqs} />
+  <TrialContact
+    source="al-kabir-town-campus"
+    heading="Try a class in Al-Kabir Town."
+    copy="Your first class is free. Enter the student’s class and the subjects you want to try, and we’ll contact you to arrange it."
+    course="Al-Kabir Town campus: "
+  />
+</HomeLayout>
+
+<style>
+  .guide {
+    background: var(--c-bg);
+    padding-block: var(--section-y);
+  }
+  .guide__lead {
+    margin: 0 auto;
+    max-width: 70ch;
+    font-size: clamp(18px, 1.9vw, 21px);
+    line-height: 1.7;
+    color: var(--c-text);
+  }
+  .guide__h2 {
+    margin: 56px 0 24px;
+    font-size: clamp(26px, 3vw, 36px);
+    line-height: 1.1;
+    color: var(--c-primary-ink);
+  }
+  .guide__text {
+    max-width: 70ch;
+    line-height: 1.7;
+    color: var(--c-text);
+  }
+  .guide__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 16px;
+  }
+  .guide__stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .gcard {
+    background: var(--c-card);
+    border: 1px solid var(--c-border);
+    border-radius: 14px;
+    padding: 22px;
+  }
+  .gcard__title {
+    margin: 0 0 8px;
+    font-size: var(--fs-19);
+    color: var(--c-primary-ink);
+  }
+  .gcard__body {
+    margin: 0;
+    line-height: 1.65;
+    color: var(--c-text);
+  }
+  .guide__actions {
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .guide__plink {
+    font-weight: 600;
+    color: var(--c-primary);
+  }
+  .related__links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .related__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--c-primary);
+  }
+</style>
