@@ -2,6 +2,8 @@
  * Single source of truth for site-wide constants.
  * Imported across components — keep contact/brand details here only.
  */
+import { pkFees } from './pricing.ts';
+
 export const site = {
   name: 'Learners Academy',
   tagline: 'Online O & A Level Tuition',
@@ -85,9 +87,12 @@ export const juniorCampus = {
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Learners+Academy+-+Junior+Campus+Bahria+Town+Lahore',
   hours: { days: 'Monday to Friday', open: '14:00', close: '21:00', label: '2:00 PM – 9:00 PM' },
   /** 20% off from `discountFrom` subjects, the same as every other programme (owner, 26 December 2026; it was 2) */
-  fee: { perSubject: 15000, label: '₨15,000', discountFrom: 3 },
+  fee: { perSubject: 15000, label: '₨15,000', discountFrom: pkFees.juniorDiscountFrom },
   subjects: ['Maths', 'English', 'Science', 'Urdu'],
 } as const;
+
+/** One line, for the pages that list our campuses: a separate building from the Bahria Town campus (owner, 26 December 2026) */
+export const juniorCampusAddress = `${juniorCampus.address.street}, ${juniorCampus.address.locality}`;
 
 /** Pre-built WhatsApp deep link with a default message. */
 export function whatsappLink(message = "Hi! I'd like to ask about classes at Learners Academy."): string {

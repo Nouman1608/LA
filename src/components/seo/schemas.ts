@@ -2,7 +2,7 @@
  * JSON-LD builders. Each returns a plain object rendered by <JsonLd />.
  * Ported from the JSON-LD authored in the Claude Design prototypes.
  */
-import { site } from '../../data/site';
+import { site, juniorCampusAddress } from '../../data/site';
 
 export function educationalOrganization(opts?: {
   /** Only pass this on pages that actually display the reviews/rating —
@@ -42,8 +42,9 @@ export function educationalOrganization(opts?: {
       postalCode: site.address.postalCode,
       addressCountry: site.address.country,
     },
-    // Both campuses. `address` and `geo` describe the Bahria Town one.
-    location: site.campuses.map((c) => ({
+    // The two main campuses, then the Junior Campus, a building of its own.
+    // `address` and `geo` describe the Bahria Town campus.
+    location: [...site.campuses, { name: 'Junior Campus', address: juniorCampusAddress }].map((c) => ({
       '@type': 'Place',
       name: `${site.name}, ${c.name}`,
       address: c.address,

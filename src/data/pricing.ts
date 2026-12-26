@@ -18,6 +18,7 @@ export const pkFees = {
   oneToOneALevel: 4000,
   multiSubjectDiscount: 0.2, // from three subjects
   siblingDiscount: 0.1, // up to two siblings
+  juniorDiscountFrom: 3, // 20% off (multiSubjectDiscount) from three subjects, on campus and online (owner, 26 Dec 2026)
   junior: 15000, // Junior Campus, per subject (see site.ts); online Junior classes (Grades 6-8) too (owner, 16 Dec 2026)
   entryTestPrep: 15000, // Aitchison and cadet-college entry-test preparation, per subject (owner, 16 Dec 2026)
   entryTestPrepDiscountFrom: 3, // 20% off (multiSubjectDiscount) from three subjects
@@ -33,6 +34,13 @@ export const entryTestPrepOffer = (): string => {
   const three = one * pkFees.entryTestPrepDiscountFrom;
   const discounted = Math.round(three * (1 - pkFees.multiSubjectDiscount));
   return `${rupees(one)} per subject per month, live in small groups. Taking three subjects saves 20%: ${rupees(discounted)} a month instead of ${rupees(three)}. The first class is a free trial class.`;
+};
+
+/** The multi-subject saving on junior classes, in one sentence */
+export const juniorDiscountOffer = (): string => {
+  const full = pkFees.junior * pkFees.juniorDiscountFrom;
+  const discounted = Math.round(full * (1 - pkFees.multiSubjectDiscount));
+  return `Taking ${pkFees.juniorDiscountFrom} or more subjects saves 20%: ${pkFees.juniorDiscountFrom} subjects come to ${rupees(discounted)} a month instead of ${rupees(full)}.`;
 };
 
 /** Per-subject, per-month fees by region. First entry is the default. */

@@ -1,7 +1,7 @@
 ---
 import HomeLayout from '../layouts/HomeLayout.astro';
 import TrialContact from '../components/sections/TrialContact.astro';
-import { site } from '../data/site';
+import { site, juniorCampus, juniorCampusAddress } from '../data/site';
 
 const title = `Book a Free Trial Class — Contact | ${site.name}`;
 const description =
@@ -13,8 +13,13 @@ const description =
     <div class="container container--narrow">
       <h2 class="campuses__h2">Our campuses in Lahore</h2>
       {site.campuses.map((c) => <p class="campuses__item"><strong>{c.name}:</strong> {c.address}</p>)}
-      <p class="campuses__item"><strong>Hours at both campuses:</strong> {site.campusHours}</p>
-      <p class="campuses__item"><strong>Taught at both campuses:</strong> {site.campusClasses}.</p>
+      <p class="campuses__item"><strong>Hours at these two campuses:</strong> {site.campusHours}</p>
+      <p class="campuses__item"><strong>Taught at these two campuses:</strong> {site.campusClasses}.</p>
+      <p class="campuses__item">
+        <strong>Junior Campus (Grades 2–8), a separate building:</strong> {juniorCampusAddress}.
+        Open {juniorCampus.hours.days}, {juniorCampus.hours.label}.
+        <a href="/junior-campus/">Subjects and fees</a>
+      </p>
       <p class="campuses__item">
         <strong>Portal sign-in:</strong> Junior Campus families sign in at the
         <a href={site.portal.juniorLogin}>Junior Campus portal</a>; everyone else signs in at the
