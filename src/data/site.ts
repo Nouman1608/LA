@@ -89,6 +89,9 @@ export const juniorCampus = {
   subjects: ['Maths', 'English', 'Science', 'Urdu'],
 } as const;
 
+/** One line, for the pages that list our campuses: a separate building from the Bahria Town campus (owner, 26 December 2026) */
+export const juniorCampusAddress = `${juniorCampus.address.street}, ${juniorCampus.address.locality}`;
+
 /** Pre-built WhatsApp deep link with a default message. */
 export function whatsappLink(message = "Hi! I'd like to ask about classes at Learners Academy."): string {
   return `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(message)}`;

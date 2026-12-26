@@ -7,7 +7,7 @@
  */
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { site } from '../data/site';
+import { site, juniorCampusAddress } from '../data/site';
 
 export const GET: APIRoute = async () => {
   const subjects = await getCollection('subjects', ({ data }) => !data.draft);
@@ -22,8 +22,9 @@ export const GET: APIRoute = async () => {
 
 ## Campuses in Lahore
 ${site.campuses.map((c) => `- ${c.name}: ${c.address}`).join('\n')}
-- Hours at both campuses: ${site.campusHours}
-- Taught in person at both campuses: ${site.campusClasses}
+- Hours at these two campuses: ${site.campusHours}
+- Taught in person at these two campuses: ${site.campusClasses}
+- Junior Campus (Grades 2 to 8), a separate building from the Bahria Town campus: ${juniorCampusAddress}. Details: ${u('/junior-campus/')}
 
 ## Portal sign-in
 - Junior Campus families: ${site.portal.juniorLogin}
