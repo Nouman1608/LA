@@ -48,6 +48,37 @@ export const boardIntros: Record<string, BoardIntro> = {
     ],
   },
 
+  'a-levels|oxfordaqa': {
+    lead: 'OxfordAQA International A Levels are modular: units are sat in stages, and the best result for each one counts.',
+    paragraphs: [
+      "OxfordAQA is not AQA. It is a separate exam board for schools outside the UK, with its own codes and papers. International GCSE codes begin 92, and International A Level codes begin 96 or 97. Before you book, check the code on your child’s statement of entry.",
+      "AS papers make up 40% of the full A Level, and the rest comes from the second year. For most of our courses OxfordAQA states that a unit can be resat any number of times, with the best result counting. That is the main difference from AQA’s UK A Levels, where every paper is sat at the end.",
+      "Science practical skills are tested in written papers, and there is no laboratory exam. Students still carry out ten practicals at their school or centre.",
+      "Two courses are changing. Business has moved to code 9725, with the older 9625 ending after January 2028. Mathematics 9660 is replaced by 9760 for students starting from September 2027. Each course page explains what that means.",
+      "Entries are made through OxfordAQA centres. In Pakistan, private candidates register with the British Council, which can confirm whether a subject is available in the series you want.",
+    ],
+    faqs: [
+      { q: 'Is OxfordAQA the same as AQA?', a: 'No. AQA sets UK GCSEs and A Levels. OxfordAQA is a separate board that offers International GCSEs and International A Levels to schools outside the UK, with different codes and papers.' },
+      { q: 'Can units be resat?', a: 'OxfordAQA states that a unit can be resat any number of times and the best result counts, in Biology, Business, Chemistry, Economics, Mathematics and Physics. Check the final resit dates for Business 9625 and Mathematics 9660, which are being withdrawn.' },
+      { q: 'Which subjects do you not offer with OxfordAQA?', a: 'OxfordAQA has no A Level Law or Urdu. We teach Law with Cambridge, Edexcel and AQA, and Urdu with Cambridge and Edexcel.' },
+    ],
+  },
+
+  'igcse|oxfordaqa': {
+    lead: 'OxfordAQA International GCSEs are linear: all the papers are sat together at the end of the course.',
+    paragraphs: [
+      "OxfordAQA is not AQA. It is a separate exam board for schools outside the UK, with its own codes and papers. International GCSE codes begin 92, and International A Level codes begin 96 or 97. Before you book, check the code on your child’s statement of entry.",
+      "Most of these courses have two written papers worth 50% each. In the sciences either paper can test any part of the specification, and there is no practical exam. Mathematics has two tiers, Core and Extension. English Language offers a second exam or a coursework route.",
+      "Two courses need care with dates. History (9245) is new, with first exams from May/June 2028. Mathematics (9260) is replaced by 9233 for students starting from September 2027.",
+      "Entries are made through OxfordAQA centres. In Pakistan, private candidates register with the British Council, which can confirm whether a subject is available in the series you want.",
+    ],
+    faqs: [
+      { q: 'Is OxfordAQA the same as AQA?', a: 'No. AQA’s own qualification at this stage is the UK GCSE. OxfordAQA is a separate board that offers International GCSEs to schools outside the UK, with different codes and papers.' },
+      { q: 'My school says "AQA". Which course do we need?', a: 'Look at the code on the statement of entry. Codes beginning 92 are OxfordAQA International GCSEs, taught on these pages. Codes beginning 8 are AQA’s UK GCSEs, which we teach separately.' },
+      { q: 'Do you teach Pakistan Studies and Urdu with OxfordAQA?', a: 'Yes: Pakistan Studies (9236) and Urdu (9264), both at International GCSE.' },
+    ],
+  },
+
   'a-levels|aqa': {
     lead: 'AQA A Level is fully linear: every paper is sat at the end of the two years, with nothing banked along the way.',
     paragraphs: [
