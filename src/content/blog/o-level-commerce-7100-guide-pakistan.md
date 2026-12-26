@@ -15,7 +15,7 @@ Commerce 7100 introduces students to commercial activity: how businesses buy, se
 
 The syllabus used for exams in **2026, 2027 and 2028** was rewritten for first exams in 2026. Cambridge describes it as updated "for the twenty-first century", with digital topics, sustainability and ethics added, and the content reorganised into six areas. The 2029 syllabus, published in September 2026, states there are no significant changes that affect teaching, so what you learn now stays relevant.
 
-Commerce is a Cambridge O Level subject only. There is no Cambridge IGCSE Commerce, so students on the IGCSE route usually take Business Studies or Economics instead.
+For exams in 2026 and 2027, Commerce is a Cambridge O Level subject only, so students on the IGCSE route usually take Business Studies or Economics instead. That changes in 2028, when Cambridge examines a new IGCSE Commerce (0715) for the first time.
 
 ### Who should take Commerce?
 

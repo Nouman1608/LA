@@ -7,10 +7,35 @@ import Button from '../../components/ui/Button.astro';
 import JsonLd from '../../components/seo/JsonLd.astro';
 import { course, breadcrumbList } from '../../components/seo/schemas';
 import { site, whatsappLink } from '../../data/site';
+import { regions } from '../../data/pricing';
 
-const title = `IGCSE Tuition in Kuwait for Pakistani Families | ${site.name}`;
+// Local facts on this page and where each was read on 26 December 2026. Re-read them before editing.
+// - Private candidates in Kuwait (at least 16 at the time of the exam; online Schools Registration
+//   System for Cambridge, Pearson Edexcel and OxfordAQA; one centre a session; school leaving
+//   certificate or no-objection letter; 11 years of schooling for Ministry of Private Education
+//   equivalence; cash, KNET or credit card):
+//   https://www.britishcouncil.com.kw/en/exam/school/how-register/private-candidates
+// - The three boards the British Council in Kuwait works with:
+//   https://www.britishcouncil.com.kw/en/exam/school/choosing/board
+// - Official weekend (Friday and Saturday), UTC+3, no daylight saving: US Department of Commerce,
+//   Kuwait Country Commercial Guide, business travel (published 22 April 2026):
+//   https://www.trade.gov/country-commercial-guides/kuwait-business-travel
+// - Pakistan English School, Jleeb Al Shuyoukh (Federal Board; IGCSE through Cambridge and Edexcel,
+//   then AS and A Level; Sunday to Thursday, 7:15am to 1:20pm), from the school's own site:
+//   https://peskuwait.com/pes-kuwait-high-school
+//   https://www.peskuwait.com/pakistan-english-school-timings
+// - AQA entry restrictions where OxfordAQA operates (same wording as the Saudi Arabia page):
+//   https://filestore.aqa.org.uk/subjects/AQA-ENTRY-RESTRICTIONS-OXFORDAQA.PDF
+// - Time difference: Pakistan is UTC+5 and Kuwait UTC+3, both all year (IANA Asia/Karachi, Asia/Kuwait).
+// Fees come from src/data/pricing.ts. No population, school-count or local tutor-rate figures here:
+// none could be sourced.
+const fee = regions.find((r) => r.key === 'kw')!;
+const igcseFee = `${fee.currency} ${fee.igcse}`;
+const aLevelFee = `${fee.currency} ${fee.alevel}`;
+
+const title = `Online IGCSE Tuition in Kuwait for Pakistani Families | ${site.name}`;
 const description =
-  'Online IGCSE, O Level & A Level tuition for Pakistani families in Kuwait. Cambridge & Edexcel specialists, Kuwait-friendly timings, WhatsApp-first. Free trial class.';
+  'Online IGCSE, O Level & A Level tuition for Pakistani families in Kuwait. Cambridge & Edexcel specialists, Kuwait-friendly timings. Free trial class.';
 
 const courseSchema = course({
   name: 'IGCSE & A Level Online Tuition for Kuwait Students',
@@ -26,66 +51,66 @@ const breadcrumb = breadcrumbList([
 
 const gaps = [
   {
-    title: 'Fewer tutors than Dubai or Doha',
-    body: 'Kuwait’s private tutoring market is thinner than the bigger Gulf hubs. Finding a strong Cambridge chemistry or Edexcel maths tutor locally is often a matter of luck — online, it is a matter of scheduling.',
-  },
-  {
-    title: 'Strong Pakistani-school Cambridge streams',
-    body: 'Schools like Pakistan English School teach Cambridge IGCSE and Edexcel pathways. Our teachers know exactly how to support students in these streams — the same boards, taught to the same marking standards.',
+    title: 'Classes after the Kuwait school day',
+    body: 'Kuwait is on UTC+3 and Pakistan on UTC+5, and neither country changes its clocks. A class at 6pm, 7pm or 8pm in Pakistan starts at 4pm, 5pm or 6pm in Kuwait, in every month of the year.',
   },
   {
     title: 'Built around the Kuwait week',
-    body: 'Kuwait is two hours behind Pakistan with a Sunday–Thursday school week. Evening classes Kuwait time land mid-evening in Lahore, and the Friday–Saturday weekend is ideal for longer sessions.',
+    body: 'Kuwait’s official weekend is Friday and Saturday, so the school week runs Sunday to Thursday. Pakistan English School in Jleeb Al Shuyoukh, for one, finishes at 1:20pm. Weekday classes fall in the Kuwait late afternoon and evening, and Friday and Saturday suit longer 1-to-1 sessions.',
+  },
+  {
+    title: 'Teachers who know both systems',
+    body: 'Pakistan English School is affiliated with the Federal Board and also offers IGCSE through Cambridge and Edexcel, then AS and A Level. Our teachers are Pakistani and teach the Cambridge and Edexcel specifications, so the classroom style is familiar and the standard is the board’s.',
   },
   {
     title: 'WhatsApp-first, priced in dinars',
-    body: 'Enquiries, scheduling and progress updates all happen on WhatsApp, and fees are KWD 22.500 per subject per month for IGCSE and KWD 27.500 for A Level — consistently below what local tutoring costs in Kuwait.',
+    body: `Enquiries, scheduling and progress updates all happen on WhatsApp. Fees are ${igcseFee} per subject per month for IGCSE and O Level, and ${aLevelFee} for A Level, billed monthly.`,
   },
 ];
 
 const help = [
   {
     title: 'At a British or international school',
-    body: 'Kuwait’s expatriate majority — around 70% of the population — supports a wide circuit of British-curriculum schools. Whichever your child attends, we teach the official Cambridge or Edexcel specification their school follows.',
+    body: 'Tell us the board and the syllabus code on your child’s statement of entry. We teach that specification, so class work lines up with what the school is covering.',
   },
   {
-    title: 'At a Pakistani school on a Cambridge stream',
-    body: 'Kuwait’s long-established Pakistani community runs its own schools, several teaching Cambridge IGCSE alongside the Pakistani curriculum. We bridge both worlds: familiar teaching style, board-exam standards.',
+    title: 'At a Pakistani school in Kuwait',
+    body: 'Pakistan English School runs the Federal Board route to SSC and HSSC alongside IGCSE. We teach the IGCSE, O Level and A Level side: the same Cambridge and Edexcel syllabuses, marked to the same mark schemes.',
   },
   {
     title: 'Studying as a private candidate',
-    body: 'Cambridge and Edexcel exams are available in Kuwait through approved exam centres. We provide complete private-candidate preparation — full syllabus coverage, marked mocks and registration guidance.',
+    body: 'The British Council in Kuwait takes private-candidate entries for Cambridge, Pearson Edexcel and OxfordAQA, but only from candidates who are at least 16 at the time of the exam. For a younger child, ask your school about entering through it. The conditions are listed further down this page.',
   },
 ];
 
 const faqs = [
   {
     q: 'Do you teach students across Kuwait?',
-    a: 'Yes — Kuwait City, Salmiya, Fahaheel, Jahra and everywhere else. Classes are live online, so location makes no difference. We have taught students across the Gulf since 2016.',
+    a: 'Yes. Classes are live online, so it makes no difference whether you live in Kuwait City, Salmiya, Fahaheel, Jahra or Jleeb Al Shuyoukh. We have taught students across the Gulf since 2016.',
   },
   {
     q: 'How do timings work from Kuwait?',
-    a: 'Kuwait is two hours behind Pakistan and schools run Sunday to Thursday. A 6pm class in Kuwait City is 8pm in Lahore, comfortably inside our teaching day — and the Friday–Saturday weekend works well for 1-to-1 or longer sessions.',
+    a: 'Kuwait is two hours behind Pakistan all year, because neither country has daylight saving. A 4pm class in Kuwait City is 6pm in Lahore, and a 6pm class is 8pm in Lahore. Schools in Kuwait run Sunday to Thursday, so weekday classes sit after school, and the Friday–Saturday weekend is free for 1-to-1 or longer sessions.',
   },
   {
     q: 'Which exam boards and levels do you cover?',
-    a: 'Cambridge (CAIE), Pearson Edexcel and AQA, across IGCSE, O Level and A Level. Preparation follows the official specification and syllabus code your child’s school uses.',
+    a: 'Cambridge (CAIE) IGCSE, O Level and A Level; Pearson Edexcel International GCSE and International A Level; and AQA GCSE and A Level. If your child’s school says “AQA”, check the code on the statement of entry: AQA restricts some centres in the Middle East from entering its UK qualifications where an OxfordAQA equivalent is available, and the two are separate specifications. Tell us the code when you book. For school exams, the British Council in Kuwait lists three boards: Cambridge, OxfordAQA and Pearson Edexcel.',
   },
   {
-    q: 'My child is at Pakistan English School on the Cambridge stream. Can you help?',
-    a: 'Yes — supporting Cambridge streams at Pakistani community schools is one of the things we do best. Our teachers know both the classroom culture and the Cambridge marking standard, so lessons reinforce school rather than confuse it.',
+    q: 'My child is at Pakistan English School and taking IGCSE. Can you help?',
+    a: 'Yes. The school offers IGCSE through Cambridge and Edexcel alongside its Federal Board classes, and we teach both boards. Tell us which board and syllabus code your child is entered for and we match the class to it.',
   },
   {
     q: 'Can my child sit exams in Kuwait as a private candidate?',
-    a: 'Yes. Cambridge and Edexcel exams run at approved centres in Kuwait for private candidates. We cover the syllabus end to end, set timed marked mocks, and keep you ahead of registration deadlines.',
+    a: 'Through the British Council, only from the age of 16. Its page for private candidates in Kuwait says a private candidate must be at least 16 at the time of the exam, registers online through the Schools Registration System, and can register at only one centre in a session. It takes entries for Cambridge, Pearson Edexcel and OxfordAQA. For a younger child, ask your school about entering through it. Check the British Council’s current deadlines and fees before you pay.',
   },
   {
     q: 'What does it cost from Kuwait?',
-    a: 'KWD 22.500 per subject per month for IGCSE and KWD 27.500 for A Level, billed monthly — substantially below local in-person tutoring. Take 20% off from three subjects and 10% for up to two siblings. Message us on WhatsApp and we will confirm the total for your subject list and the simplest way to pay from Kuwait.',
+    a: `${igcseFee} per subject per month for IGCSE and O Level, and ${aLevelFee} for A Level, billed monthly. Take 20% off from three subjects and 10% for up to two siblings. Message us on WhatsApp and we will confirm the total for your subject list and the simplest way to pay from Kuwait.`,
   },
   {
     q: 'Do you teach A Level students in Kuwait too?',
-    a: 'Yes — group and 1-to-1 A Level classes across sciences, maths, economics, business and more, for Cambridge and Edexcel. Many families continue with us from IGCSE straight through Years 12–13.',
+    a: `Yes. We run group and 1-to-1 A Level classes in the sciences, maths, economics, business and more, for Cambridge, Pearson Edexcel and AQA, at ${aLevelFee} per subject per month. Many families continue with us from IGCSE straight through Years 12–13.`,
   },
   {
     q: 'How do we start?',
@@ -97,22 +122,22 @@ const faqs = [
   <JsonLd slot="head" data={courseSchema} />
   <JsonLd slot="head" data={breadcrumb} />
   <PageHeader
-    eyebrow="IGCSE tuition · Kuwait"
+    eyebrow="Online IGCSE tuition · Kuwait"
     crumb="IGCSE Tuition Kuwait"
-    title="IGCSE tuition in Kuwait for Pakistani families."
-    sub="Cambridge, Edexcel and AQA classes for families across Kuwait — evening timings, WhatsApp-first communication, teachers who know your child's board."
+    title="Online IGCSE tuition in Kuwait for Pakistani families."
+    sub="Live online Cambridge, Edexcel and AQA classes for families across Kuwait — after the Kuwait school day, with WhatsApp-first communication and teachers who know your child's board."
     rating
   />
 
   <section class="guide">
     <div class="container container--narrow">
       <p class="guide__lead">
-        Around 70% of Kuwait&rsquo;s population is expatriate, and the Pakistani community is among
-        its longest-established — complete with its own schools, several teaching Cambridge IGCSE
-        and Edexcel alongside the Pakistani curriculum. What Kuwait does not have is a deep bench
-        of subject tutors. Families who would find ten chemistry specialists in Dubai often find
-        none nearby in Salmiya or Fahaheel. Live online tuition closes that gap: experienced
-        Pakistani teachers, official specifications, evening slots that fit the Kuwait school week.
+        We teach Cambridge and Pearson Edexcel courses live online, from Pakistan, to Pakistani
+        families in Kuwait. Kuwait is two hours behind Pakistan all year, so a class at 6pm in
+        Pakistan starts at 4pm in Kuwait, after the school day. Fees are {igcseFee} per subject per
+        month for IGCSE and O Level and {aLevelFee} for A Level. One local rule matters before you
+        plan exams here: the British Council in Kuwait accepts private candidates only from the age
+        of 16.
       </p>
 
       <h2 class="guide__h2">Why families in Kuwait choose us</h2>
@@ -139,13 +164,42 @@ const faqs = [
         }
       </div>
 
+      <h2 class="guide__h2">Sitting the exams in Kuwait</h2>
+      <p class="guide__text">
+        A student at a school is entered by the school. A private candidate in Kuwait registers
+        with the British Council, which works with three boards for school exams: Cambridge,
+        Pearson Edexcel and OxfordAQA. These were its conditions when we read them on 26 December
+        2026:
+      </p>
+      <ul class="doclist">
+        <li>A private candidate must be at least 16 years old at the time of the exam.</li>
+        <li>
+          Registration is online, through the British Council&rsquo;s Schools Registration System,
+          and is not processed until the fee is paid. Payment is by cash, KNET or credit card.
+        </li>
+        <li>A candidate can register at only one centre for an exam session.</li>
+        <li>You may be asked for a school leaving certificate or a no-objection letter.</li>
+        <li>
+          Eleven years of school studies are needed to apply for equivalence from Kuwait&rsquo;s
+          Ministry of Private Education.
+        </li>
+      </ul>
+      <p class="guide__text">
+        Deadlines and fees change each session, so read
+        <a href="https://www.britishcouncil.com.kw/en/exam/school/how-register/private-candidates">the British Council&rsquo;s page for private candidates in Kuwait</a>
+        before you pay. If your child will apply to a university in Pakistan, equivalence there is
+        a separate step: see our
+        <a href="/blog/ibcc-equivalence-guide-2026-pakistan/">IBCC equivalence guide</a>.
+      </p>
+
       <h2 class="guide__h2">How it works from Kuwait</h2>
       <p class="guide__text">
         Send a WhatsApp message with your child&rsquo;s subjects, year group and exam board. We
-        reply the same day with group options on Kuwait-friendly evening slots, or 1-to-1 timings
-        of your choice including the Friday–Saturday weekend. Classes are live and interactive,
-        homework is marked weekly, and past-paper practice builds up ahead of the May/June exam
-        session — with October/November available for retakes.
+        reply the same day with group options in the Kuwait afternoon and evening, or 1-to-1
+        timings of your choice, including Friday and Saturday. The monthly fee covers three
+        50-minute lessons per subject each week, with homework marked weekly. Past-paper practice
+        builds up towards the May/June exams, and Cambridge&rsquo;s October/November series is
+        there for retakes.
       </p>
       <div class="guide__actions">
         <Button href={whatsappLink("Hi! I'm in Kuwait and would like to ask about IGCSE classes.")} variant="primary" size="lg">
@@ -196,6 +250,22 @@ const faqs = [
   .guide__text {
     max-width: 70ch;
     line-height: 1.7;
+    color: var(--c-text);
+  }
+  .guide__text a {
+    color: var(--c-primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .doclist {
+    margin: 0;
+    padding-left: 22px;
+    max-width: 70ch;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    line-height: 1.6;
     color: var(--c-text);
   }
   .guide__grid {

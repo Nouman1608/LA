@@ -7,10 +7,35 @@ import Button from '../../components/ui/Button.astro';
 import JsonLd from '../../components/seo/JsonLd.astro';
 import { course, breadcrumbList } from '../../components/seo/schemas';
 import { site, whatsappLink } from '../../data/site';
+import { regions } from '../../data/pricing';
 
-const title = `IGCSE Tuition in Bahrain for Pakistani Families | ${site.name}`;
+// Local facts on this page and where each was read on 26 December 2026. Re-read them before editing.
+// - Private candidates in Bahrain (Cambridge online through the Schools Registration System; Pearson
+//   Edexcel on a downloaded form for International GCSE, GCE AS/A level or IAL; cash or credit card;
+//   signed form, two photographs and a copy of passport or CPR card handed in at the British Council
+//   office; statement of entry collected at least three weeks before the exams; no minimum age stated):
+//   https://www.britishcouncil.bh/en/exam/school/register/private-candidates
+// - The two boards the British Council in Bahrain works with (Cambridge and Pearson Edexcel; OxfordAQA
+//   is not listed): https://www.britishcouncil.bh/en/exam/school/choosing/board
+//   On the same day https://www.britishcouncil.bh/en/exam/school still carried a May/June 2026 notice,
+//   which is why the page tells families to check for current notices.
+// - Weekly holidays (Friday and Saturday), GMT+3: Bahrain's national portal, "About Bahrain":
+//   https://www.bahrain.bh/wps/portal/en/BNP/BahrainAtAGlance/AboutBahrain
+// - Pakistan School Bahrain (since 1968; Isa Town and a Manama branch; Federal Board curriculum and
+//   examinations, SSC and HSSC; "Our hours" Sunday to Thursday, 7:45am to 1:45pm), from the school's own site:
+//   https://pakistanschool.org/ and https://pakistanschool.org/wp/programs
+// - AQA entry restrictions where OxfordAQA operates (same wording as the Saudi Arabia page):
+//   https://filestore.aqa.org.uk/subjects/AQA-ENTRY-RESTRICTIONS-OXFORDAQA.PDF
+// - Time difference: Pakistan is UTC+5 and Bahrain UTC+3, both all year (IANA Asia/Karachi, Asia/Bahrain).
+// Fees come from src/data/pricing.ts. No population, school-count or local tutor-rate figures here:
+// none could be sourced. Pakistan Urdu School is not named: its own site could not be found.
+const fee = regions.find((r) => r.key === 'bh')!;
+const igcseFee = `${fee.currency} ${fee.igcse}`;
+const aLevelFee = `${fee.currency} ${fee.alevel}`;
+
+const title = `Online IGCSE Tuition in Bahrain for Pakistani Families | ${site.name}`;
 const description =
-  'Online IGCSE, O Level & A Level tuition for Pakistani families in Bahrain. Cambridge & Edexcel specialists, Bahrain-friendly timings, WhatsApp-first. Free trial class.';
+  'Online IGCSE, O Level & A Level tuition for Pakistani families in Bahrain. Cambridge & Edexcel specialists, Bahrain-friendly timings. Free trial class.';
 
 const courseSchema = course({
   name: 'IGCSE & A Level Online Tuition for Bahrain Students',
@@ -26,66 +51,66 @@ const breadcrumb = breadcrumbList([
 
 const gaps = [
   {
-    title: 'A small island, a very small tutor pool',
-    body: 'Bahrain is the smallest Gulf market, and the specialist bench shows it. A family in Riffa looking for an Edexcel further maths or Cambridge physics teacher is often choosing between one or two names — or none. Online, the subject specialist is a scheduling question, not a geography one.',
+    title: 'Manama is two hours behind Lahore',
+    body: 'Bahrain keeps GMT+3 all year and Pakistan GMT+5, so the gap never changes. A 4pm class in Bahrain is 6pm in Pakistan, and a 6pm class is 8pm.',
   },
   {
-    title: 'One of the oldest Pakistani communities in the Gulf',
-    body: 'Around 110,000 Pakistanis live in Bahrain, with two long-established community schools — Pakistan School Bahrain and Pakistan Urdu School. Our teachers know that world: the classroom culture at home, and the Cambridge and Edexcel marking standards your child is actually examined against.',
+    title: 'For Pakistan School Bahrain families',
+    body: 'Pakistan School Bahrain has taught the community since 1968, at Isa Town with a branch in Manama. Its curriculum and examinations are the Federal Board’s, to SSC and HSSC. Our classes are for the other route: Cambridge and Pearson Edexcel O Level, IGCSE and A Level, for example A Level after SSC.',
   },
   {
     title: 'Built around the Bahrain week',
-    body: 'Bahrain is two hours behind Pakistan and schools run Sunday to Thursday. A 6pm class in Manama is 8pm in Lahore — comfortably inside our teaching day — and the Friday–Saturday weekend suits longer 1-to-1 sessions.',
+    body: 'Bahrain’s weekly holidays are Friday and Saturday. Pakistan School Bahrain gives its hours as Sunday to Thursday, 7:45am to 1:45pm, which leaves the late afternoon for a class. Friday and Saturday suit longer 1-to-1 sessions.',
   },
   {
     title: 'WhatsApp-first, priced in dinars',
-    body: 'Enquiries, scheduling and progress updates all happen on WhatsApp, and fees are quoted in Bahraini dinars — well below what in-person tutoring in Bahrain costs for the same number of contact hours.',
+    body: `We handle enquiries, timetables and progress updates on WhatsApp. The fee is ${igcseFee} per subject per month for IGCSE and O Level, and ${aLevelFee} for A Level, billed monthly.`,
   },
 ];
 
 const help = [
   {
-    title: 'At a British or international school',
-    body: 'Bahrain has a deep circuit of British-curriculum schools — the British School of Bahrain and St Christopher’s School among the best known — all sitting IGCSE and A Level. Whichever your child attends, we teach the official Cambridge, Edexcel or AQA specification their school follows.',
+    title: 'At a British-curriculum school',
+    body: 'The statement of entry from your child’s school names the board and the syllabus code. Send it to us and we teach to that code, so lessons follow the papers your child will sit.',
   },
   {
-    title: 'At a Pakistani community school',
-    body: 'Pakistan School Bahrain and Pakistan Urdu School have served the community for decades. We work alongside them: reinforcing school teaching, filling subject gaps, and preparing students who move onto a Cambridge or Edexcel route for the standard those boards expect.',
+    title: 'At Pakistan School Bahrain',
+    body: 'The school follows the Federal Board to SSC and HSSC. If your child is adding Cambridge or Pearson Edexcel subjects, or moving to them, we cover the full syllabus from the start, with marked work and mocks.',
   },
   {
     title: 'Studying as a private candidate',
-    body: 'Cambridge and Edexcel exams run in Bahrain through the British Council and approved centres. We provide complete private-candidate preparation — full syllabus coverage, marked mocks, and reminders well ahead of each registration deadline.',
+    body: 'The British Council in Bahrain works with two boards for school exams, Cambridge and Pearson Edexcel. Cambridge entries are made online. Pearson Edexcel entries are made on a form that you print, sign and hand in. The steps are listed further down this page.',
   },
 ];
 
 const faqs = [
   {
     q: 'Do you teach students across Bahrain?',
-    a: 'Yes — Manama, Riffa, Muharraq, Isa Town, Hamad Town, Saar and everywhere else on the island. Classes are live online, so location makes no difference. We have taught students across the Gulf since 2016.',
+    a: 'Yes. Manama, Riffa, Muharraq, Isa Town, Hamad Town or Saar: classes are live online, so where you live on the island makes no difference. We have taught students across the Gulf since 2016.',
   },
   {
     q: 'How do timings work from Bahrain?',
-    a: 'Bahrain is two hours behind Pakistan and schools run Sunday to Thursday. A 6pm class in Manama is 8pm in Lahore, comfortably inside our teaching day — and the Friday–Saturday weekend works well for 1-to-1 or longer sessions.',
+    a: 'Bahrain is two hours behind Pakistan in every month, as neither country changes its clocks. A class at 6pm, 7pm or 8pm in Pakistan starts at 4pm, 5pm or 6pm in Manama. Bahrain’s weekly holidays are Friday and Saturday, so weekday classes follow the school day and the weekend is open for 1-to-1 or longer sessions.',
   },
   {
     q: 'Which exam boards and levels do you cover?',
-    a: 'Cambridge (CAIE), Pearson Edexcel and AQA, across IGCSE, O Level and A Level. Preparation follows the official specification and syllabus code your child’s school uses.',
+    a: 'Cambridge (CAIE) IGCSE, O Level and A Level; Pearson Edexcel International GCSE and International A Level; and AQA GCSE and A Level. If your child’s school says “AQA”, check the code on the statement of entry: AQA restricts some centres in the Middle East from entering its UK qualifications where an OxfordAQA equivalent is available, and the two are separate specifications. Tell us the code when you book. For school exams, the British Council in Bahrain lists two boards: Cambridge and Pearson Edexcel.',
   },
   {
     q: 'My child is at Pakistan School Bahrain. Can you help?',
-    a: 'Yes — supporting students at Pakistani community schools is one of the things we do best. Our teachers know both the classroom culture and the Cambridge and Edexcel marking standards, so lessons reinforce school rather than confuse it.',
+    a: 'Yes, with Cambridge and Pearson Edexcel subjects. The school’s own curriculum and examinations are the Federal Board’s. If your child is taking O Level, IGCSE or A Level subjects as well, or moving to them, tell us the board and syllabus code and we teach the full course.',
   },
   {
     q: 'Can my child sit exams in Bahrain as a private candidate?',
-    a: 'Yes. Cambridge and Edexcel exams run in Bahrain through the British Council and other approved centres, which accept private candidates. We cover the syllabus end to end, set timed marked mocks, and keep you ahead of registration deadlines — always confirm the current dates and fees with the centre directly.',
+    a: 'Yes, through the British Council in Bahrain, for Cambridge and Pearson Edexcel. Cambridge candidates register online through the Schools Registration System. Pearson Edexcel candidates fill in a registration form for International GCSE, GCE AS and A level or International A Level, then hand it in at the British Council office with two passport-size photographs and a copy of a passport or CPR card. The British Council’s page does not state a minimum age, so ask before you plan this route for a younger child, and confirm current deadlines and fees with the British Council.',
   },
   {
     q: 'What does it cost from Bahrain?',
-    a: 'BHD 27.500 per subject per month for IGCSE and O Level, and BHD 33.500 for A Level, billed monthly — substantially below local in-person tutoring. Take 20% off from three subjects and 10% for up to two siblings. Message us on WhatsApp and we will confirm the total for your subject list and the simplest way to pay from Bahrain.',
+    a: `${igcseFee} per subject per month for IGCSE and O Level, and ${aLevelFee} for A Level, billed monthly. Take 20% off from three subjects and 10% for up to two siblings. Message us on WhatsApp and we will confirm the total for your subject list and the simplest way to pay from Bahrain.`,
   },
   {
     q: 'Do you teach A Level students in Bahrain too?',
-    a: 'Yes — group and 1-to-1 A Level classes across sciences, maths, economics, business and more, for Cambridge and Edexcel. Many families continue with us from IGCSE straight through Years 12–13.',
+    a: `Yes. A Level groups and 1-to-1 classes cover the sciences, maths, economics, business and more, for Cambridge, Pearson Edexcel and AQA. The fee is ${aLevelFee} per subject per month, and many families stay with us from IGCSE through Years 12–13.`,
   },
   {
     q: 'How do we start?',
@@ -97,22 +122,22 @@ const faqs = [
   <JsonLd slot="head" data={courseSchema} />
   <JsonLd slot="head" data={breadcrumb} />
   <PageHeader
-    eyebrow="IGCSE tuition · Bahrain"
+    eyebrow="Online IGCSE tuition · Bahrain"
     crumb="IGCSE Tuition Bahrain"
-    title="IGCSE tuition in Bahrain for Pakistani families."
-    sub="Cambridge, Edexcel and AQA classes for families across Bahrain — evening timings, WhatsApp-first communication, teachers who know your child's board."
+    title="Online IGCSE tuition in Bahrain for Pakistani families."
+    sub="Live online Cambridge, Edexcel and AQA classes for families across Bahrain — two hours behind Pakistan, with WhatsApp-first communication and teachers who know your child's board."
     rating
   />
 
   <section class="guide">
     <div class="container container--narrow">
       <p class="guide__lead">
-        Bahrain has around 110,000 Pakistanis, two community schools of its own, and one of the
-        densest concentrations of British-curriculum education in the Gulf relative to its size.
-        What it does not have is depth of subject tutors. On an island this small, a family
-        looking for a strong Cambridge chemistry or Edexcel maths teacher is often choosing from
-        a shortlist of one. Live online tuition closes that gap: experienced Pakistani teachers,
-        official specifications, evening slots that fit the Bahrain school week.
+        Bahrain is two hours behind Pakistan and its weekly holidays are Friday and Saturday, so
+        our live online classes fall in the Bahrain late afternoon and evening, Sunday to
+        Thursday. The teachers are in Pakistan and teach the Cambridge and Pearson Edexcel
+        specifications. Fees are {igcseFee} per subject per month for IGCSE and O Level and
+        {aLevelFee} for A Level. For exams, the British Council in Bahrain works with two boards,
+        Cambridge and Pearson Edexcel, and each has its own way to register.
       </p>
 
       <h2 class="guide__h2">Why families in Bahrain choose us</h2>
@@ -139,13 +164,44 @@ const faqs = [
         }
       </div>
 
+      <h2 class="guide__h2">Sitting the exams in Bahrain</h2>
+      <p class="guide__text">
+        A school enters its own students. A private candidate registers with the British Council
+        in Bahrain, whose website names two boards for school exams, Cambridge and Pearson Edexcel.
+        It does not list OxfordAQA. These were the steps when we read them on 26 December 2026:
+      </p>
+      <ul class="doclist">
+        <li>Cambridge: complete the registration form online, through the Schools Registration System.</li>
+        <li>
+          Pearson Edexcel: download the registration form for International GCSE, GCE AS and A
+          level, or International A Level. Print it, then sign and date the declaration.
+        </li>
+        <li>
+          Pay by cash or credit card through the British Council&rsquo;s customer services team.
+          An application is not processed until the fee is paid.
+        </li>
+        <li>
+          Hand in the application at the British Council office where you want to sit the exams,
+          with the signed form, two identical recent passport-size photographs and a copy of a
+          valid passport or CPR card.
+        </li>
+        <li>Collect the statement of entry from the British Council at least three weeks before the exams start.</li>
+      </ul>
+      <p class="guide__text">
+        The page does not state a minimum age for private candidates, so ask the British Council
+        before you plan this route for a younger child. Read
+        <a href="https://www.britishcouncil.bh/en/exam/school/register/private-candidates">the British Council&rsquo;s page for private candidates in Bahrain</a>
+        for current notices, deadlines and fees before you pay.
+      </p>
+
       <h2 class="guide__h2">How it works from Bahrain</h2>
       <p class="guide__text">
-        Send a WhatsApp message with your child&rsquo;s subjects, year group and exam board. We
-        reply the same day with group options on Bahrain-friendly evening slots, or 1-to-1 timings
-        of your choice including the Friday–Saturday weekend. Classes are live and interactive,
-        homework is marked weekly, and past-paper practice builds up ahead of the May/June exam
-        session — with October/November available for retakes.
+        Message us on WhatsApp with the subjects, year group and exam board. The same day, we send
+        group options for the Bahrain late afternoon and evening, or 1-to-1 times that you choose,
+        Friday and Saturday included. Each subject has three 50-minute lessons a week within the
+        monthly fee, and homework is marked every week. Past-paper practice increases as the
+        May/June exams approach, and Cambridge&rsquo;s October/November series is available for
+        retakes.
       </p>
       <div class="guide__actions">
         <Button href={whatsappLink("Hi! I'm in Bahrain and would like to ask about IGCSE classes.")} variant="primary" size="lg">
@@ -196,6 +252,22 @@ const faqs = [
   .guide__text {
     max-width: 70ch;
     line-height: 1.7;
+    color: var(--c-text);
+  }
+  .guide__text a {
+    color: var(--c-primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .doclist {
+    margin: 0;
+    padding-left: 22px;
+    max-width: 70ch;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    line-height: 1.6;
     color: var(--c-text);
   }
   .guide__grid {
