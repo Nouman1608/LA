@@ -21,6 +21,8 @@ export interface Teacher {
   blurb: string;
   /** 640×640 headshot in /public/teachers/. */
   photo: string;
+  /** The picture is a tile with initials until a photo arrives (kept out of the structured data) */
+  noPhotoYet?: boolean;
   group: 'sciences' | 'mathematics' | 'commerce' | 'humanities';
 }
 
@@ -32,7 +34,7 @@ export const teacherGroups: { key: Teacher['group']; label: string; blurb: strin
   },
   {
     key: 'mathematics',
-    label: 'Mathematics',
+    label: 'Mathematics & Computer Science',
     blurb: 'Method marks, working shown line by line, and enough drilling that the exam feels familiar.',
   },
   {
@@ -193,6 +195,19 @@ export const teachers: Teacher[] = [
     group: 'mathematics',
   },
   {
+    // Name and subject from the owner, 26 December 2026. Years, schools and a photo to follow.
+    slug: 'haris-khan',
+    name: 'Sir Haris Khan',
+    subject: 'Computer Science',
+    subjectKeys: ['computer-science'],
+    subjectPages: ['computer-science'],
+    schools: [],
+    blurb: 'Writing code that works, and explaining why it does.',
+    photo: '/teachers/haris-khan.jpg',
+    noPhotoYet: true,
+    group: 'mathematics',
+  },
+  {
     slug: 'javaid-iqbal-sabri',
     name: 'Sir Javaid Iqbal Sabri',
     subject: 'Accounting',
@@ -277,9 +292,9 @@ export const teachers: Teacher[] = [
   {
     slug: 'azam-siddique',
     name: 'Sir Azam Siddique',
-    subject: 'Islamiat & Pakistan Studies',
-    subjectKeys: ['pakistan-studies'],
-    subjectPages: ['islamiyat', 'pakistan-studies'],
+    subject: 'Islamiat, Pakistan Studies & History',
+    subjectKeys: ['pakistan-studies', 'world-history'],
+    subjectPages: ['islamiyat', 'pakistan-studies', 'world-history'],
     years: 25,
     schools: [
       'Aitchison College',
