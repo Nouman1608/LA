@@ -78,7 +78,7 @@ const defaultFaqs = [
   {
     q: `Which syllabus code does this ${data.boardName} ${data.level} ${data.subjectName} class follow?`,
     a: data.board === 'aqa'
-      ? `AQA's UK ${data.level} specification, code ${data.syllabusCode}, taught directly from the specification document. AQA accepts private candidates only in the UK, and a school outside the UK can enter students only if it is an AQA-approved centre.${oxfordAqaCode ?? oxfordAqaOther ? ` OxfordAQA ${oxfordAqaCode ?? oxfordAqaOther} is a separate specification with its own papers.` : ''} Check the code on your statement of entry before you book.`
+      ? `AQA's UK ${data.level} specification, code ${data.syllabusCode}, taught directly from the specification document. AQA accepts private candidates only in the UK, and a school outside the UK can enter students only if it is an AQA-approved centre.${oxfordAqaCode ?? oxfordAqaOther ? ` OxfordAQA ${oxfordAqaCode ?? oxfordAqaOther} is a separate specification with its own papers.` : ''} Check the code on your statement of entry.${oxfordAqaCode ?? oxfordAqaOther ? ' We teach OxfordAQA classes too, so tell us which one it is when you book.' : ''}`
       : `We teach the official ${data.boardName} specification, syllabus code ${data.syllabusCode}, working directly from the specification document — the same content your child follows at school.`,
   },
   {
@@ -286,6 +286,7 @@ const seoTitle =
                 <>{' '}OxfordAQA, a separate board, has its own specification, {oxfordAqaOther}.</>
               )}
               {' '}Check the code on your statement of entry.
+              {(oxfordAqaCode || oxfordAqaOther) && ' We teach OxfordAQA classes too.'}
             </p>
           )}
           {guides.map((post) => (
@@ -306,7 +307,7 @@ const seoTitle =
           {marlbridgeUrl && (
             <p class="glance__mb">
               Free syllabus guide and revision resources for this subject on
-              <a href={marlbridgeUrl}>Marlbridge</a>, our sister site.
+              <a href={marlbridgeUrl}>Marlbridge</a>, part of Learners Academy.
             </p>
           )}
         </aside>
