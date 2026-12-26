@@ -7,7 +7,7 @@ import Button from '../components/ui/Button.astro';
 import JsonLd from '../components/seo/JsonLd.astro';
 import { breadcrumbList } from '../components/seo/schemas';
 import { site, whatsappLink } from '../data/site';
-import { pkFees, rupees } from '../data/pricing';
+import { juniorDiscountOffer, pkFees, rupees } from '../data/pricing';
 
 const title = `Junior Classes for Grades 6–8 — Online Tuition | ${site.name}`;
 const description =
@@ -83,7 +83,7 @@ const faqs = [
   },
   {
     q: 'What do junior classes cost?',
-    a: `${rupees(pkFees.junior)} per subject per month, live online in small groups. Sibling and multi-subject discounts apply; WhatsApp us for the total for your subjects. The first class is a free trial class.`,
+    a: `${rupees(pkFees.junior)} per subject per month, live online in small groups. ${juniorDiscountOffer()} A sibling discount applies too; WhatsApp us for the total for your subjects. The first class is a free trial class.`,
   },
   {
     q: 'How do we start?',
@@ -141,7 +141,7 @@ const faqs = [
         WhatsApp us your child&rsquo;s grade, the subjects you are considering and the days that
         suit you. We reply the same day with class options and a free trial class, so your child
         can meet the teacher before you commit to anything. Junior classes are
-        {rupees(pkFees.junior)} per subject per month.
+        {rupees(pkFees.junior)} per subject per month. {juniorDiscountOffer()}
       </p>
       <div class="guide__actions">
         <Button href={whatsappLink('Hi! I would like to ask about junior classes for Grades 6-8.')} variant="primary" size="lg">

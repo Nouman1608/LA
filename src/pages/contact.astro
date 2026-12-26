@@ -1,7 +1,7 @@
 ---
 import HomeLayout from '../layouts/HomeLayout.astro';
 import TrialContact from '../components/sections/TrialContact.astro';
-import { site, juniorCampusAddress } from '../data/site';
+import { site, juniorCampus, juniorCampusAddress } from '../data/site';
 
 const title = `Book a Free Trial Class — Contact | ${site.name}`;
 const description =
@@ -17,7 +17,8 @@ const description =
       <p class="campuses__item"><strong>Taught at these two campuses:</strong> {site.campusClasses}.</p>
       <p class="campuses__item">
         <strong>Junior Campus (Grades 2–8), a separate building:</strong> {juniorCampusAddress}.
-        <a href="/junior-campus/">Timings, subjects and fees</a>
+        Open {juniorCampus.hours.days}, {juniorCampus.hours.label}.
+        <a href="/junior-campus/">Subjects and fees</a>
       </p>
       <p class="campuses__item">
         <strong>Portal sign-in:</strong> Junior Campus families sign in at the
