@@ -103,7 +103,8 @@ const sitekey =
         <label class="field">
           <span class="field__label">Phone or WhatsApp *</span>
           <input name="phone" type="tel" inputmode="tel" placeholder="+92 300 1234567" autocomplete="tel" required
-            pattern="[0-9+ \-\(\)\.]{7,24}" title="Digits only, starting with your country code if you are outside Pakistan" />
+            pattern={String.raw`[0-9+ \-\(\)\.]{7,24}`} title="Digits only, starting with your country code if you are outside Pakistan" />
+          <!-- The pattern is written as an expression so its backslashes reach the page: browsers ignore a pattern they cannot read -->
           <span class="field__hint">Outside Pakistan? Start with your country code, for example +971.</span>
         </label>
       </div>
