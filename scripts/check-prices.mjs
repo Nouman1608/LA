@@ -16,7 +16,6 @@ for (const fee of fees) {
     allowed.add(Math.round(full * (1 - pkFees.multiSubjectDiscount - pkFees.siblingDiscount)));
   }
 }
-allowed.add(Math.round(pkFees.junior * 2 * (1 - pkFees.multiSubjectDiscount)));
 allowed.add(Math.round(pkFees.junior * 3 * (1 - pkFees.multiSubjectDiscount)));
 allowed.add(pkFees.junior * 2);
 allowed.add(pkFees.junior * 3);

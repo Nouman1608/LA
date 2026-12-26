@@ -84,7 +84,8 @@ export const juniorCampus = {
   },
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Learners+Academy+-+Junior+Campus+Bahria+Town+Lahore',
   hours: { days: 'Monday to Friday', open: '14:00', close: '21:00', label: '2:00 PM – 9:00 PM' },
-  fee: { perSubject: 15000, label: '₨15,000', multiDiscount: '20% off when you take 2 or more subjects' },
+  /** 20% off from `discountFrom` subjects, the same as every other programme (owner, 26 December 2026; it was 2) */
+  fee: { perSubject: 15000, label: '₨15,000', discountFrom: 3 },
   subjects: ['Maths', 'English', 'Science', 'Urdu'],
 } as const;
 
