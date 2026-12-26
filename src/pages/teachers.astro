@@ -31,7 +31,7 @@ const personList = {
       '@id': `${url}#${t.slug}`,
       name: t.name,
       url: `${url}#${t.slug}`,
-      image: `${site.domain}${t.photo}`,
+      ...(t.noPhotoYet ? {} : { image: `${site.domain}${t.photo}` }),
       jobTitle: `${t.subject} Teacher`,
       description: t.blurb,
       knowsAbout: t.subject,
