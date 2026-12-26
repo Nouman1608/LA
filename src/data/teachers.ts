@@ -109,17 +109,6 @@ export const teachers: Teacher[] = [
     group: 'sciences',
   },
   {
-    slug: 'farhat-ul-ain-sehgal',
-    name: 'Farhat ul Ain Sehgal',
-    subject: 'Chemistry',
-    subjectKeys: ['chemistry'],
-    subjectPages: ['chemistry'],
-    schools: [],
-    blurb: 'Chemistry taught clearly, from the equation to the explanation.',
-    photo: '/teachers/farhat-ul-ain-sehgal.jpg',
-    group: 'sciences',
-  },
-  {
     slug: 'hina-mogul',
     name: 'Dr Hina Mogul',
     subject: 'Biology',
