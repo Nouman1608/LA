@@ -15,6 +15,11 @@ const description =
       {site.campuses.map((c) => <p class="campuses__item"><strong>{c.name}:</strong> {c.address}</p>)}
       <p class="campuses__item"><strong>Hours at both campuses:</strong> {site.campusHours}</p>
       <p class="campuses__item"><strong>Taught at both campuses:</strong> {site.campusClasses}.</p>
+      <p class="campuses__item">
+        <strong>Portal sign-in:</strong> Junior Campus families sign in at the
+        <a href={site.portal.juniorLogin}>Junior Campus portal</a>; everyone else signs in at the
+        <a href={site.portal.seniorLogin}>main portal</a>.
+      </p>
     </div>
   </section>
 </HomeLayout>
