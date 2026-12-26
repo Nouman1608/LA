@@ -278,7 +278,7 @@ export const teachers: Teacher[] = [
     slug: 'azam-siddique',
     name: 'Sir Azam Siddique',
     subject: 'Islamiat & Pakistan Studies',
-    subjectKeys: [],
+    subjectKeys: ['pakistan-studies'],
     subjectPages: ['islamiyat', 'pakistan-studies'],
     years: 25,
     schools: [
