@@ -3,11 +3,11 @@ import HomeLayout from '../layouts/HomeLayout.astro';
 import PageHeader from '../components/sections/PageHeader.astro';
 import LandingBody from '../components/sections/LandingBody.astro';
 import Faq from '../components/sections/Faq.astro';
-import CtaBand from '../components/sections/CtaBand.astro';
+import TrialContact from '../components/sections/TrialContact.astro';
 import JsonLd from '../components/seo/JsonLd.astro';
 import { course, breadcrumbList } from '../components/seo/schemas';
 import { site } from '../data/site';
-import { entryTestPrepOffer } from '../data/pricing';
+import { entryTestPrepOffer, pkFees, rupees } from '../data/pricing';
 
 const title = `Cadet College Entry Test 2027: Guide & Prep | ${site.name}`;
 const description =
@@ -25,7 +25,7 @@ const breadcrumb = breadcrumbList([
   { name: 'Cadet College Test Prep', url: `${site.domain}/cadet-colleges-test/` },
 ]);
 
-const checkedOn = '14 December 2026';
+const checkedOn = '26 December 2026';
 
 // The colleges still taking applications for 2027 entry, worked out from their last dates each
 // time the site is built (Pakistan time), so the page never calls a closed college open
@@ -90,12 +90,12 @@ const colleges = [
   {
     name: 'Cadet College Kohat',
     detail:
-      'Class 8 entry for boys aged 12–14 on 31 March 2027. Registration for this entry closed on 20 October 2026 and the written test was on 25 October 2026. The test covers Maths, English, Urdu, intelligence and Islamic Studies, with exam centres in cities across Pakistan.',
+      'Class 8 entry for boys aged 12–14 on 31 March 2027. Registration for this entry closed on 20 October 2026 and the written test was on 25 October 2026. The three papers were Urdu with Islamiat, English with General Awareness, and Maths. The college listed ten test centres for this entry, all in Khyber Pakhtunkhwa and Punjab: Kohat, Peshawar, Swabi, Swat, Bannu, Dera Ismail Khan, Rawalpindi, Multan, Sialkot and Abbottabad.',
   },
   {
     name: 'PAF College Sargodha',
     detail:
-      'Class 8 entry, ages over 11.5 and under 13.5 on 1 January 2027 — no relaxation. Boys first take a computer-based intelligence test; those who pass take an academic e-test (Mathematics, General Science, English and Urdu), then initial medical and interview, with a final medical by the PAF Central Medical Board. Registration for 2027 entry has closed.',
+      'Class 8 entry, ages over 11.5 and under 13.5 on 1 January 2027 — no relaxation. Admission is for the Flying Branch of the PAF: the college asks for a male citizen of Pakistan or Azad Jammu and Kashmir who has passed Class 7 by April 2027 and has 6/6 eyesight without glasses, and says boys who wear glasses should not apply. Boys first take a computer-based intelligence test; those who pass take an academic e-test (Mathematics, General Science, English and Urdu), then initial medical and interview, with a final medical by the PAF Central Medical Board. Registration for 2027 entry has closed.',
   },
 ];
 
@@ -156,7 +156,7 @@ const faqs = [
   },
   {
     q: 'What are the age limits?',
-    a: `They vary by college. For 2027 entry: Hasan Abdal 12–14 on 1 August (confirm, as another of its pages says 1 April); Petaro 11–13 for Class 7 and 12–14 for Class 8 on 31 March, with three months’ relaxation; Kohat 12–14 on 31 March; PAF Sargodha over 11.5 and under 13.5 on 1 January with no relaxation. Checked on ${checkedOn}.`,
+    a: `They vary by college. For 2027 entry: Hasan Abdal 12–14 on 1 August (confirm, as another of its pages says 1 April); Petaro 11–13 for Class 7 and 12–14 for Class 8 on 31 March, with three months’ relaxation; Kohat 12–14 on 31 March; PAF Sargodha over 11.5 and under 13.5 on 1 January with no relaxation, and 6/6 eyesight without glasses. Checked on ${checkedOn}.`,
   },
   {
     q: 'When should we apply for the 2027 session?',
@@ -176,7 +176,7 @@ const faqs = [
   },
   {
     q: 'Can my son prepare online from another city or overseas?',
-    a: 'Yes — our classes are live online, so boys anywhere in Pakistan or abroad prepare on a schedule that suits them. Most colleges hold tests at centres in major cities (Kohat lists centres from Karachi to Peshawar), so overseas families typically travel only for test day.',
+    a: 'Yes — our classes are live online, so boys anywhere in Pakistan or abroad prepare on a schedule that suits them. Where the test is sat depends on the college. For 2027 entry, Hasan Abdal listed written-test centres in Saudi Arabia and the UAE and an online sitting for other countries (overseas examination fee Rs 60,000), with interviews and medical examinations held at the college, so a boy who passes still travels to Pakistan. Kohat’s ten centres were all in Khyber Pakhtunkhwa and Punjab. Check the centre list and the later stages on each college’s own website before you plan.',
   },
   {
     q: 'How early should preparation start?',
@@ -196,6 +196,14 @@ const faqs = [
 
   <section class="guide">
     <div class="container container--narrow">
+      <p class="guide__answer">
+        Learners Academy runs live online preparation for the cadet college entry tests (Hasan
+        Abdal, Petaro, Kohat and PAF College Sargodha) for boys aiming at Class 7 or Class 8
+        entry: English, Urdu, Mathematics, reasoning and interview practice, taught in small
+        groups. It costs {rupees(pkFees.entryTestPrep)} per subject per month, and the first class
+        is a free trial class, which you can book on our <a href="/contact/">contact page</a> or
+        on WhatsApp.
+      </p>
       <p class="guide__lead">
         Every year, thousands of families across Pakistan compete for a few hundred cadet college
         seats. The entrance exams are the great filter: written papers in English, Urdu and
@@ -286,9 +294,11 @@ const faqs = [
     ]}
   />
   <Faq items={faqs} />
-  <CtaBand
-    title="Prepare for the cadet college test with people who’ve done it before."
-    sub="Start with a free trial class — meet the teacher, see the method, no commitment."
+  <TrialContact
+    source="cadet-colleges-test"
+    heading="Prepare for the cadet college test with people who’ve done it before."
+    copy="Start with a free trial class — meet the teacher, see the method, no commitment. Enter the class your child is in now and the college you are aiming for."
+    course="Cadet college entry test preparation"
   />
 </HomeLayout>
 
@@ -297,12 +307,20 @@ const faqs = [
     background: var(--c-bg);
     padding-block: var(--section-y);
   }
+  .guide__answer,
   .guide__lead {
     margin: 0 auto;
     max-width: 70ch;
     font-size: clamp(18px, 1.9vw, 21px);
     line-height: 1.7;
     color: var(--c-text);
+  }
+  .guide__answer {
+    margin-bottom: 20px;
+  }
+  .guide__answer a {
+    color: var(--c-primary);
+    text-decoration: underline;
   }
   .guide__h2 {
     margin: 56px 0 24px;

@@ -143,10 +143,20 @@ export function blogPosting(opts: {
     mainEntityOfPage: opts.url,
     datePublished: opts.datePublished,
     dateModified: opts.dateModified ?? opts.datePublished,
-    author: { '@type': 'Organization', name: site.name, url: site.domain },
+    // No post names a teacher as its writer or reviewer, so the academy is both author and
+    // publisher. The @id is the sitewide organisation node (educationalOrganization()), so search
+    // and answer engines join each guide to that one entity.
+    author: {
+      '@type': 'Organization',
+      '@id': `${site.domain}/#organization`,
+      name: site.name,
+      url: site.domain,
+    },
     publisher: {
       '@type': 'Organization',
+      '@id': `${site.domain}/#organization`,
       name: site.name,
+      url: site.domain,
       logo: { '@type': 'ImageObject', url: `${site.domain}/apple-touch-icon.png` },
     },
   };

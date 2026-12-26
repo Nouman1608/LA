@@ -3,6 +3,7 @@ title: "A Level Chemistry Tutor Online in Pakistan: How to Choose the Right One"
 seoTitle: "A Level Chemistry Tutor Online in Pakistan: How to Choose"
 description: "Looking for an online A Level chemistry tutor in Pakistan? What to check before you pay: board expertise, class format, real costs and trial-class questions."
 pubDate: 2026-07-20
+updatedDate: 2026-12-26
 draft: false
 ---
 
@@ -45,6 +46,8 @@ Learners Academy has taught A Level sciences online since 2016, with chemistry t
 - [Cambridge A Level Chemistry — 9701](/a-levels/cambridge/chemistry/)
 - [Edexcel A Level Chemistry — YCH11](/a-levels/edexcel/chemistry/)
 - [AQA A Level Chemistry — 7405](/a-levels/aqa/chemistry/)
+
+AQA 7405 is the UK A-level. A student sitting in Pakistan or the Gulf through an OxfordAQA centre takes OxfordAQA International A-level Chemistry (9620), which is a separate specification with its own papers. Check the code on your child's statement of entry before you book.
 
 Or start from our [chemistry tuition overview](/subjects/chemistry/) to compare levels and boards.
 

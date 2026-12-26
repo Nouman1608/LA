@@ -2,6 +2,7 @@
 import { withPriceAndTrial } from '../../../data/search-snippet';
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import TrialContact from '../../../components/sections/TrialContact.astro';
 import Header from '../../../components/layout/Header.astro';
 import Footer from '../../../components/layout/Footer.astro';
 import JsonLd from '../../../components/seo/JsonLd.astro';
@@ -10,9 +11,10 @@ import Button from '../../../components/ui/Button.astro';
 import Faq from '../../../components/sections/Faq.astro';
 import { marlbridgeUrlFor } from '../../../data/marlbridge-links';
 import { site, whatsappLink } from '../../../data/site';
-import { levelHubName } from '../../../data/levels';
+import { levelCrumbName } from '../../../data/levels';
+import { edexcelQualification } from '../../../data/qualification';
 import { teachersForSubject } from '../../../data/teachers';
-import { AQA_RESTRICTIONS_URL, oxfordAqaEquivalent } from '../../../data/oxfordaqa-equivalents';
+import { AQA_PRIVATE_CANDIDATES_URL, AQA_RESTRICTIONS_URL, oxfordAqaEquivalent, oxfordAqaSameSubject } from '../../../data/oxfordaqa-equivalents';
 
 export async function getStaticPaths() {
   const pages = await getCollection('subjectBoards', ({ data }) => !data.draft);
@@ -28,13 +30,19 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { data } = entry;
-const trialHref = `/contact/?${new URLSearchParams({ level: data.level, course: `${data.boardName} ${data.subjectName} (${data.syllabusCode})` })}`;
+// What the trial form on this page starts with, and the same for the contact page (the header's button)
+const trialCourse = `${data.boardName} ${data.subjectName} (${data.syllabusCode})`;
+const trialHref = `/contact/?${new URLSearchParams({ level: data.level, course: trialCourse })}`;
+// Buttons in the page body go to the form further down this page
+const trialHere = '#trial';
 const { Content } = await render(entry);
 
 const canonical = `/${data.levelSlug}/${data.board}/${data.subject}/`;
 const marlbridgeUrl = marlbridgeUrlFor(canonical);
 const subjectHub = data.subjectHub ?? data.subject;
 const oxfordAqaCode = data.board === 'aqa' ? oxfordAqaEquivalent[data.syllabusCode] : undefined;
+// An OxfordAQA specification in the same subject that AQA's restriction notice does not list
+const oxfordAqaOther = data.board === 'aqa' ? oxfordAqaSameSubject[data.syllabusCode] : undefined;
 const campusSubject = ['igcse', 'a-levels'].includes(data.levelSlug)
   && ['chemistry', 'physics', 'mathematics', 'computer-science', 'english-language'].includes(subjectHub);
 const url = new URL(canonical, site.domain).href;
@@ -45,7 +53,7 @@ const breadcrumbJsonLd = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: site.domain + '/' },
-    { '@type': 'ListItem', position: 2, name: levelHubName(data.levelSlug, data.level), item: site.domain + `/${data.levelSlug}/` },
+    { '@type': 'ListItem', position: 2, name: levelCrumbName(data.levelSlug, data.level), item: site.domain + `/${data.levelSlug}/` },
     { '@type': 'ListItem', position: 3, name: data.boardName, item: site.domain + `/${data.levelSlug}/${data.board}/` },
     { '@type': 'ListItem', position: 4, name: data.subjectName, item: url },
   ],
@@ -64,10 +72,14 @@ const courseJsonLd = course({
   ].filter((o) => o.price > 0),
 });
 
+// A Pearson Edexcel International A Level (not the UK A Levels 9MA0 and 9UR0 on the same hub)
+const edexcelIal = data.board === 'edexcel' && edexcelQualification(data) === 'International A Level';
 const defaultFaqs = [
   {
     q: `Which syllabus code does this ${data.boardName} ${data.level} ${data.subjectName} class follow?`,
-    a: `We teach the official ${data.boardName} specification, syllabus code ${data.syllabusCode}, working directly from the specification document — the same content your child follows at school.`,
+    a: data.board === 'aqa'
+      ? `AQA's UK ${data.level} specification, code ${data.syllabusCode}, taught directly from the specification document. AQA accepts private candidates only in the UK, and a school outside the UK can enter students only if it is an AQA-approved centre.${oxfordAqaCode ?? oxfordAqaOther ? ` OxfordAQA ${oxfordAqaCode ?? oxfordAqaOther} is a separate specification with its own papers.` : ''} Check the code on your statement of entry before you book.`
+      : `We teach the official ${data.boardName} specification, syllabus code ${data.syllabusCode}, working directly from the specification document — the same content your child follows at school.`,
   },
   {
     q: `How much does ${data.level} ${data.subjectName} tuition cost?`,
@@ -79,7 +91,7 @@ const defaultFaqs = [
   },
   {
     q: `Can students outside Pakistan join ${data.subjectName} classes?`,
-    a: 'Yes — we teach students in the UAE, Saudi Arabia, the UK and beyond. Gulf time zones are one to two hours behind Pakistan, so after-school slots line up naturally.',
+    a: `Yes — we teach students in the UAE, Saudi Arabia, the UK and beyond. Gulf time zones are one to two hours behind Pakistan, so after-school slots line up naturally. Classes can be joined from anywhere, but exam entries cannot: before you enrol, check with your school or exam centre that this course can be sat in the country where your child will take the exam.${edexcelIal ? ' Pearson does not offer Edexcel International A Levels to schools and exam centres in the UK, other than online schools, so Edexcel students at school in the UK take the UK A Level.' : ''}`,
   },
   {
     q: 'How do we start?',
@@ -132,13 +144,23 @@ const sameBoard = allBoards
       affinityRank(a.data.subject) - affinityRank(b.data.subject) ||
       a.data.subjectName.localeCompare(b.data.subjectName),
   );
+// The heading over them names the levels actually in the list, this page's own first. The Edexcel
+// hub under /igcse/ holds International GCSEs and one UK GCSE (Urdu 1UR0): the GCSE page links to
+// IGCSE courses, and an IGCSE page links to IGCSE courses and a GCSE.
+const sameBoardLevels = [...new Set(sameBoard.map((e) => e.data.level))].sort(
+  (a, b) => Number(b === data.level) - Number(a === data.level) || a.localeCompare(b),
+);
 const sameSubject = allBoards
   .filter(
     (e) =>
       (e.data.subjectHub ?? e.data.subject) === subjectHub &&
       (e.data.board !== data.board || e.data.levelSlug !== data.levelSlug),
   )
-  .sort((a, b) => (a.data.boardName + a.data.level).localeCompare(b.data.boardName + b.data.level));
+  .sort(
+    (a, b) =>
+      (a.data.boardName + a.data.level).localeCompare(b.data.boardName + b.data.level) ||
+      a.id.localeCompare(b.id),
+  );
 
 /* Subject hub (/subjects/<slug>/) — only linked when that hub page exists. */
 const subjectHubs = await getCollection('subjects', ({ data: d }) => !d.draft);
@@ -175,7 +197,7 @@ const seoTitle =
       <div class="container container--narrow bhero__inner">
         <nav class="crumb" aria-label="Breadcrumb">
           <a href="/">Home</a><span aria-hidden="true">/</span>
-          <a href={`/${data.levelSlug}/`}>{levelHubName(data.levelSlug, data.level)}</a><span aria-hidden="true">/</span>
+          <a href={`/${data.levelSlug}/`}>{levelCrumbName(data.levelSlug, data.level)}</a><span aria-hidden="true">/</span>
           <a href={`/${data.levelSlug}/${data.board}/`}>{data.boardName}</a><span aria-hidden="true">/</span>
           <span class="crumb__current">{data.subjectName}</span>
         </nav>
@@ -183,7 +205,7 @@ const seoTitle =
         <h1 class="bhero__title">{data.title}</h1>
         <p class="bhero__sub">{data.subcopy}</p>
         <div class="bhero__cta">
-          <Button href={trialHref} variant="white" size="lg">Book a free trial class</Button>
+          <Button href={trialHere} variant="white" size="lg">Book a free trial class</Button>
           <Button href="#syllabus" variant="outline" size="lg">View syllabus</Button>
         </div>
       </div>
@@ -204,7 +226,7 @@ const seoTitle =
             <tbody>
               {data.assessment.map((row) => (
                 <tr>
-                  <td class="assess__label">{row.label}</td>
+                  <th scope="row" class="assess__label">{row.label}</th>
                   <td class="assess__value">{row.value}</td>
                 </tr>
               ))}
@@ -247,13 +269,23 @@ const seoTitle =
               <dt>1-to-1</dt><dd>₨ {data.oneToOne} / class</dd>
             </div>
           </dl>
-          <Button href={trialHref} variant="primary" block class="glance__cta">Book free trial</Button>
+          <Button href={trialHere} variant="primary" block class="glance__cta">Book free trial</Button>
           <a href={wa} class="glance__ask" target="_blank" rel="noopener">Ask on WhatsApp</a>
-          {oxfordAqaCode && (
+          {data.board === 'aqa' && (
             <p class="glance__mb">
-              Sitting outside the UK? AQA <a href={AQA_RESTRICTIONS_URL}>restricts some international centres</a> from
-              entering {data.syllabusCode} where OxfordAQA {oxfordAqaCode} is available. They are separate
-              specifications, so check the code on your statement of entry.
+              Who can sit it: {data.syllabusCode} is AQA's UK {data.level}. AQA takes{' '}
+              <a href={AQA_PRIVATE_CANDIDATES_URL}>private candidates only in the UK</a>, and a school
+              outside the UK can enter students only as an AQA-approved centre.
+              {oxfordAqaCode && (
+                <>
+                  {' '}AQA <a href={AQA_RESTRICTIONS_URL}>may restrict international schools</a> to
+                  OxfordAQA {oxfordAqaCode}, a separate specification with its own papers.
+                </>
+              )}
+              {oxfordAqaOther && (
+                <>{' '}OxfordAQA, a separate board, has its own specification, {oxfordAqaOther}.</>
+              )}
+              {' '}Check the code on your statement of entry.
             </p>
           )}
           {guides.map((post) => (
@@ -310,14 +342,14 @@ const seoTitle =
       </section>
     )}
 
-    <!-- CTA band -->
-    <section class="cta">
-      <div class="container container--narrow cta__inner">
-        <h2 class="cta__title">Ready to get started with {data.subjectName}?</h2>
-        <p class="cta__sub">Your first class is free — no commitment, instant response.</p>
-        <Button href={trialHref} variant="white" size="lg">Book a free trial class</Button>
-      </div>
-    </section>
+    <!-- The trial form, with this course already filled in -->
+    <TrialContact
+      source="course-page"
+      heading={`Ready to get started with ${data.subjectName}?`}
+      copy="Your first class is free — no commitment. Check the class and subject below, add anything we should know, and we’ll contact you to arrange it."
+      level={data.level}
+      course={trialCourse}
+    />
 
     <!-- Related classes — cross-links between board pages -->
     {(sameBoard.length > 0 || sameSubject.length > 0 || hasSubjectHub) && (
@@ -326,7 +358,7 @@ const seoTitle =
           <h2 class="related__title">Related classes</h2>
           {sameBoard.length > 0 && (
             <div class="related__group">
-              <h3 class="related__label">More {data.boardName} {data.level} subjects</h3>
+              <h3 class="related__label">More {data.boardName} {sameBoardLevels.join(' and ')} subjects</h3>
               <div class="related__links">
                 {sameBoard.map((e) => (
                   <a
@@ -421,7 +453,7 @@ const seoTitle =
 
   .assess { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
   .assess tr { border-bottom: 1px solid var(--c-border); }
-  .assess__label { padding: 10px 12px 10px 0; font-size: var(--fs-15); font-weight: 500; color: var(--c-primary-ink); width: 55%; }
+  .assess__label { padding: 10px 12px 10px 0; font-size: var(--fs-15); font-weight: 500; color: var(--c-primary-ink); width: 55%; text-align: left; }
   .assess__value { padding: 10px 0; font-size: var(--fs-14); color: var(--c-muted); text-align: right; }
 
   .topics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -456,14 +488,6 @@ const seoTitle =
   .glance__ask:hover { border-color: var(--c-accent); }
   .glance__mb { margin: 14px 0 0; font-size: var(--fs-14); line-height: 1.5; color: var(--c-text); text-align: center; }
   .glance__mb a { color: var(--c-primary); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
-
-  .cta { background: var(--c-primary); color: #fff; }
-  .cta__inner { padding-block: 60px; text-align: center; }
-  .cta__title {
-    margin: 0 auto; color: #fff; font-weight: 500;
-    font-size: clamp(26px,3.2vw,40px); line-height: 1.1; max-width: 22ch;
-  }
-  .cta__sub { margin: 14px auto 26px; font-size: var(--fs-17); color: var(--c-on-primary-soft); max-width: 50ch; }
 
   @media (max-width: 880px) {
     .body__grid { grid-template-columns: 1fr; gap: 36px; }

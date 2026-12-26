@@ -8,9 +8,10 @@ import { faqPage } from '../components/seo/schemas';
 import { pkFees, regions } from '../data/pricing';
 import { site } from '../data/site';
 
-const title = `O Level, IGCSE & A Level Online Tuition Fees in Pakistan | ${site.name}`;
+// The name is in the title on purpose: families search for "learners academy fees"
+const title = `${site.name} Fees: O Level, IGCSE & A Level in Pakistan`;
 const rs = (price: number) => `Rs ${price.toLocaleString('en-US')}`;
-const description = `Pakistan tuition fees for O Level/IGCSE and A Level respectively. Groups: ${rs(pkFees.groupIgcse)} and ${rs(pkFees.groupALevel)} per subject per month. Individual: ${rs(pkFees.oneToOneIgcse)} and ${rs(pkFees.oneToOneALevel)} per class.`;
+const description = `Online tuition fees in Pakistan: O Level and IGCSE groups ${rs(pkFees.groupIgcse)}, A Level ${rs(pkFees.groupALevel)} per subject per month. 1-to-1 from ${rs(pkFees.oneToOneIgcse)} a class. Free trial class.`;
 
 // Keep the two billing units separate and publish offers only where the rates are visible.
 const offers = [

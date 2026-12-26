@@ -17,7 +17,9 @@ const href = whatsappLink("Hi! I'd like to ask about classes at Learners Academy
 <style>
   .wa-fab {
     position: fixed;
-    bottom: 28px;
+    /* --la-consent-h is the height of the cookie bar while it shows (set in ConsentBar.astro),
+       so the button sits above the bar and never covers Reject or Accept. */
+    bottom: calc(28px + var(--la-consent-h, 0px));
     right: 28px;
     z-index: 999;
     width: 56px;

@@ -2,6 +2,7 @@
 title: "Cambridge Remarking & Retakes in Pakistan: Guide"
 description: "Unhappy with a Cambridge grade? Learn how enquiries about results, access to scripts and retakes work for Pakistani students, with key dates for 2027."
 pubDate: 2026-12-10
+updatedDate: 2026-12-26
 draft: false
 ---
 
@@ -43,7 +44,7 @@ Cambridge describes an enquiry about results as a review of the marking of a stu
 
 The British Council in Pakistan, which handles many private candidates, says the awarding bodies charge a fee for this service, which is refunded if the overall grade improves, and warns that late requests can double or triple fees. Its June-series example shows the cut-off was set several weeks before results season ended, so private candidates should act quickly.
 
-**An honest caution:** a review of marking checks whether marks were added up or applied correctly according to the mark scheme. It is not a second chance to argue for extra credit. Before paying for one, consider whether your child's script realistically has missing marks. Ask the exams officer how the service works, including whether a grade can go down, because that is not stated on the pages we checked and you should confirm it.
+**An honest caution:** a review of marking checks whether marks were added up or applied correctly according to the mark scheme. It is not a second chance to argue for extra credit. Before paying for one, consider whether your child's script realistically has missing marks. Can a grade go down? The [Cambridge Handbook](https://www.cambridgeinternational.org/Images/766724-cambridge-handbook-2027.pdf) (section 6.3.4, the same in the 2026 and 2027 editions, checked on 26 December 2026) says a component mark may go up or down after an enquiry, but the syllabus grade will either stay the same or go up. The percentage uniform mark can go down. If a mark goes down and is carried forward to a later series, for example an AS result carried into the A Level, Cambridge uses the reduced mark there. Ask the exams officer how this applies to your child's entry before you pay.
 
 ## Option 2: Access to Scripts (ATS)
 
@@ -62,7 +63,7 @@ Cambridge does not set a universal limit on retakes for most qualifications, and
 
 - **Which series?** Cambridge offers a May/June and an October/November series. Pakistani candidates commonly retake in the next available series.
 - **Private candidates** register through the British Council's School Registration System (SRS) portal and need their previous centre and candidate number, latest statement of results and proof of payment.
-- **Deadlines are firm.** For the November 2026 series, Cambridge's entries deadline for retakes from the June 2026 series was 21 September 2026. Retake entries for later series have their own deadlines. Our guide to [Cambridge May/June 2027 entries in Pakistan](/blog/cambridge-may-june-2027-entries-pakistan/) explains how entries work for next summer.
+- **Deadlines are firm.** For the November 2026 series, Cambridge's entries deadline for retakes from the June 2026 series was 21 September 2026. Retake entries for later series have their own deadlines. For May/June 2027, private candidates in Pakistan register through the British Council by Thursday 4 February 2027; after that the late stage, with an extra fee, runs to Wednesday 17 March 2027 (see our [private candidate registration guide](/blog/private-candidate-registration-may-june-2027-pakistan/)). Our guide to [Cambridge May/June 2027 entries in Pakistan](/blog/cambridge-may-june-2027-entries-pakistan/) explains how entries work for next summer.
 - **Not every grade needs a retake.** If your child has what a university or IBCC requires, a retake may not be necessary. See our [IBCC equivalence guide](/blog/ibcc-equivalence-guide-2026-pakistan/) for the grade combinations that matter.
 
 ### Should you retake?
@@ -108,4 +109,4 @@ Meet a teacher and see our live online format first-hand. [Book a free trial cla
 
 ---
 
-*Sources: Cambridge International, Key dates for the November 2026 series (international); Cambridge International Help Centre, "Enquiries about Results – General Queries"; British Council Pakistan, "Retakes and re-marking" (private candidates).*
+*Sources: Cambridge International, Key dates for the November 2026 series (international); Cambridge Handbook 2026 and 2027, section 6.3.4; Cambridge International Help Centre, "Enquiries about Results – General Queries"; British Council Pakistan, "Retakes and re-marking" and private candidate registration page.*

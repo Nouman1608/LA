@@ -2,6 +2,7 @@
 title: "A Level Urdu 9866: New 2027 Syllabus Guide (Pakistan)"
 description: "Cambridge A Level Urdu 9686 is replaced by 9866 from 2027. Papers, marks, what changed, resit advice and how it compares with Edexcel 9UR0."
 pubDate: 2026-12-10
+updatedDate: 2026-12-26
 draft: false
 ---
 
@@ -64,7 +65,7 @@ Each piece is marked for Content (8), Linguistic range and organisation (6) and 
 
 ### Paper 3: Literature (2 hours, 40 marks)
 
-"Candidates answer two questions, one from Section A and one from Section B." Section A is passage-based; Section B is essay questions. Each question is worth 20 marks. Both questions are on set texts chosen from Cambridge's prescribed list of six, so check the current syllabus for the texts set for your exam year before choosing books.
+"Candidates answer two questions, one from Section A and one from Section B." Section A is passage-based, on the poetry texts; Section B is essay questions on the prose texts. Each question is worth 20 marks, and the recommended length of each answer is about 400 to 500 words in Urdu. You may take your set texts into the exam room, but they must not contain any notes, highlighting or underlining, so prepare with a clean copy. Both questions are on set texts chosen from Cambridge's prescribed list of six, so check the current syllabus for the texts set for your exam year before choosing books.
 
 ### Assessment objectives
 
@@ -132,7 +133,7 @@ Literature questions need detailed knowledge of the texts. Aim to finish a first
 
 ### 5. Check entry deadlines
 
-If you plan to sit 9866 in May/June 2027, make sure your entry is in on time. Our [May/June 2027 entries guide](/blog/cambridge-may-june-2027-entries-pakistan/) covers the process for school and private candidates.
+If you plan to sit 9866 in May/June 2027, make sure your entry is in on time. In the Zone 4 timetable all three papers are in the afternoon session: Paper 2 Writing on Monday 26 April 2027, the first day of the series, Paper 3 Literature on Thursday 6 May 2027 and Paper 1 Reading on Thursday 20 May 2027. Our [May/June 2027 entries guide](/blog/cambridge-may-june-2027-entries-pakistan/) covers the process for school and private candidates.
 
 ## How Learners Academy can help
 

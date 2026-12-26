@@ -28,7 +28,7 @@ export const boards: Board[] = [
   {
     name: 'AQA',
     tag: 'UK Board',
-    blurb: 'AQA GCSE and A Level subjects with examiner-focused exam technique.',
+    blurb: 'AQA’s UK GCSE and A Level specifications, for students entered through an AQA-approved school.',
     levels: [
       { label: 'GCSE', href: '/igcse/aqa/' },
       { label: 'A Level', href: '/a-levels/aqa/' },

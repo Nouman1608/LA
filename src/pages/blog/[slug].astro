@@ -7,6 +7,7 @@ import { blogPosting, breadcrumbList, faqPage } from '../../components/seo/schem
 import { faqsFromMarkdown } from '../../data/blog-faqs';
 import { site } from '../../data/site';
 import { isPublished } from '../../data/blog';
+import { guidesByPage } from '../../data/guides';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ id, data }) => isPublished(id, data.draft));
@@ -42,6 +43,20 @@ const crumbs = breadcrumbList([
 ]);
 // The title search results show: about 60 characters fit, so the site name is added only when it
 // still fits, and a long title gives way to its shorter `seoTitle` (audit 3.2.4)
+// The classes this guide leads to, said near the top of the article: guides bring half of the
+// site's search impressions and almost no trial requests, because the only way on was a band at
+// the very end. The page comes from the same list that links landing pages to guides.
+const CLASSES: Record<string, { href: string; label: string }> = {
+  aitchison: { href: '/aitchison-test/', label: 'Aitchison entry-test preparation' },
+  'a-levels': { href: '/a-levels/', label: 'A Level classes' },
+  igcse: { href: '/igcse/', label: 'IGCSE classes' },
+  'o-levels': { href: '/o-levels/', label: 'O Level classes' },
+  gulf: { href: '/pakistani-expats/', label: 'classes for families overseas' },
+};
+const classesKey = Object.keys(CLASSES).find((key) => guidesByPage[key]?.includes(entry.id));
+const classes = classesKey ? CLASSES[classesKey] : { href: '/subjects/', label: 'subjects and classes' };
+// The one guide about a subject with no class yet has no trial offer on it
+const offersTrial = entry.id !== 'a-level-psychology-9990-guide-pakistan';
 const searchTitle = data.seoTitle ?? data.title;
 const pageTitle = `${searchTitle} | ${site.name}`.length <= 60 ? `${searchTitle} | ${site.name}` : searchTitle;
 ---
@@ -72,6 +87,12 @@ const pageTitle = `${searchTitle} | ${site.name}`.length <= 60 ? `${searchTitle}
 
     <div class="postbody">
       <div class="container postbody__inner">
+        {offersTrial && (
+          <p class="nextstep">
+            Want a teacher to take you through this? See our <a href={classes.href}>{classes.label}</a>,
+            or <a href="/contact/">book a free trial class</a>.
+          </p>
+        )}
         <div class="prose">
           <Content />
         </div>
@@ -89,8 +110,8 @@ const pageTitle = `${searchTitle} | ${site.name}`.length <= 60 ? `${searchTitle}
     }
   </script>
 
-  {entry.id !== 'a-level-psychology-9990-guide-pakistan' && <CtaBand
-    title="Want results like these for your child?"
+  {offersTrial && <CtaBand
+    title="Want a teacher to take your child through this?"
     sub="Book a free trial class with an experienced, board-trained teacher — no commitment."
   />}
 </HomeLayout>
@@ -147,5 +168,21 @@ const pageTitle = `${searchTitle} | ${site.name}`.length <= 60 ? `${searchTitle}
   }
   .postbody__inner {
     max-width: 760px;
+  }
+  .nextstep {
+    margin: 0 0 32px;
+    padding: 14px 18px;
+    border-left: 3px solid var(--c-accent);
+    background: #fff;
+    border-radius: var(--r-sm);
+    font-size: var(--fs-15);
+    line-height: 1.6;
+    color: var(--c-text);
+  }
+  .nextstep a {
+    color: var(--c-primary);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 </style>

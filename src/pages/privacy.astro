@@ -5,7 +5,7 @@ import { site } from '../data/site';
 ---
 <HomeLayout
   title={`Privacy Policy | ${site.name}`}
-  description="How Learners Academy collects, uses and protects the information you share with us — covering contact forms, analytics cookies and your rights over your data."
+  description="How Learners Academy collects and uses the information you share with us: the trial-class form, who receives an enquiry, analytics cookies and your rights."
   canonical="/privacy/"
   topBar={false}
 >
@@ -15,15 +15,17 @@ import { site } from '../data/site';
         <p>
           Learners Academy ("we", "us", "our") provides online and in-person tuition for IGCSE, O Level and
           A Level students. This page explains what information we collect through this website, why we
-          collect it, and what choices you have. Last updated 16 December 2026.
+          collect it, who receives it and what choices you have. Students and parents who use the school
+          portal will also find a privacy notice inside the portal. Last updated 26 December 2026.
         </p>
 
         <h2>Information you give us</h2>
         <p>
-          When you submit our contact form, book a free trial class, or message us on WhatsApp, we collect
-          your name, email address, phone or WhatsApp number, the student’s class, grade or exam board, and
-          any other details you choose to include. Where the student is a child, we ask that the enquiry is
-          made by a parent or guardian.
+          When you ask for a free trial class through a form on this site, we collect your name, your phone
+          or WhatsApp number, the student’s class or grade, the subjects and anything else you write, and
+          whether the form was filled in by a parent or guardian or by the student. An email address is
+          optional. If you email, call or message us on WhatsApp instead, we receive whatever you choose to
+          tell us.
         </p>
         <p>
           We use this only to reply to your enquiry, arrange a trial class, and schedule and deliver tuition.
@@ -31,63 +33,126 @@ import { site } from '../data/site';
           data and we do not use it for advertising.
         </p>
         <p>
-          A copy of your enquiry may also be kept in the admissions system we run for our school, so that our
-          admissions team can follow it up.
+          A WhatsApp link on this site opens WhatsApp with a short starting message. On some links the
+          message names the page you were on or the class you asked about. You can change or delete it
+          before you send it. WhatsApp is a Meta service, and its own privacy policy applies to messages sent
+          through it.
+        </p>
+
+        <h2>What happens when you send the form</h2>
+        <ul>
+          <li>
+            Cloudflare Turnstile checks that the form is not being sent by an automated program. The
+            request is refused if that check does not pass.
+          </li>
+          <li>
+            Your request is emailed to a staff mailbox at Learners Academy. The email is delivered by
+            Resend, an email delivery company.
+          </li>
+          <li>
+            A copy is sent to the admissions list in our school portal, so that our admissions team can
+            follow it up.
+          </li>
+          <li>
+            If you gave an email address, we send you a short acknowledgement, also through Resend. It
+            does not repeat anything you wrote.
+          </li>
+          <li>
+            Each request has a reference that starts with "LA-". It is shown on the thank-you message when the
+            form has been sent, and it is included in the staff email and the portal copy.
+          </li>
+        </ul>
+
+        <h2>How you reached us</h2>
+        <p>
+          While you have the site open, your browser keeps a short note in that tab: the page you first
+          arrived on, the website that sent you, any campaign tags in the address (utm_source, utm_medium
+          and utm_campaign), and the heading and address of the page you were reading before you opened a
+          form. If you come back later from another website or campaign link, that arrival is noted too.
+          The note stays in the tab and is cleared when you close it. It reaches us only if you send
+          a form request. It is then included, with the address of the page the form was on, in the staff
+          email and in the portal copy. This applies whatever your cookie choice.
         </p>
 
         <h2>How long we keep it</h2>
         <p>
           Enquiry records are kept for 24 months from your last contact with us, then deleted. Records for
           enrolled students are kept while the student studies with us and for 3 years afterwards, so that we
-          can provide references, progress reports or transcripts if you need them later.
+          can provide references, progress reports or transcripts if you need them later. Class recordings
+          and photos are dealt with separately, in our <a href="/terms/">terms</a> and in the privacy notice
+          in the school portal.
+        </p>
+        <p>
+          Google and Cloudflare keep analytics data for periods set in their own services. Ask us and we
+          will tell you the current settings, and what we still hold about you.
         </p>
 
         <h2>Analytics and cookies</h2>
         <p>
-          We use Google Analytics 4 to count visits and see which pages families look at, and Microsoft
-          Clarity to record anonymised session activity such as scrolling and clicks so we can find parts of
-          the site that are confusing or broken.
+          We use two tools to see how the site is used: Google Analytics 4 and Cloudflare Web Analytics.
+          Neither is used for advertising.
         </p>
         <p>
-          How analytics is switched on depends on where you are visiting from. In the United Kingdom, the
-          European Economic Area and Switzerland, neither tool runs
-          until you accept: a bar at the bottom of the page asks for your choice, and until you choose Accept
-          the Google Analytics script is not loaded, no analytics cookie is set and Microsoft Clarity does not
-          load. Everywhere else, including Pakistan and the Gulf, both tools are on by default and you can
-          switch them off at any time.
+          Google Analytics 4 counts visits and shows us which pages families look at and where visitors
+          come from. It sets cookies in your browser; their names start with "_ga". When it is on, it also
+          records that a trial-class form was sent (and which form it was) and that a WhatsApp, phone or
+          email link was tapped (and on which page). Nothing you type into the form is sent to Google
+          Analytics, and Google’s advertising settings are kept switched off for every visitor.
         </p>
         <p>
-          Separately from analytics, while you have the site open we note in that browser tab which page
-          you arrived on, the website that sent you and any campaign tag in the address. This stays in
-          the tab, is cleared when you close it, and reaches us only if you send an enquiry. It applies
-          whatever your cookie choice.
+          How Google Analytics is switched on depends on where you are visiting from. In the United
+          Kingdom, the European Economic Area and Switzerland, a bar at the bottom of the page asks for
+          your choice, and until you choose Accept the Google Analytics script is not loaded and no
+          analytics cookie is set. Everywhere else, including Pakistan and the Gulf, Google Analytics is on
+          by default and no bar is shown; you can switch it off at any time.
         </p>
         <p>
-          Use "Cookie settings" in the footer of any page to change your choice. Choosing Reject switches both
-          tools off and clears the Google Analytics cookies on this site from your browser. We work out which
-          rule applies from the country our hosting provider, Cloudflare, associates with your connection; we
-          don't store it, and if it can't be determined we use the opt-in rule.
+          Use "Cookie settings" in the footer of any page to change your choice. Choosing Reject withdraws
+          your consent and clears the Google Analytics cookies on this site from your browser, and from the
+          next page you open the Google Analytics script is not loaded. Your choice is remembered in your
+          browser on that device. We work out which rule applies from the country our hosting provider,
+          Cloudflare, associates with your connection; we don't store it, and if it can't be determined we
+          use the opt-in rule.
         </p>
         <p>
-          Microsoft Clarity masks what you type into forms, so the text you enter is not captured in session
-          recordings. Cloudflare hosts this website and protects our forms from automated abuse using
-          Cloudflare Turnstile; this processes your IP address and basic request information and is necessary
-          for the site to work.
+          Cloudflare Web Analytics counts page views and measures how quickly pages load. Cloudflare adds
+          its measuring script to our pages. Cloudflare says it uses no cookies or other storage in your
+          browser for this and does not fingerprint individual visitors. It runs for every visitor and is
+          not switched on or off by the cookie bar.
+        </p>
+        <p>
+          Cloudflare hosts this website and protects our forms from automated abuse using Cloudflare
+          Turnstile, which loads on pages with a form; this processes your IP address and basic request
+          information and is necessary for the site to work.
         </p>
 
         <h2>Who we share it with</h2>
-        <p>
-          We share your information only with the service providers that operate parts of this site for us —
-          Google, Microsoft and Cloudflare — with our teachers where it is needed to schedule and deliver
-          lessons, and with anyone we are legally required to share it with. We do not pass your details to
-          other tuition providers, schools or marketing companies.
-        </p>
+        <p>We share your information only with:</p>
+        <ul>
+          <li>Cloudflare, which hosts this website, runs the anti-spam check and provides Cloudflare Web Analytics;</li>
+          <li>Resend, which delivers the enquiry email to our staff mailbox and the acknowledgement email to you;</li>
+          <li>Google, which provides Google Analytics;</li>
+          <li>
+            the companies that host our staff mailbox and our school portal, where your enquiry is kept
+            (ask us and we will tell you who they are);
+          </li>
+          <li>our admissions staff and teachers, where it is needed to reply to you and to schedule and deliver lessons;</li>
+          <li>anyone we are legally required to share it with.</li>
+        </ul>
+        <p>We do not pass your details to other tuition providers, schools or marketing companies.</p>
 
         <h2>Where your information goes</h2>
         <p>
-          We are based in Lahore, Pakistan, and your enquiry details are received and stored here. The
-          analytics and hosting providers above process data on servers outside Pakistan, including in the
-          United States and the European Union.
+          We are based in Lahore, Pakistan, and our staff read and answer your enquiry here. The companies
+          named above run their services on servers in other countries, so your information is also
+          processed outside Pakistan, and may be processed outside the country you live in.
+        </p>
+
+        <h2>Results and reviews we publish</h2>
+        <p>
+          Our <a href="/results/">results page</a> shows grades and comments that students and parents shared
+          with us, under a first name and, in most cases, the initial of the family name. If you would like
+          an entry about you or your child changed or removed, email us.
         </p>
 
         <h2>Your rights</h2>
@@ -100,9 +165,11 @@ import { site } from '../data/site';
 
         <h2>Children</h2>
         <p>
-          We teach students under 18. We ask that enquiries are made by a parent or guardian and we do not
-          knowingly collect information directly from a child without a parent’s involvement. If you believe
-          a child has given us information without your knowledge, email us and we will delete it.
+          We teach students under 18. The form asks whether it is being filled in by a parent or guardian
+          or by the student, and our staff see the answer with the enquiry. We ask that an enquiry for a
+          child is made by a parent or guardian, but the form does not check age, so a student can send
+          one. If you believe a child has given us information without your knowledge, email us and we will
+          delete it.
         </p>
 
         <h2>Contact</h2>
@@ -125,10 +192,18 @@ import { site } from '../data/site';
     margin: 32px 0 10px;
     font-size: var(--fs-24);
   }
-  .legal p {
+  .legal p,
+  .legal li {
     margin: 0 0 14px;
     font-size: var(--fs-17);
     line-height: 1.75;
+  }
+  .legal ul {
+    margin: 0 0 14px;
+    padding-left: 22px;
+  }
+  .legal li {
+    margin-bottom: 8px;
   }
   .legal a {
     color: var(--c-primary);

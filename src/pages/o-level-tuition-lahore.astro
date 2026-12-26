@@ -14,12 +14,12 @@ const subjectCount = (await publishedSubjects()).length;
 
 const title = `O Level Tuition in Lahore — In-Person & Online | ${site.name}`;
 const description =
-  'O Level tuition in Lahore — live online or in person at our Lahore campuses. Cambridge & Edexcel specialists from Lahore’s leading schools. Free trial class.';
+  'O Level tuition in Lahore: in person at our Bahria Town and Al-Kabir Town campuses, or live online from home. Cambridge and Edexcel teachers. Free trial class.';
 
 const courseSchema = course({
   name: 'O Level Tuition in Lahore',
   description:
-    'O Level tuition for students in Lahore, taught in person at our Lahore campuses or live online — Cambridge and Edexcel exam boards.',
+    'O Level tuition for students in Lahore, taught in person at our Lahore campuses or live online — Cambridge O Level and IGCSE, and Edexcel International GCSE.',
   url: `${site.domain}/o-level-tuition-lahore/`,
 });
 
@@ -54,7 +54,7 @@ const help = [
   },
   {
     title: 'Studying as a private candidate',
-    body: 'Cambridge and Edexcel O Level exams run in Lahore through registered private centres. We cover the full syllabus, set timed marked mocks, and keep you ahead of each registration deadline.',
+    body: 'Private candidates in Pakistan register for Cambridge O Level and Edexcel International GCSE exams with the British Council, through its online registration system. We cover the full syllabus, set timed marked mocks, and keep you ahead of each registration deadline.',
   },
   {
     title: 'Preparing for Aitchison or a Cadet College alongside O Level',
@@ -65,7 +65,7 @@ const help = [
 const faqs = [
   {
     q: 'Is this in-person or online?',
-    a: `Both, and you choose per subject. Classes run in person at our Lahore campuses (Bahria Town and Al-Kabir Town) or live online — many families mix the two, depending on the child's schedule and the subject.`,
+    a: `Both. O Level and IGCSE subjects are taught live online. Taught in person at our Lahore campuses (Bahria Town and Al-Kabir Town): ${site.campusClasses}. Ask us on WhatsApp whether your child's subject runs on campus this term.`,
   },
   {
     q: 'Where exactly are the campuses?',

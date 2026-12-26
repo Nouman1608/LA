@@ -1,9 +1,9 @@
 ---
 title: "A Level Biology (9700): The Complete Guide for Pakistani Students"
 seoTitle: "A Level Biology 9700: Complete Guide for Pakistan"
-description: "A Level Biology (9700) explained for Pakistani students — exam structure, core topics, AS vs full A Level, and how to prepare for May/June 2027."
+description: "A Level Biology (9700) explained for Pakistani students: the five papers, the 19 syllabus topics, AS vs full A Level, and May/June 2027 dates."
 pubDate: 2026-09-27
-updatedDate: 2026-11-15
+updatedDate: 2026-12-26
 draft: false
 ---
 
@@ -17,29 +17,56 @@ It's a content-heavy subject that combines detailed factual knowledge — cell s
 
 ## Exam structure: AS and A Level papers
 
-Cambridge structures 9700 assessment differently at AS and full A Level stage.
+*Checked against the [Cambridge 9700 syllabus for exams in 2025, 2026 and 2027](https://www.cambridgeinternational.org/Images/664560-2025-2027-syllabus.pdf) (version 2) and the June 2027 Zone 4 timetable on 26 December 2026.*
 
-**At AS Level**, students typically sit a multiple-choice paper covering AS content, a structured-questions paper testing AS theory, and a paper assessing practical skills such as planning, recording and evaluating experimental work.
+There are five papers. AS Level candidates sit Papers 1, 2 and 3 in the same series. A Level candidates sit all five, either in one series or staged over two years: the AS papers first, then Papers 4 and 5.
 
-**At full A Level**, students additionally sit papers covering the more advanced content — including extended structured and essay-style questions — plus a further practical-skills paper that builds on the AS component with more advanced data analysis and evaluation.
+| Paper | Name | Time | Marks | Weighting |
+|---|---|---|---|---|
+| 1 | Multiple Choice | 1 hour 15 min | 40 | 31% of AS, 15.5% of A Level |
+| 2 | AS Level Structured Questions | 1 hour 15 min | 60 | 46% of AS, 23% of A Level |
+| 3 | Advanced Practical Skills | 2 hours | 40 | 23% of AS, 11.5% of A Level |
+| 4 | A Level Structured Questions | 2 hours | 100 | 38.5% of A Level |
+| 5 | Planning, Analysis and Evaluation | 1 hour 15 min | 30 | 11.5% of A Level |
 
-Exact paper numbers and formats are set by Cambridge and reviewed periodically, so it's worth confirming the current combination for your session with your teacher rather than assuming last year's structure carries over unchanged.
+Papers 1 and 2 are based on the AS content. Paper 3 is a practical test in the laboratory, including work with a light microscope. It tests handling apparatus, measuring and observing, presenting data, and analysing and evaluating results. Paper 4 is based on the A Level content and also needs the AS material. It is made up of structured questions; there is no essay section. Paper 5 is a written paper on planning an investigation and on analysing and evaluating data. On Papers 3 and 5 the context can come from outside the syllabus content.
+
+In the May/June 2027 Zone 4 timetable, all the Biology papers are in the morning session: Paper 3 on Thursday 6 May (variant 33) or Thursday 20 May (variant 34), Paper 4 on Tuesday 11 May, Papers 2 and 5 on Thursday 13 May, and Paper 1 on Wednesday 9 June. Your centre confirms your own variants. See our [May/June 2027 timetable guide](/blog/cambridge-may-june-2027-exam-timetable-pakistan/).
+
+Cambridge has published a separate 9700 syllabus for exams in 2028, 2029 and 2030. If you will sit any paper in 2028 or later, read that one too on [Cambridge's 9700 page](https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-biology-9700/).
 
 ## Core topics covered
 
-A Level Biology builds on IGCSE and O Level Biology but goes considerably deeper.
+A Level Biology builds on IGCSE and O Level Biology but goes considerably deeper. The syllabus has 19 topics.
 
-**Cell biology and biochemistry** covers cell structure and ultrastructure, biological molecules — carbohydrates, proteins, lipids, nucleic acids — and enzyme action.
+### AS Level (topics 1 to 11)
 
-**Genetics and inheritance** covers DNA structure and replication, protein synthesis, inheritance patterns, gene technology, and selection and evolution.
+1. Cell structure
+2. Biological molecules
+3. Enzymes
+4. Cell membranes and transport
+5. The mitotic cell cycle
+6. Nucleic acids and protein synthesis
+7. Transport in plants
+8. Transport in mammals
+9. Gas exchange
+10. Infectious diseases
+11. Immunity
 
-**Physiology** covers transport in plants and animals, gas exchange, and — at full A Level — coordination and response (the nervous and hormonal systems), homeostasis, and reproduction.
+### A Level adds (topics 12 to 19)
 
-**Ecology and the environment** covers energy flow, nutrient cycles, and human impact on ecosystems.
+12. Energy and respiration
+13. Photosynthesis
+14. Homeostasis
+15. Control and coordination
+16. Inheritance
+17. Selection and evolution
+18. Classification, biodiversity and conservation
+19. Genetic technology
 
-**Microorganisms and immunity** covers infectious disease, immune response, and the biology behind vaccination — a section many students in Pakistan find genuinely useful beyond the exam itself.
+Practical skills are studied at both stages and examined in Papers 3 and 5.
 
-Genetics and physiology tend to carry the heaviest, most application-based questions, so they're usually worth extra revision time compared to more descriptive topics like ecology.
+The A Level topics are examined in Paper 4, the largest single paper at 38.5% of the A Level, and its questions also draw on AS knowledge. Keep the AS topics in your revision plan in the second year.
 
 ## AS Level vs full A Level: understanding the split
 

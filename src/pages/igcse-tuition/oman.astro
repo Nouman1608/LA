@@ -7,10 +7,36 @@ import Button from '../../components/ui/Button.astro';
 import JsonLd from '../../components/seo/JsonLd.astro';
 import { course, breadcrumbList } from '../../components/seo/schemas';
 import { site, whatsappLink } from '../../data/site';
+import { regions } from '../../data/pricing';
 
-const title = `IGCSE Tuition in Oman for Pakistani Families | ${site.name}`;
+// Local facts on this page and where each was read on 26 December 2026. Re-read them before editing.
+// - Private candidates in Oman (online Schools Registration System for Cambridge, Pearson Edexcel and
+//   OxfordAQA; registration and payment through the office or call centre; no refunds after the
+//   deadline; statement of entry collected about three weeks before the exams; May/June 2027
+//   timetables and price lists posted; no minimum age stated):
+//   https://www.britishcouncil.om/en/exam/school-exams/register/private-candidates
+// - Working week (Sunday to Thursday), GMT+4, no daylight saving: US Department of Commerce, Oman
+//   Country Commercial Guide, business travel (published 18 December 2025):
+//   https://www.trade.gov/country-commercial-guides/oman-business-travel
+//   British School Muscat's 2026-27 terms also start on Sundays and end on Thursdays:
+//   https://britishschoolmuscat.com/about-us/term-dates/
+// - Pakistan School Muscat (Ruwi; Federal Board stream to SSC and HSSC; international IGCSE stream;
+//   branches), from the school's own site. Its home page and its menu disagree on one branch
+//   (Musannah or Suwaiq), so only the five named in both are listed here:
+//   https://www.pakistanschool.edu.om/ and https://www.pakistanschool.edu.om/index.php/senior/
+// - Gwadar bought from Oman in 1958: Gwadar Development Authority, https://www.gda.gov.pk/history-of-gwadar
+// - AQA entry restrictions where OxfordAQA operates (same wording as the Saudi Arabia page):
+//   https://filestore.aqa.org.uk/subjects/AQA-ENTRY-RESTRICTIONS-OXFORDAQA.PDF
+// - Time difference: Pakistan is UTC+5 and Oman UTC+4, both all year (IANA Asia/Karachi, Asia/Muscat).
+// Fees come from src/data/pricing.ts. No population, school-count or local tutor-rate figures here:
+// none could be sourced. "Our overseas students come from Oman" is the owner's statement.
+const fee = regions.find((r) => r.key === 'om')!;
+const igcseFee = `${fee.currency} ${fee.igcse}`;
+const aLevelFee = `${fee.currency} ${fee.alevel}`;
+
+const title = `Online IGCSE Tuition in Oman for Pakistani Families | ${site.name}`;
 const description =
-  'Online IGCSE, O Level & A Level tuition for Pakistani families in Oman. Cambridge & Edexcel specialists, Muscat-friendly timings, WhatsApp-first. Free trial class.';
+  'Online IGCSE, O Level & A Level tuition for Pakistani families in Oman. Cambridge & Edexcel specialists, Muscat-friendly timings. Free trial class.';
 
 const courseSchema = course({
   name: 'IGCSE & A Level Online Tuition for Oman Students',
@@ -27,34 +53,34 @@ const breadcrumb = breadcrumbList([
 const gaps = [
   {
     title: 'We already teach families in Oman',
-    body: 'Oman is one of the countries our overseas students come from, alongside the UAE. You would not be our first family in Muscat — the timings, the payment questions and the exam-centre deadlines are all ground we have covered before.',
+    body: 'Oman is one of the countries our overseas students come from. You would not be our first family in Muscat — the timings, the payment questions and the exam-centre deadlines are all ground we have covered before.',
   },
   {
-    title: 'A community older than most in the Gulf',
-    body: 'Around 232,000 Pakistanis live in Oman, and the tie runs deeper than work postings — Gwadar was Omani territory until 1958. Pakistan School Muscat and its sister schools have served that community for decades, and our teachers know exactly the world your child is studying in.',
+    title: 'A community with deep roots',
+    body: 'The tie between the two countries is older than any work posting: Gwadar was Omani territory until Pakistan bought it in 1958. Pakistan School Muscat, in Ruwi, has branches in Salalah, Sohar, Nizwa, Seeb and Buraimi, and runs a Federal Board stream alongside an international IGCSE stream.',
   },
   {
     title: 'Only one hour behind Pakistan',
-    body: 'Oman is the easiest Gulf country for us to schedule. A 6pm class in Muscat is 7pm in Lahore — the middle of our teaching evening, so your child gets the pick of group slots rather than whatever is left over.',
+    body: 'Oman is on GMT+4 all year and Pakistan on GMT+5. A class at 6pm, 7pm or 8pm in Pakistan starts at 5pm, 6pm or 7pm in Muscat, in the Muscat early evening.',
   },
   {
     title: 'WhatsApp-first, priced in rials',
-    body: 'Enquiries, scheduling and progress updates all happen on WhatsApp, and fees are quoted in Omani rials — well below what in-person tutoring in Muscat costs for the same number of contact hours.',
+    body: `Questions, class times and progress reports all go through WhatsApp. You pay ${igcseFee} per subject per month for IGCSE and O Level, and ${aLevelFee} for A Level, billed monthly.`,
   },
 ];
 
 const help = [
   {
     title: 'At a British or international school',
-    body: 'Oman has a long-established circuit of British-curriculum schools — British School Muscat among the best known — all sitting IGCSE and A Level. Whichever your child attends, we teach the official Cambridge, Edexcel or AQA specification their school follows.',
+    body: 'Schools in Oman enter their own students. Give us the board and syllabus code from the statement of entry and we prepare your child for those papers. If the board is OxfordAQA rather than AQA, say so when you book.',
   },
   {
-    title: 'At Pakistan School Muscat or a sister school',
-    body: 'The Pakistan Schools in Oman have taught the community for generations. We work alongside them: reinforcing school teaching, filling subject gaps, and preparing students who move onto a Cambridge or Edexcel route for the standard those boards expect — including Urdu, Islamiyat and Pakistan Studies.',
+    title: 'At Pakistan School Muscat or a branch school',
+    body: 'Pakistan School Muscat runs a Federal Board stream to SSC and HSSC and an international IGCSE stream. We teach O Level, IGCSE and A Level courses for Cambridge and Pearson Edexcel, including Urdu, Islamiyat and Pakistan Studies. Tell us which board the school has entered your child for.',
   },
   {
     title: 'Studying as a private candidate',
-    body: 'Cambridge and Edexcel exams run in Oman through the British Council and approved school centres. We provide complete private-candidate preparation — full syllabus coverage, marked mocks, and reminders well ahead of each registration deadline.',
+    body: 'The British Council in Oman registers private candidates online for Cambridge, Pearson Edexcel and OxfordAQA. You then register and pay through its office or call centre. The steps are listed further down this page.',
   },
 ];
 
@@ -65,27 +91,27 @@ const faqs = [
   },
   {
     q: 'How do timings work from Oman?',
-    a: 'Oman is only one hour behind Pakistan and schools run Sunday to Thursday. A 6pm class in Muscat is 7pm in Lahore — right in the middle of our teaching evening, which means the widest choice of group slots. The Friday–Saturday weekend works well for 1-to-1 or longer sessions.',
+    a: 'Oman is one hour behind Pakistan all year. A 6pm class in Muscat is 7pm in Lahore. The working week in Oman is Sunday to Thursday, so weekday classes come after school, and Friday and Saturday are free for 1-to-1 or longer sessions.',
   },
   {
     q: 'Which exam boards and levels do you cover?',
-    a: 'Cambridge (CAIE), Pearson Edexcel and AQA, across IGCSE, O Level and A Level. Preparation follows the official specification and syllabus code your child’s school uses.',
+    a: 'Cambridge (CAIE) IGCSE, O Level and A Level; Pearson Edexcel International GCSE and International A Level; and AQA GCSE and A Level. If your child’s school says “AQA”, check the code on the statement of entry: AQA restricts some centres in the Middle East from entering its UK qualifications where an OxfordAQA equivalent is available, and the two are separate specifications. Tell us the code when you book. The British Council in Oman takes private-candidate entries for Cambridge, Pearson Edexcel and OxfordAQA.',
   },
   {
     q: 'My child is at Pakistan School Muscat. Can you help?',
-    a: 'Yes — supporting students at Pakistani community schools is one of the things we do best. Our teachers know both the classroom culture and the Cambridge and Edexcel marking standards, so lessons reinforce school rather than confuse it. Urdu, Islamiyat and Pakistan Studies are taught alongside the sciences and maths.',
+    a: 'Yes. Pakistan School Muscat has a Federal Board stream and an international IGCSE stream. We teach O Level, IGCSE and A Level courses for Cambridge and Pearson Edexcel, with Urdu, Islamiyat and Pakistan Studies taught alongside the sciences and maths. Tell us the board and syllabus code your child is entered for.',
   },
   {
     q: 'Can my child sit exams in Oman as a private candidate?',
-    a: 'Yes. Cambridge and Edexcel exams run in Oman through the British Council and approved school centres, which accept private candidates. We cover the syllabus end to end, set timed marked mocks, and keep you ahead of registration deadlines — always confirm the current dates and fees with the centre directly.',
+    a: 'Yes. The British Council in Oman registers private candidates for Cambridge, Pearson Edexcel and OxfordAQA. You complete the registration online through its Schools Registration System, then register and pay through its office or call centre, and collect your statement of entry about three weeks before the exams. Its page does not state a minimum age, so ask about a younger child, and confirm the current dates and fees with the British Council directly.',
   },
   {
     q: 'What does it cost from Oman?',
-    a: 'OMR 28.000 per subject per month for IGCSE and O Level, and OMR 34.000 for A Level, billed monthly — substantially below local in-person tutoring. Take 20% off from three subjects and 10% for up to two siblings. Message us on WhatsApp and we will confirm the total for your subject list and the simplest way to pay from Oman.',
+    a: `${igcseFee} per subject per month for IGCSE and O Level, and ${aLevelFee} for A Level, billed monthly. Take 20% off from three subjects and 10% for up to two siblings. Message us on WhatsApp and we will confirm the total for your subject list and the simplest way to pay from Oman.`,
   },
   {
     q: 'Do you teach A Level students in Oman too?',
-    a: 'Yes — group and 1-to-1 A Level classes across sciences, maths, economics, business and more, for Cambridge and Edexcel. Many families continue with us from IGCSE straight through Years 12–13.',
+    a: `Yes. Sciences, maths, economics, business and more are taught at A Level in groups and 1-to-1, for Cambridge, Pearson Edexcel and AQA, at ${aLevelFee} per subject per month. Many families continue with us from IGCSE straight through Years 12–13.`,
   },
   {
     q: 'How do we start?',
@@ -97,23 +123,22 @@ const faqs = [
   <JsonLd slot="head" data={courseSchema} />
   <JsonLd slot="head" data={breadcrumb} />
   <PageHeader
-    eyebrow="IGCSE tuition · Oman"
+    eyebrow="Online IGCSE tuition · Oman"
     crumb="IGCSE Tuition Oman"
-    title="IGCSE tuition in Oman for Pakistani families."
-    sub="Cambridge, Edexcel and AQA classes for families across the Sultanate — evening timings, WhatsApp-first communication, teachers who know your child's board."
+    title="Online IGCSE tuition in Oman for Pakistani families."
+    sub="Live online Cambridge, Edexcel and AQA classes for families across the Sultanate — one hour behind Pakistan, with WhatsApp-first communication and teachers who know your child's board."
     rating
   />
 
   <section class="guide">
     <div class="container container--narrow">
       <p class="guide__lead">
-        Oman is already one of the countries our overseas students come from. Around 232,000
-        Pakistanis live in the Sultanate — a community older than most in the Gulf, with its own
-        schools in Muscat and beyond — and Oman sits just one hour behind Pakistan, which makes it
-        the easiest Gulf country of all for us to timetable. What Muscat does not have is a deep
-        bench of subject specialists at IGCSE and A Level. Live online tuition closes that gap:
-        experienced Pakistani teachers, official specifications, evening slots that fit the Omani
-        school week.
+        Oman is already one of the countries our overseas students come from. The Sultanate is
+        one hour behind Pakistan all year, so a live online class at 7pm in Lahore is 6pm in
+        Muscat. The teachers are in Pakistan and teach the Cambridge and Pearson Edexcel
+        specifications. Fees are {igcseFee} per subject per month for IGCSE and O Level and
+        {aLevelFee} for A Level. For exams, the British Council in Oman registers private
+        candidates for Cambridge, Pearson Edexcel and OxfordAQA.
       </p>
 
       <h2 class="guide__h2">Why families in Oman choose us</h2>
@@ -140,13 +165,39 @@ const faqs = [
         }
       </div>
 
+      <h2 class="guide__h2">Sitting the exams in Oman</h2>
+      <p class="guide__text">
+        If your child attends a school in Oman, that school makes the exam entry. A private
+        candidate registers with the British Council in Oman, which takes entries for Cambridge,
+        Pearson Edexcel and OxfordAQA. These were the steps when we read them on 26 December 2026:
+      </p>
+      <ul class="doclist">
+        <li>Complete the registration online through the Schools Registration System, under your exam board.</li>
+        <li>Then register and pay by visiting the British Council&rsquo;s office or contacting its call centre.</li>
+        <li>
+          For Pearson Edexcel and OxfordAQA, no refund request is accepted after the deadline, and
+          changes to candidate details or subject codes after it are charged.
+        </li>
+        <li>
+          Collect the statement of entry and the exam venue details from the office about three
+          weeks before the exams. An SMS tells you when.
+        </li>
+      </ul>
+      <p class="guide__text">
+        On that date the page carried the May/June 2027 timetables and price lists for all three
+        boards. It does not state a minimum age for private candidates, so ask the British Council
+        about a younger child. Read
+        <a href="https://www.britishcouncil.om/en/exam/school-exams/register/private-candidates">the British Council&rsquo;s page for private candidates in Oman</a>
+        for current deadlines and fees before you pay.
+      </p>
+
       <h2 class="guide__h2">How it works from Oman</h2>
       <p class="guide__text">
-        Send a WhatsApp message with your child&rsquo;s subjects, year group and exam board. We
-        reply the same day with group options on Oman-friendly evening slots, or 1-to-1 timings of
-        your choice including the Friday–Saturday weekend. Classes are live and interactive,
-        homework is marked weekly, and past-paper practice builds up ahead of the May/June exam
-        session — with October/November available for retakes.
+        WhatsApp us the subjects, year group and exam board. We answer the same day with group
+        options for the Muscat evening, or 1-to-1 times of your choice, including Friday and
+        Saturday. The monthly fee covers three 50-minute lessons a week in each subject, and
+        homework is marked weekly. Past papers take a growing share of class time before the
+        May/June exams, and Cambridge&rsquo;s October/November series is open for retakes.
       </p>
       <div class="guide__actions">
         <Button href={whatsappLink("Hi! I'm in Oman and would like to ask about IGCSE classes.")} variant="primary" size="lg">
@@ -197,6 +248,22 @@ const faqs = [
   .guide__text {
     max-width: 70ch;
     line-height: 1.7;
+    color: var(--c-text);
+  }
+  .guide__text a {
+    color: var(--c-primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .doclist {
+    margin: 0;
+    padding-left: 22px;
+    max-width: 70ch;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    line-height: 1.6;
     color: var(--c-text);
   }
   .guide__grid {

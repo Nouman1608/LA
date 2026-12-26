@@ -2,6 +2,7 @@
 title: "O Level Computer Science (2210): Guide for Pakistan"
 description: "O Level Computer Science 2210 explained for Pakistani students: both papers, all 10 topics, pseudocode, common mistakes and a study plan for May/June 2027."
 pubDate: 2026-12-10
+updatedDate: 2026-12-26
 draft: false
 ---
 
@@ -112,6 +113,8 @@ That 15-mark question is one-fifth of Paper 2. Students who have never written a
 If you are also taking Mathematics, schedule the two subjects on alternate days. The logical thinking carries across, and our [O Level Mathematics classes](/o-levels/cambridge/mathematics/) are often taken alongside Computer Science for exactly that reason.
 
 ## Is O Level Computer Science a good choice?
+
+> **Sitting in 2029 or later?** Cambridge has published a separate 2210 syllabus for exams in 2029, 2030 and 2031. It requires all programming answers in Python 3.10 or higher and removes the requirement to use pseudocode, with other content changes. Students starting O Level now who will sit in 2029 should read it on [Cambridge's 2210 page](https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-o-level-computer-science-2210/). Everything in this guide is for exams in 2026, 2027 and 2028.
 
 It is a strong choice if you enjoy logic and are willing to practise regularly. It is a poor choice if you are hoping for a light, memorisation-based subject. Students planning A Level Computer Science, engineering or any computing-related degree benefit most, and it sits well beside Mathematics and Physics. Our [A Level Computer Science (9618) guide](/blog/a-level-computer-science-9618-guide-pakistan/) explains the next step.
 

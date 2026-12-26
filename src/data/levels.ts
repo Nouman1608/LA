@@ -14,3 +14,10 @@ export const LEVEL_HUB_NAME: Record<string, string> = {
 
 export const levelHubName = (levelSlug: string, fallback: string): string =>
   LEVEL_HUB_NAME[levelSlug] ?? fallback;
+
+/**
+ * The hub's name as a course or board page shows it in its breadcrumb. A UK GCSE page lives
+ * under /igcse/, so its trail reads "IGCSE & GCSE": a GCSE is not an IGCSE.
+ */
+export const levelCrumbName = (levelSlug: string, level: string): string =>
+  levelSlug === 'igcse' && level === 'GCSE' ? 'IGCSE & GCSE' : levelHubName(levelSlug, level);

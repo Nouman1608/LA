@@ -110,7 +110,7 @@ Put new MDCAT content on hold. Your A Level revision covers much of the shared s
 
 ### Get your paperwork ready early
 
-IBCC will not process your A Level equivalence until your O Level equivalence is done. If you have your O Level certificates, apply for that now rather than waiting for July.
+IBCC treats A Levels as equivalent to the HSSC only once the O Level stage is complete: [its FAQ](https://ibcc.edu.pk/faqs/equivalence-faqs/) says proof of completing SSC or an equivalent qualification is mandatory for HSSC equivalence. The same FAQ describes applying for O Level and A Level in a single application, or in two separate ones. If you have your O Level certificates, you can apply for that equivalence now, which leaves less to do in July.
 
 ### If you are in AS now
 

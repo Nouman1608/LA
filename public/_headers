@@ -5,8 +5,31 @@
   Cache-Control: public, max-age=31536000, immutable
 
 # Baseline security headers for all pages.
+#
+# Permissions-Policy: browser features the site never uses are switched off for the page and for
+# anything it embeds. Motion sensors are left alone on purpose: the anti-spam widget on the form
+# must keep working.
+#
+# Content-Security-Policy-Report-Only: nothing is blocked. The browser only writes a console
+# message when a page loads something that is not on the list. There is no report address.
+# Allowed, and why:
+#   'self'                      the site's own scripts, styles, fonts, images and /api/contact, plus
+#                               Cloudflare's /cdn-cgi/ email-decode script and analytics endpoint
+#   'unsafe-inline' (script)    the analytics consent script in BaseLayout, the cookie bar, the small
+#                               scripts Astro inlines, Cloudflare email obfuscation
+#   'unsafe-inline' (style)     the small stylesheets Astro inlines, the pricing region styles
+#   data: (font)                a few small font files the build writes into the stylesheet itself
+#   challenges.cloudflare.com   the anti-spam widget on the form (script and frame)
+#   googletagmanager.com, google-analytics.com, analytics.google.com   Google Analytics 4
+#   static.cloudflareinsights.com, cloudflareinsights.com              Cloudflare Web Analytics
+# Before changing the header name to Content-Security-Policy (enforced): open the home page,
+# /contact/ (wait for the anti-spam widget), a course page and a blog post with the browser console
+# open, once from a cookie-bar country and once from Pakistan, and confirm there are no
+# "Report Only" messages. A new outside script or host must be added here first.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
   Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: camera=(), display-capture=(), geolocation=(), microphone=(), payment=(), usb=()
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://*.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'

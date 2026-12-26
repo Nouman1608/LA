@@ -3,6 +3,7 @@ title: "IGCSE Chemistry (0620) vs O Level Chemistry (5070): Which Should Your Ch
 seoTitle: "IGCSE Chemistry 0620 vs O Level 5070: Which to Choose?"
 description: "Cambridge IGCSE Chemistry 0620 vs O Level Chemistry 5070: papers, tiers, practical routes and which suits your child. A clear answer for Pakistani parents."
 pubDate: 2026-07-20
+updatedDate: 2026-12-26
 draft: false
 ---
 
@@ -37,7 +38,7 @@ Where the choice genuinely exists: a student aiming at A Level sciences should b
 Our chemistry classes are board- and syllabus-specific, taught live in small groups with weekly marked homework:
 
 - [O Level Chemistry — Cambridge 5070](/o-levels/cambridge/chemistry/)
-- [IGCSE Chemistry — Cambridge 0620](/igcse/cambridge/chemistry/), plus [Edexcel 4CH1](/igcse/edexcel/chemistry/) and the UK GCSE alternative, [AQA GCSE Chemistry 8462](/igcse/aqa/chemistry/)
+- [IGCSE Chemistry — Cambridge 0620](/igcse/cambridge/chemistry/), plus [Edexcel 4CH1](/igcse/edexcel/chemistry/) and the UK GCSE alternative, [AQA GCSE Chemistry 8462](/igcse/aqa/chemistry/). Check that your centre can enter 8462: [AQA restricts international centres](https://filestore.aqa.org.uk/subjects/AQA-ENTRY-RESTRICTIONS-OXFORDAQA.PDF) where OxfordAQA International GCSE Chemistry (9202) is available
 
 Group classes are ₨ 19,000 per month at both levels — details on the [chemistry tuition overview](/subjects/chemistry/) and [pricing page](/pricing/).
 

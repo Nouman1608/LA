@@ -30,3 +30,26 @@ export function withPriceAndTrial(description: string, priceFrom: string): strin
   }
   return text;
 }
+
+/**
+ * The title search results show. Search engines display about 60 characters, and they add the site
+ * name themselves, so a long title gives up the " | Learners Academy" ending first, then a few
+ * words that carry no meaning. It never gives up a subject, level, board, code or place: those are
+ * what families search for, and a title a little over 60 is only cut short on screen.
+ * scripts/check-built-titles.mjs checks every built page after the build.
+ */
+export const TITLE_MAX = 60;
+export function searchTitle(title: string, brand: string): string {
+  const steps: Array<(t: string) => string> = [
+    (t) => (t.endsWith(` | ${brand}`) ? t.slice(0, -(brand.length + 3)) : t),
+    (t) => t.replace(' Online Tuition in Pakistan', ' Online Tuition Pakistan'),
+    (t) => t.replace(' — A Level, IGCSE & O Level', ' — IGCSE, O & A Level'),
+    (t) => t.replace(/ and /g, ' & '),
+  ];
+  let out = title.trim();
+  for (const step of steps) {
+    if (out.length <= TITLE_MAX) break;
+    out = step(out);
+  }
+  return out;
+}

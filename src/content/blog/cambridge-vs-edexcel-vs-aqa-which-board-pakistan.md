@@ -2,6 +2,7 @@
 title: "Cambridge vs Edexcel vs AQA: Which Board in Pakistan?"
 description: "Cambridge, Edexcel or AQA? How Pakistani students and parents can choose an exam board for IGCSE, O Level and A Level, and what to check first."
 pubDate: 2026-12-10
+updatedDate: 2026-12-26
 draft: false
 ---
 
@@ -20,8 +21,8 @@ That means the first question is not "which board is best" but "which board is a
 The naming can be confusing, so here is a plain summary of the qualifications our students take.
 
 - **Cambridge:** IGCSE, O Level, AS Level and A Level
-- **Pearson Edexcel:** International GCSE (often called IGCSE), plus International Advanced Level (IAL) and A Level
-- **AQA / OxfordAQA:** AQA is offered to international candidates through OxfordAQA (the British Council lists its IGCSE entries for private candidates); check which qualifications are open for your subject
+- **Pearson Edexcel:** International GCSE (often called IGCSE) and International Advanced Level (IAL). Pearson's UK GCSE and GCE A Level are separate specifications
+- **OxfordAQA:** International GCSE and International AS and A-level. The British Council lists private-candidate deadlines for OxfordAQA "IGCSE and IAL". AQA's UK GCSEs and A-levels are different specifications with different codes, and they are not what a private candidate in Pakistan sits through the British Council
 
 On our site, you will find subject pages for each board arranged by level, such as the [Cambridge A Level Chemistry page](/a-levels/cambridge/chemistry/), the [Edexcel IGCSE Physics page](/igcse/edexcel/physics/), and similar pages for AQA. Each page is built from the official specification, with the syllabus code, topics and assessment structure for that board.
 
@@ -33,7 +34,7 @@ Even for the same subject name, boards decide what to include and how deeply. Tw
 
 ### 2. Paper structure and marks
 
-Boards organise assessment differently. Some use numbered papers with fixed durations and mark totals; others use units. For example, our Edexcel practical-related units are written exams, labelled "Practical Skills (written exam)" on our pages, which is the wording used in the specification. Always read the assessment section of your specification so you know how many papers there are, how long each lasts and what each tests.
+Boards organise assessment differently. Some use numbered papers with fixed durations and mark totals; others use units. Cambridge A Levels can be taken staged (AS first, then the A Level papers) or in one series. Edexcel International A Levels are examined unit by unit. OxfordAQA describes its International AS and A-levels as modular, and a unit can be re-sat any number of times, with the best result counting. For example, our Edexcel practical-related units are written exams, labelled "Practical Skills (written exam)" on our pages, which is the wording used in the specification. Always read the assessment section of your specification so you know how many papers there are, how long each lasts and what each tests.
 
 ### 3. Question style
 

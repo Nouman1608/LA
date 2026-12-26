@@ -7,13 +7,13 @@ import CtaBand from '../components/sections/CtaBand.astro';
 import JsonLd from '../components/seo/JsonLd.astro';
 import { breadcrumbList } from '../components/seo/schemas';
 import { site, whatsappLink } from '../data/site';
-import { teachers, teacherGroups, combinedYears } from '../data/teachers';
+import { teachers, teacherGroups, combinedYearsLabel, experienceRange, yearsTeachingLabel } from '../data/teachers';
 
 const canonical = '/teachers/';
 const url = new URL(canonical, site.domain).href;
 
 const title = `Our Teachers — Meet the Faculty | ${site.name}`;
-const yearsLabel = `${Math.floor(combinedYears / 10) * 10}+`;
+const yearsLabel = combinedYearsLabel;
 // Same rounded figure as the page body (yearsLabel), so the snippet never shows a different number.
 const description = `Meet the ${teachers.length} teachers behind Learners Academy: ${yearsLabel} years of combined teaching experience from Aitchison, LGS, Beaconhouse, LACAS and more, teaching live online.`;
 
@@ -61,7 +61,7 @@ const faqs = [
   },
   {
     q: 'How experienced are the teachers at Learners Academy?',
-    a: `The ${teachers.length} teachers on this page have ${yearsLabel} years of combined classroom experience, ranging from 3 years to 50 years. Most came to us from established Lahore schools including Aitchison College, LGS, Beaconhouse, LACAS, The City School, BISC, Froebel's, SICAS, Roots and Garrison.`,
+    a: `The ${teachers.length} teachers on this page have ${yearsLabel} years of combined classroom experience, ranging from ${experienceRange.min} years to ${experienceRange.max} years. Most came to us from established Lahore schools including Aitchison College, LGS, Beaconhouse, LACAS, The City School, BISC, Froebel's, SICAS, Roots and Garrison.`,
   },
   {
     q: 'Do the same teachers teach Cambridge, Edexcel and AQA?',
@@ -100,7 +100,7 @@ const faqs = [
         <span class="stat__l">years of combined experience</span>
       </div>
       <div class="stat">
-        <span class="stat__n">{new Date().getFullYear() - site.founded}</span>
+        <span class="stat__n">{yearsTeachingLabel()}</span>
         <span class="stat__l">years teaching online, since {site.founded}</span>
       </div>
     </div>

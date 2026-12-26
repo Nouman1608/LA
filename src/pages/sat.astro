@@ -2,10 +2,27 @@
 import HomeLayout from '../layouts/HomeLayout.astro';
 import PageHeader from '../components/sections/PageHeader.astro';
 import TrialContact from '../components/sections/TrialContact.astro';
+
+import { pkFees } from '../data/pricing';
+
+// The fee comes from the price file, written the way this page has always written it
+const fee = `Rs ${pkFees.sat.toLocaleString('en-US')}`;
+
+// College Board, "SAT Dates and Deadlines" and "SAT structure" pages
+const checkedOn = '26 December 2026';
+const datesUrl = 'https://satsuite.collegeboard.org/sat/dates-deadlines';
+const structureUrl = 'https://satsuite.collegeboard.org/sat/whats-on-the-test/structure';
+// Only the dates still ahead when the site is built (Pakistan time) are listed
+const pkToday = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Karachi' }).format(new Date());
+const testDates = [
+  { day: '2027-03-06', test: '6 March 2027', register: '19 February 2027' },
+  { day: '2027-05-01', test: '1 May 2027', register: '16 April 2027' },
+  { day: '2027-06-05', test: '5 June 2027', register: '21 May 2027' },
+].filter((d) => d.day >= pkToday);
 ---
 <HomeLayout
   title="Digital SAT Preparation Online | Learners Academy"
-  description="Online digital SAT classes, Rs 5,000 per one-hour class. Book a free trial for Reading and Writing or Math. Share your test date and the questions you want to practise."
+  description={`Online digital SAT classes, ${fee} per one-hour class. Book a free trial for Reading and Writing or Math. Share your test date and the questions you want to practise.`}
   canonical="/sat/"
   topBar={false}
 >
@@ -13,7 +30,81 @@ import TrialContact from '../components/sections/TrialContact.astro';
     eyebrow="Online test preparation"
     crumb="SAT"
     title="Digital SAT preparation"
-    sub="Choose Reading and Writing, Math or both. Classes are one hour each, at Rs 5,000 per class. Bring a practice question to your free trial and work through it with a teacher."
+    sub={`Learners Academy teaches online preparation for the digital SAT, the College Board university admission test, for students who want to raise their Reading and Writing score, their Math score or both. Classes are one hour each at ${fee} per class, and you start with a free trial class: send the form on this page and bring a practice question to work through with a teacher.`}
   />
+  <section class="satfacts">
+    <div class="container container--narrow">
+      <h2 class="satfacts__h2">The digital SAT at a glance</h2>
+      <ul class="satfacts__list">
+        <li><strong>Reading and Writing:</strong> 54 questions in 64 minutes, as two 32-minute modules.</li>
+        <li><strong>Math:</strong> 44 questions in 70 minutes, as two 35-minute modules.</li>
+        <li><strong>In total:</strong> 98 questions in 2 hours 14 minutes, with a 10-minute break between the two sections.</li>
+        <li><strong>Two modules per section:</strong> the second module is more or less difficult depending on how you did in the first.</li>
+      </ul>
+      {
+        testDates.length > 0 && (
+          <>
+            <h2 class="satfacts__h2">SAT test dates in 2027</h2>
+            <p class="satfacts__text">
+              College Board says these dates apply to all students, in the U.S. and internationally:
+            </p>
+            <ul class="satfacts__list">
+              {testDates.map((d) => (
+                <li><strong>{d.test}:</strong> register by {d.register}.</li>
+              ))}
+            </ul>
+          </>
+        )
+      }
+      <p class="satfacts__note">
+        Checked on {checkedOn} against College Board&rsquo;s
+        <a href={structureUrl} rel="nofollow noopener" target="_blank">SAT structure</a> and
+        <a href={datesUrl} rel="nofollow noopener" target="_blank">dates and deadlines</a> pages.
+        Dates can change, so confirm there before you register.
+      </p>
+    </div>
+  </section>
   <TrialContact source="sat" />
 </HomeLayout>
+
+<style>
+  .satfacts {
+    background: var(--c-bg);
+    padding-block: var(--section-y);
+  }
+  .satfacts__h2 {
+    margin: 0 0 16px;
+    font-size: clamp(22px, 2.4vw, 28px);
+    color: var(--c-primary-ink);
+  }
+  .satfacts__list + .satfacts__h2 {
+    margin-top: 36px;
+  }
+  .satfacts__list {
+    margin: 0;
+    padding-left: 22px;
+    max-width: 70ch;
+    line-height: 1.7;
+    color: var(--c-text);
+  }
+  .satfacts__list li {
+    margin-bottom: 6px;
+  }
+  .satfacts__text {
+    margin: 0 0 10px;
+    max-width: 70ch;
+    line-height: 1.7;
+    color: var(--c-text);
+  }
+  .satfacts__note {
+    margin: 20px 0 0;
+    max-width: 70ch;
+    line-height: 1.7;
+    color: var(--c-muted);
+    font-size: var(--fs-15);
+  }
+  .satfacts__note a {
+    color: var(--c-primary);
+    text-decoration: underline;
+  }
+</style>

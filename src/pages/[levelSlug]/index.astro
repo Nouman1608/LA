@@ -70,7 +70,12 @@ const boardLabel = (name: string) => {
 };
 const boardNames = new Intl.ListFormat('en-GB').format(boards.map((b) => boardLabel(b.boardName)));
 const seoTitle = `${levelName} Online Tuition Pakistan — ${boardNames} | ${site.name}`;
-const seoDescription = `Live online ${levelName} classes for ${boardNames}: ${items.length} board-specific courses, group classes from ₨ ${priceFrom}/month. Free trial class.`;
+// Courses that lead to a different qualification from the hub's own name: the UK GCSEs on the
+// IGCSE hub. They are counted apart, so that no line calls a GCSE an IGCSE.
+const otherQualCount = items.filter((i) => i.level !== levelName).length;
+const otherQual = otherQualCount ? `UK ${items.find((i) => i.level !== levelName)?.level}` : '';
+const hubQuals = otherQualCount ? `${levelName} and ${otherQual}` : levelName;
+const seoDescription = `Live online ${hubQuals} classes for ${boardNames}: ${items.length} board-specific courses, group classes from ₨ ${priceFrom}/month. Free trial class.`;
 
 const breadcrumbJsonLd = {
   '@context': 'https://schema.org',
@@ -84,7 +89,7 @@ const breadcrumbJsonLd = {
 const itemListJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
-  name: `${levelName} online courses`,
+  name: `${hubQuals} online courses`,
   description: seoDescription,
   url,
   hasPart: boards.map((b) => ({
@@ -111,12 +116,13 @@ const itemListJsonLd = {
           <span class="crumb__current">{levelName}</span>
         </nav>
 
-        <p class="lhero__eyebrow">{boards.length} exam {boards.length === 1 ? 'board' : 'boards'} · {items.length} courses</p>
+        <p class="lhero__eyebrow">{boards.length} exam {boards.length === 1 ? 'board' : 'boards'} · {otherQualCount ? `${items.length - otherQualCount} ${levelName} courses · ${otherQualCount} ${otherQual} courses` : `${items.length} courses`}</p>
         <h1 class="lhero__title">{levelName} online tuition in Pakistan.</h1>
         <p class="lhero__sub">
           Live, examiner-aware {levelName} classes taught from Lahore to students at home and
           overseas since {site.founded}. Choose your exam board below to see the exact syllabus,
           papers and topics we cover.
+          {otherQualCount > 0 && ` Of the courses below, ${otherQualCount} lead to a ${otherQual}, which is a different qualification from the ${levelName}. Each course page says which one it teaches.`}
         </p>
         <div class="lhero__cta">
           <Button href="/contact/" variant="white" size="lg">Book a free trial class</Button>

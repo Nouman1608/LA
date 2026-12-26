@@ -20,7 +20,7 @@ import imgWords from '../assets/junior-campus/science-pair.jpg';
 import imgScience from '../assets/junior-campus/science-experiment.jpg';
 
 const url = `${site.domain}/junior-campus/`;
-const title = `Tuition for Grade 2 to 8 in Bahria Town, Lahore — Junior Campus | ${site.name}`;
+const title = `Grade 2 to 8 Tuition in Bahria Town, Lahore — Junior Campus | ${site.name}`;
 const description =
   'After-school tuition for Grade 2 to 8 at our Junior Campus, Umer Block, Bahria Town Lahore. Maths, English, Science & Urdu in small groups. ₨15,000 per subject, 20% off 2+ subjects. 2–9 PM.';
 
@@ -394,11 +394,11 @@ const waMsg = 'Hi! I would like to ask about admission at the Junior Campus (Gra
   }
   .guide__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
     gap: 16px;
   }
   .guide__grid--2 {
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   }
   .gcard {
     background: var(--c-card);

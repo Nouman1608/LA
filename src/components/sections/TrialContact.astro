@@ -6,8 +6,14 @@ import { site, whatsappLink } from '../../data/site';
 
 interface Props {
   source?: string;
+  /** The heading and line beside the form, for a page with its own offer wording */
+  heading?: string;
+  copy?: string;
+  /** Fill in the form's class and subjects boxes on a page about one level or course */
+  level?: string;
+  course?: string;
 }
-const { source = 'homepage' } = Astro.props;
+const { source = 'homepage', heading, copy, level, course } = Astro.props;
 const booking = source === 'contact-page';
 ---
 <Section id="trial" tone="primary">
@@ -24,11 +30,11 @@ const booking = source === 'contact-page';
       ) : (
         <>
           <p class="eyebrow eyebrow--on-primary">Free trial</p>
-          <h2 class="section-title">Request a free trial class.</h2>
+          <h2 class="section-title">{heading ?? 'Request a free trial class.'}</h2>
           <p class="trial__copy">
-            {source === 'sat'
+            {copy ?? (source === 'sat'
               ? 'Enter your current class and the SAT sections you want to practise. Include your test date if you have one.'
-              : 'Enter your class and the subjects you want to try. We’ll contact you to arrange your free trial class.'}
+              : 'Enter your class and the subjects you want to try. We’ll contact you to arrange your free trial class.')}
           </p>
         </>
       )}
@@ -48,7 +54,7 @@ const booking = source === 'contact-page';
       </div>
     </div>
 
-    <ContactForm source={source} />
+    <ContactForm source={source} level={level} course={course} />
   </div>
 </Section>
 
@@ -91,6 +97,8 @@ const booking = source === 'contact-page';
     display: flex;
     align-items: center;
     gap: 12px;
+    /* the email address may break on a 320px screen instead of widening the page */
+    overflow-wrap: anywhere;
   }
   .trial__link:hover {
     color: var(--c-accent);
@@ -131,8 +139,22 @@ const booking = source === 'contact-page';
       gap: 4px;
     }
     .trial {
-      grid-template-columns: 1fr;
+      /* minmax(0, ...) lets the column shrink below the 300px anti-spam widget in the form */
+      grid-template-columns: minmax(0, 1fr);
       gap: 36px;
+    }
+  }
+  /* Small phones and 400% zoom (WCAG 1.4.10): the anti-spam widget is 300px wide and cannot
+     shrink. Under 420px the form card widens into the gutter and gives up side padding, and the
+     widget is centred, so the page never scrolls sideways. 50vw - 150px is the room beside it. */
+  @media (max-width: 420px) {
+    .trial:not(.trial--booking) :global(.formwrap) {
+      margin-inline: calc(clamp(10px, 50vw - 150px, var(--gutter)) - var(--gutter));
+      padding-inline: clamp(10px, calc(50vw - 150px), 32px);
+    }
+    .trial:not(.trial--booking) :global(.cf-turnstile) {
+      align-self: center;
+      width: 300px;
     }
   }
 </style>

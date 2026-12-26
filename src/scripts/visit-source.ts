@@ -3,7 +3,8 @@
  * campaign or website brought them. Runs on every page.
  *
  * Kept in this tab only (sessionStorage), whatever the cookie choice, and sent only with an
- * enquiry. The privacy page says so. It holds addresses and campaign tags, nothing personal.
+ * enquiry. The privacy page says so. It holds addresses, campaign tags and the heading of the last
+ * page read, nothing personal.
  */
 export interface Touch {
   /** Path of the page they arrived on. */
@@ -51,4 +52,35 @@ export function recordVisit(): Visit | null {
   }
 }
 
-if (typeof window !== 'undefined') recordVisit();
+/**
+ * The page a visitor was reading before they reached a form, so a request sent from the contact
+ * page still says "Cadet College Test Preparation (/cadet-colleges-test/)". The contact page
+ * itself is never remembered. `remember` is what to keep for the next page; `forForm` is what a
+ * form on this page should send.
+ */
+export function nextReading(stored: string, path: string, heading: string): { remember: string; forForm: string } {
+  if (/^\/contact\/?$/.test(path)) return { remember: stored, forForm: stored };
+  const title = heading.replace(/\s+/g, ' ').trim().slice(0, 150);
+  const here = (title ? `${title} (${path})` : path).slice(0, 200);
+  return { remember: here, forForm: here };
+}
+
+/** Records this page and returns what a form here should send. '' where the browser blocks storage. */
+export function recordReading(): string {
+  try {
+    const { remember, forForm } = nextReading(
+      sessionStorage.getItem('la_reading') ?? '',
+      window.location.pathname,
+      document.querySelector('h1')?.textContent ?? '',
+    );
+    sessionStorage.setItem('la_reading', remember);
+    return forForm;
+  } catch {
+    return '';
+  }
+}
+
+if (typeof window !== 'undefined') {
+  recordVisit();
+  recordReading();
+}
