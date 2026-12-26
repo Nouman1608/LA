@@ -31,7 +31,7 @@ export const levelCopy: Record<string, LevelCopy> = {
       { label: 'All subjects', href: '/subjects/' },
     ],
     faqs: [
-      { q: 'Which exam boards do you teach for A Level?', a: 'Cambridge International (CAIE), Pearson Edexcel, AQA and OxfordAQA. Our AQA courses follow AQA’s UK A Level specifications, and OxfordAQA is a separate board with its own codes and papers, so tell us the code on your statement of entry. We match you with a teacher who specialises in your board and subjects.' },
+      { q: 'Which exam boards do you teach for A Level?', a: 'Cambridge International (CAIE), Pearson Edexcel, AQA and OxfordAQA. Our AQA courses follow AQA’s UK A Level specifications, and OxfordAQA is a separate board with its own codes and papers. We teach OxfordAQA classes too, so tell us the code on your statement of entry. We match you with a teacher who specialises in your board and subjects.' },
       { q: 'Are classes one-to-one or in groups?', a: 'Both options are available. One-to-one gives fully personalised pace; small groups are more affordable and still highly interactive.' },
       { q: 'Can overseas Pakistani students join?', a: 'Yes. Classes are fully online and we schedule around your timezone, so students in the Gulf, UK and beyond learn alongside our Lahore-based students.' },
       { q: 'How do I start?', a: 'Book a free trial class. You meet the teacher, see how a session runs, and only continue if it’s the right fit.' },
@@ -59,7 +59,7 @@ export const levelCopy: Record<string, LevelCopy> = {
     faqs: [
       { q: 'What’s the difference between IGCSE and O Level here?', a: 'Both are covered. Cambridge offers O Level and IGCSE variants of many subjects, and Edexcel offers International GCSE; we teach to whichever your school or exam centre enters you for.' },
       { q: 'Which boards do you support?', a: 'Cambridge (CAIE), Pearson Edexcel and AQA. AQA has no IGCSE: our AQA courses follow its UK GCSE. Share your board, subjects and syllabus codes and we assign a specialist teacher.' },
-      { q: 'My school says "AQA". Is that AQA or OxfordAQA?', a: 'Check the code on the statement of entry. AQA’s UK GCSE codes begin 8 (Chemistry is 8462), and those are what our AQA courses teach. OxfordAQA is a separate board for schools outside the UK: its International GCSE codes begin 92 (Chemistry is 9202) and it sets its own papers. AQA accepts private candidates only in the UK, and it may restrict schools outside the UK to the OxfordAQA qualification. Tell us the code before you book.' },
+      { q: 'My school says "AQA". Is that AQA or OxfordAQA?', a: 'Check the code on the statement of entry. AQA’s UK GCSE codes begin 8 (Chemistry is 8462), and those are what our AQA courses teach. OxfordAQA is a separate board for schools outside the UK: its International GCSE codes begin 92 (Chemistry is 9202) and it sets its own papers. AQA accepts private candidates only in the UK, and it may restrict schools outside the UK to the OxfordAQA qualification. We teach OxfordAQA classes too, so tell us the code when you book.' },
       { q: 'Do you teach single subjects?', a: 'Yes. Many students join for one or two tricky subjects; others take a full combination. You choose, and pricing scales with the number of subjects.' },
       { q: 'How do we begin?', a: 'Book a free trial class to meet the teacher and see the virtual classroom before committing.' },
     ],

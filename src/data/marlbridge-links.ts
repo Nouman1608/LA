@@ -1,6 +1,6 @@
 /**
  * Links from Learners Academy subject pages to the matching free syllabus page
- * on marlbridge.com (Learners Academy's international sister site).
+ * on marlbridge.com (the flagship subsidiary of Learners Academy, its parent holding company; owner, 26 December 2026).
  *
  * Key: this site's page path without slashes ("igcse/cambridge/physics",
  * "subjects/chemistry"). Value: the Marlbridge path. Only pages that exist and

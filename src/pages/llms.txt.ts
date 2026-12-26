@@ -41,7 +41,7 @@ ${site.campuses.map((c) => `- ${c.name}: ${c.address}`).join('\n')}
 - [Contact](${u('/contact/')}): book a free trial class
 
 ## Related
-- [Marlbridge](https://marlbridge.com/): our sister site with free syllabus guides, revision notes and 10-minute diagnostics
+- [Marlbridge](https://marlbridge.com/): the flagship subsidiary of Learners Academy, its parent holding company. Has free syllabus guides, revision notes and 10-minute diagnostics
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

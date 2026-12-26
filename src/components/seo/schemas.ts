@@ -2,6 +2,7 @@
  * JSON-LD builders. Each returns a plain object rendered by <JsonLd />.
  * Ported from the JSON-LD authored in the Claude Design prototypes.
  */
+import { MARLBRIDGE_ORIGIN } from '../../data/marlbridge-links';
 import { site, juniorCampusAddress } from '../../data/site';
 
 export function educationalOrganization(opts?: {
@@ -54,6 +55,8 @@ export function educationalOrganization(opts?: {
       latitude: site.geo.lat,
       longitude: site.geo.lng,
     },
+    // Marlbridge is the flagship subsidiary; Learners Academy is the parent holding company (owner, 26 December 2026)
+    subOrganization: { '@type': 'EducationalOrganization', name: 'Marlbridge', url: `${MARLBRIDGE_ORIGIN}/` },
     sameAs: [site.social.facebook, site.social.instagram, site.googleReviews.mapsUrl],
   };
 

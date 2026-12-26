@@ -51,6 +51,6 @@ AQA 7405 is the UK A-level. A student sitting in Pakistan or the Gulf through an
 
 Or start from our [chemistry tuition overview](/subjects/chemistry/) to compare levels and boards.
 
-**Before you book, try a quick check:** the [free Cambridge A Level Chemistry 9701 diagnostic](https://marlbridge.com/practice/9701/) on our sister site Marlbridge shows which AS or A Level topics need work.
+**Before you book, try a quick check:** the [free Cambridge A Level Chemistry 9701 diagnostic](https://marlbridge.com/practice/9701/) on our subsidiary Marlbridge shows which AS or A Level topics need work.
 
 **[Book a free trial class](/contact/)** — your child sits a real lesson with the actual teacher before you commit to anything.
