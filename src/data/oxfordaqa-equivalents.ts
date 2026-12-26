@@ -45,3 +45,7 @@ export const oxfordAqaSameSubject: Record<string, string> = {
   // First teaching September 2026, first A-level exams May/June 2028.
   '7192': '9690',
 };
+
+// The OxfordAQA specifications above that are not among the courses we teach. We teach the same
+// subjects as with Edexcel, where OxfordAQA offers them, and Computer Science (owner, 26 December 2026).
+export const oxfordAqaNotTaught = new Set(['9225', '9670', '9292', '9690', '9218', '9685']);

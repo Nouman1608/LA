@@ -26,9 +26,9 @@ import { edexcelQualification, qualifier } from '../data/qualification';
  * qualification", lists UK and International qualifications separately ("A
  * Level", "GCSE", "International Advanced Level", "International GCSE": read
  * on 26 December 2026), so the instructions name the right one for the UK
- * courses, which come from the course files. OxfordAQA's one syllabus
- * (9645) is distributed to registered centres rather than published openly,
- * so it gets an honest note instead of a fake "past papers" link.
+ * courses, which come from the course files. OxfordAQA's papers
+ * are distributed to registered centres rather than published openly,
+ * so they get an honest note instead of a fake "past papers" link.
  */
 
 const LEVEL_ORDER: Record<string, number> = { 'o-levels': 0, igcse: 1, 'a-levels': 2 };
@@ -128,7 +128,7 @@ const byBoard = {
   edexcel: allEntries.filter((e) => e.data.board === 'edexcel'),
   aqa: allEntries.filter((e) => e.data.board === 'aqa'),
 };
-const oxfordaqa = allEntries.find((e) => e.data.board === 'oxfordaqa');
+const oxfordaqa = allEntries.some((e) => e.data.board === 'oxfordaqa');
 
 // Pearson's UK courses among ours, as "Urdu (1UR0)", for the instructions over the Edexcel table
 const edexcelCourses = (qualification: string) =>
@@ -347,10 +347,10 @@ const faqs = [
         <div class="container container--narrow">
           <h2 class="board__h2">OxfordAQA</h2>
           <p class="board__blurb">
-            We also teach OxfordAQA's International A Level {oxfordaqa.data.subjectName} ({oxfordaqa.data.syllabusCode}) — a distinct awarding body run in partnership with AQA.
+            We also teach OxfordAQA's International GCSEs and International A Levels. OxfordAQA is a separate board from AQA, with its own codes and papers.
             Its past papers are distributed to registered exam centres rather than published openly, so
-            there's no public link to give you here. <a href={oxfordaqa.data.seo.canonical}>See the class page</a>{' '}
-            or message us on WhatsApp and we'll help source the right practice material, or check{' '}
+            there's no public link to give you here. See our <a href="/igcse/oxfordaqa/">International GCSE</a> and{' '}
+            <a href="/a-levels/oxfordaqa/">International A Level</a> classes, message us on WhatsApp and we'll help source the right practice material, or check{' '}
             <a href={OXFORDAQA_SITE} target="_blank" rel="noopener noreferrer">OxfordAQA's own site ↗</a>.
           </p>
         </div>

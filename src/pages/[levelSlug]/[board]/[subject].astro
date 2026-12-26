@@ -14,7 +14,7 @@ import { site, whatsappLink } from '../../../data/site';
 import { levelCrumbName } from '../../../data/levels';
 import { edexcelQualification } from '../../../data/qualification';
 import { teachersForSubject } from '../../../data/teachers';
-import { AQA_PRIVATE_CANDIDATES_URL, AQA_RESTRICTIONS_URL, oxfordAqaEquivalent, oxfordAqaSameSubject } from '../../../data/oxfordaqa-equivalents';
+import { AQA_PRIVATE_CANDIDATES_URL, AQA_RESTRICTIONS_URL, oxfordAqaEquivalent, oxfordAqaNotTaught, oxfordAqaSameSubject } from '../../../data/oxfordaqa-equivalents';
 
 export async function getStaticPaths() {
   const pages = await getCollection('subjectBoards', ({ data }) => !data.draft);
@@ -43,6 +43,7 @@ const subjectHub = data.subjectHub ?? data.subject;
 const oxfordAqaCode = data.board === 'aqa' ? oxfordAqaEquivalent[data.syllabusCode] : undefined;
 // An OxfordAQA specification in the same subject that AQA's restriction notice does not list
 const oxfordAqaOther = data.board === 'aqa' ? oxfordAqaSameSubject[data.syllabusCode] : undefined;
+const oxfordAqaTaught = Boolean(oxfordAqaCode ?? oxfordAqaOther) && !oxfordAqaNotTaught.has(oxfordAqaCode ?? oxfordAqaOther ?? '');
 const campusSubject = ['igcse', 'a-levels'].includes(data.levelSlug)
   && ['chemistry', 'physics', 'mathematics', 'computer-science', 'english-language'].includes(subjectHub);
 const url = new URL(canonical, site.domain).href;
@@ -78,7 +79,7 @@ const defaultFaqs = [
   {
     q: `Which syllabus code does this ${data.boardName} ${data.level} ${data.subjectName} class follow?`,
     a: data.board === 'aqa'
-      ? `AQA's UK ${data.level} specification, code ${data.syllabusCode}, taught directly from the specification document. AQA accepts private candidates only in the UK, and a school outside the UK can enter students only if it is an AQA-approved centre.${oxfordAqaCode ?? oxfordAqaOther ? ` OxfordAQA ${oxfordAqaCode ?? oxfordAqaOther} is a separate specification with its own papers.` : ''} Check the code on your statement of entry.${oxfordAqaCode ?? oxfordAqaOther ? ' We teach OxfordAQA classes too, so tell us which one it is when you book.' : ''}`
+      ? `AQA's UK ${data.level} specification, code ${data.syllabusCode}, taught directly from the specification document. AQA accepts private candidates only in the UK, and a school outside the UK can enter students only if it is an AQA-approved centre.${oxfordAqaCode ?? oxfordAqaOther ? ` OxfordAQA ${oxfordAqaCode ?? oxfordAqaOther} is a separate specification with its own papers.` : ''} Check the code on your statement of entry.${oxfordAqaTaught ? ' We teach the OxfordAQA course too, so tell us which one it is when you book.' : ''}`
       : `We teach the official ${data.boardName} specification, syllabus code ${data.syllabusCode}, working directly from the specification document — the same content your child follows at school.`,
   },
   {
@@ -286,7 +287,7 @@ const seoTitle =
                 <>{' '}OxfordAQA, a separate board, has its own specification, {oxfordAqaOther}.</>
               )}
               {' '}Check the code on your statement of entry.
-              {(oxfordAqaCode || oxfordAqaOther) && ' We teach OxfordAQA classes too.'}
+              {oxfordAqaTaught && ' We teach the OxfordAQA course too.'}
             </p>
           )}
           {guides.map((post) => (
