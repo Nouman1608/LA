@@ -12,6 +12,7 @@ import Faq from '../../../components/sections/Faq.astro';
 import { marlbridgeUrlFor } from '../../../data/marlbridge-links';
 import { site, whatsappLink } from '../../../data/site';
 import { levelCrumbName } from '../../../data/levels';
+import { edexcelQualification } from '../../../data/qualification';
 import { teachersForSubject } from '../../../data/teachers';
 import { AQA_PRIVATE_CANDIDATES_URL, AQA_RESTRICTIONS_URL, oxfordAqaEquivalent, oxfordAqaSameSubject } from '../../../data/oxfordaqa-equivalents';
 
@@ -71,6 +72,8 @@ const courseJsonLd = course({
   ].filter((o) => o.price > 0),
 });
 
+// A Pearson Edexcel International A Level (not the UK A Levels 9MA0 and 9UR0 on the same hub)
+const edexcelIal = data.board === 'edexcel' && edexcelQualification(data) === 'International A Level';
 const defaultFaqs = [
   {
     q: `Which syllabus code does this ${data.boardName} ${data.level} ${data.subjectName} class follow?`,
@@ -88,7 +91,7 @@ const defaultFaqs = [
   },
   {
     q: `Can students outside Pakistan join ${data.subjectName} classes?`,
-    a: 'Yes — we teach students in the UAE, Saudi Arabia, the UK and beyond. Gulf time zones are one to two hours behind Pakistan, so after-school slots line up naturally. Classes can be joined from anywhere, but exam entries cannot: before you enrol, check with your school or exam centre that this course can be sat in the country where your child will take the exam.',
+    a: `Yes — we teach students in the UAE, Saudi Arabia, the UK and beyond. Gulf time zones are one to two hours behind Pakistan, so after-school slots line up naturally. Classes can be joined from anywhere, but exam entries cannot: before you enrol, check with your school or exam centre that this course can be sat in the country where your child will take the exam.${edexcelIal ? ' Pearson does not offer Edexcel International A Levels to schools and exam centres in the UK, other than online schools, so Edexcel students at school in the UK take the UK A Level.' : ''}`,
   },
   {
     q: 'How do we start?',
@@ -141,6 +144,12 @@ const sameBoard = allBoards
       affinityRank(a.data.subject) - affinityRank(b.data.subject) ||
       a.data.subjectName.localeCompare(b.data.subjectName),
   );
+// The heading over them names the levels actually in the list, this page's own first. The Edexcel
+// hub under /igcse/ holds International GCSEs and one UK GCSE (Urdu 1UR0): the GCSE page links to
+// IGCSE courses, and an IGCSE page links to IGCSE courses and a GCSE.
+const sameBoardLevels = [...new Set(sameBoard.map((e) => e.data.level))].sort(
+  (a, b) => Number(b === data.level) - Number(a === data.level) || a.localeCompare(b),
+);
 const sameSubject = allBoards
   .filter(
     (e) =>
@@ -349,7 +358,7 @@ const seoTitle =
           <h2 class="related__title">Related classes</h2>
           {sameBoard.length > 0 && (
             <div class="related__group">
-              <h3 class="related__label">More {data.boardName} {data.level} subjects</h3>
+              <h3 class="related__label">More {data.boardName} {sameBoardLevels.join(' and ')} subjects</h3>
               <div class="related__links">
                 {sameBoard.map((e) => (
                   <a

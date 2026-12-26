@@ -8,6 +8,7 @@ import JsonLd from '../components/seo/JsonLd.astro';
 import { breadcrumbList } from '../components/seo/schemas';
 import { site } from '../data/site';
 import { marlbridgeDiagnosticFor, MARLBRIDGE_DIAGNOSTICS_HUB } from '../data/marlbridge-links';
+import { edexcelQualification, qualifier } from '../data/qualification';
 
 /**
  * Past papers hub. We never re-host exam board PDFs — every "Official past
@@ -21,7 +22,11 @@ import { marlbridgeDiagnosticFor, MARLBRIDGE_DIAGNOSTICS_HUB } from '../data/mar
  * mark schemes (the old finder link, ?q=<code>, returned no papers). Check
  * them the same way, by reading the page, not only its status code.
  * Pearson's search is a form, not a URL, so Edexcel
- * rows link to the general tool with instructions. OxfordAQA's one syllabus
+ * rows link to the general tool with instructions. Its first step, "Select a
+ * qualification", lists UK and International qualifications separately ("A
+ * Level", "GCSE", "International Advanced Level", "International GCSE": read
+ * on 26 December 2026), so the instructions name the right one for the UK
+ * courses, which come from the course files. OxfordAQA's one syllabus
  * (9645) is distributed to registered centres rather than published openly,
  * so it gets an honest note instead of a fake "past papers" link.
  */
@@ -125,6 +130,20 @@ const byBoard = {
 };
 const oxfordaqa = allEntries.find((e) => e.data.board === 'oxfordaqa');
 
+// Pearson's UK courses among ours, as "Urdu (1UR0)", for the instructions over the Edexcel table
+const edexcelCourses = (qualification: string) =>
+  byBoard.edexcel
+    .filter((e) => edexcelQualification(e.data) === qualification)
+    .map((e) => `${e.data.subjectName.replace(qualifier(e.data.subjectName), '').trim()} (${e.data.syllabusCode})`);
+const andList = (items: string[]) =>
+  items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}` : items[0];
+const edexcelUkChoices = [
+  { choose: 'GCSE', courses: edexcelCourses('UK GCSE') },
+  { choose: 'A Level', courses: edexcelCourses('UK A Level') },
+]
+  .filter((c) => c.courses.length)
+  .map((c) => `“${c.choose}” for ${andList(c.courses)}`);
+
 /**
  * Codes that need a note beside them, each checked on the board's own page on 26 December 2026.
  * AQA A Level Business: 7132 has its last exams in summer 2027; 7138 (first teaching September
@@ -173,7 +192,10 @@ const boardSections = [
     key: 'edexcel',
     name: 'Pearson Edexcel',
     blurb:
-      'Pearson’s past-paper search is free for students, though only teachers can access papers from the last 12 months. Open the search tool below, choose “International GCSE” or “International Advanced Level” as the qualification family, then enter the subject name shown.',
+      'Pearson’s past-paper search is free for students, though only teachers can access papers from the last 12 months. Open the search tool below, choose “International GCSE” or “International Advanced Level” as the qualification family, then enter the subject name shown.' +
+      (edexcelUkChoices.length
+        ? ` The UK courses are listed separately there: choose ${edexcelUkChoices.join(', and ')}. The International lists have subjects with the same names but different papers.`
+        : ''),
     entries: byBoard.edexcel,
   },
 ];

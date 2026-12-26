@@ -13,6 +13,8 @@ import { boardIntros } from '../../../data/board-intros';
 import { compareSubjects } from '../../../data/subject-order';
 import { site, whatsappLink } from '../../../data/site';
 import { levelCrumbName } from '../../../data/levels';
+import { SNIPPET_MAX } from '../../../data/search-snippet';
+import { EDEXCEL_GROUPS, EDEXCEL_QUALIFICATIONS, edexcelGroup, edexcelQualification } from '../../../data/qualification';
 
 export async function getStaticPaths() {
   const pages = await getCollection('subjectBoards', ({ data }) => !data.draft);
@@ -29,11 +31,16 @@ export async function getStaticPaths() {
     const entries = pages.filter(
       (p) => p.data.levelSlug === levelSlug && p.data.board === board
     );
+    // The hub's level is the one most of its courses carry. /igcse/edexcel/ holds eight
+    // International GCSEs and one UK GCSE, so it is not named after whichever file is read last.
+    const levels = entries.map((e) => e.data.level);
+    const tally = (level: string) => levels.filter((l) => l === level).length;
+    const levelName = [...new Set(levels)].sort((a, b) => tally(b) - tally(a))[0];
 
     return {
       params: { levelSlug, board },
       props: {
-        levelName: sample.data.level,
+        levelName,
         boardName: sample.data.boardName,
         priceFrom: sample.data.priceFrom,
         oneToOne: sample.data.oneToOne,
@@ -42,7 +49,9 @@ export async function getStaticPaths() {
             subject: e.data.subject,
             subjectName: e.data.subjectName,
             syllabusCode: e.data.syllabusCode,
-            topicCount: e.data.topics.length,
+            // Edexcel hubs hold more than one qualification (src/data/qualification.ts)
+            qualification: e.data.board === 'edexcel' ? edexcelQualification(e.data) : '',
+            group: e.data.board === 'edexcel' ? edexcelGroup(e.data) : '',
           }))
           .sort(compareSubjects),
       },
@@ -62,8 +71,29 @@ const canonical = `/${levelSlug}/${board}/`;
 const url = new URL(canonical, site.domain).href;
 const wa = whatsappLink(`Hi! I'd like to ask about ${boardName} ${levelName} classes.`);
 
+// Cards sit under one sub-heading per qualification where a hub holds more than one (the Edexcel
+// hubs: International and UK courses). Every other hub is a single list with no sub-heading.
+const groups = EDEXCEL_GROUPS.map((label) => ({ label, items: subjects.filter((s) => s.group === label) }))
+  .filter((g) => g.items.length);
+const cardGroups = groups.length > 1 ? groups : [{ label: '', items: subjects }];
+// Counts on such a hub are per qualification ("8 International GCSE courses and 1 UK GCSE course"),
+// so a UK GCSE is never counted as an IGCSE.
+const qualCounts = EDEXCEL_QUALIFICATIONS.map((q) => ({ q, n: subjects.filter((s) => s.qualification === q).length }))
+  .filter((c) => c.n);
+const mixed = qualCounts.length > 1;
+const courseCounts = (lead = '') =>
+  qualCounts.map(({ q, n }, i) => `${n} ${i === 0 ? lead : ''}${q} ${n === 1 ? 'course' : 'courses'}`).join(' and ');
+const listName = mixed
+  ? `${boardName} ${qualCounts.map((c) => c.q).join(' and ')} courses`
+  : `${boardName} ${levelName} subjects`;
+
 const seoTitle = `${boardName} ${levelName} Online Tuition Pakistan | ${site.name}`;
-const seoDescription = `Live online ${boardName} ${levelName} classes — ${subjects.length} subjects taught from the official specifications. Group classes from ₨ ${priceFrom}/month, or 1-to-1. Book a free trial class.`;
+const longDescription = mixed
+  ? `Live online ${boardName} classes: ${courseCounts()}. Group classes from ₨ ${priceFrom}/month, or 1-to-1. Book a free trial class.`
+  : `Live online ${boardName} ${levelName} classes — ${subjects.length} ${subjects.length === 1 ? 'subject' : 'subjects'} taught from the official specifications. Group classes from ₨ ${priceFrom}/month, or 1-to-1. Book a free trial class.`;
+// Search engines show about 160 characters: a longer one ends "Free trial class." instead
+const seoDescription =
+  longDescription.length <= SNIPPET_MAX ? longDescription : longDescription.replace('Book a free trial class.', 'Free trial class.');
 
 const breadcrumbJsonLd = {
   '@context': 'https://schema.org',
@@ -78,7 +108,7 @@ const breadcrumbJsonLd = {
 const itemListJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: `${boardName} ${levelName} subjects`,
+  name: listName,
   url,
   numberOfItems: subjects.length,
   itemListElement: subjects.map((s, i) => ({
@@ -108,11 +138,22 @@ const itemListJsonLd = {
 
         <p class="bhero__eyebrow">{levelName} · {boardName}</p>
         <h1 class="bhero__title">{boardName} {levelName} online classes</h1>
-        <p class="bhero__sub">
-          {subjects.length} {boardName} {levelName} {subjects.length === 1 ? 'subject' : 'subjects'},
-          each taught directly from the official specification — the same syllabus codes, papers and
-          mark schemes your child's school follows.
-        </p>
+        {board === 'aqa' ? (
+          <p class="bhero__sub">
+            {subjects.length} {boardName} {levelName} {subjects.length === 1 ? 'subject' : 'subjects'},
+            each taught directly from AQA's UK specification. AQA accepts private candidates only in
+            the UK, and a school outside the UK can enter students only if it is an AQA-approved
+            centre. Check the code on your statement of entry.
+          </p>
+        ) : (
+          <p class="bhero__sub">
+            {mixed
+              ? courseCounts(`${boardName} `)
+              : `${subjects.length} ${boardName} ${levelName} ${subjects.length === 1 ? 'subject' : 'subjects'}`},
+            each taught directly from the official specification — the same syllabus codes, papers and
+            mark schemes your child's school follows.
+          </p>
+        )}
         <div class="bhero__cta">
           <Button href="/contact/" variant="white" size="lg">Book a free trial class</Button>
           <Button href="#subjects" variant="outline" size="lg">Browse subjects</Button>
@@ -131,31 +172,36 @@ const itemListJsonLd = {
             </div>
           )}
 
-          <h2 class="body__h2 body__h2--sub" id="subject-list">{boardName} {levelName} subjects</h2>
+          <h2 class="body__h2 body__h2--sub" id="subject-list">{listName}</h2>
           <p class="body__intro">
             Every course below is a live, small-group or 1-to-1 class. Pick a subject to see its
             syllabus code, paper structure and full topic list.
           </p>
 
-          <div class="cards">
-            {subjects.map((s) => (
-              <a href={`/${levelSlug}/${board}/${s.subject}/`} class="card">
-                <span class="card__top">
-                  <span class="card__name">{s.subjectName}</span>
-                  <span class="card__code">{s.syllabusCode}</span>
-                </span>
-                <span class="card__meta">{s.topicCount} topic areas &rarr;</span>
-              </a>
-            ))}
-          </div>
+          {cardGroups.map((g) => (
+            <>
+              {g.label && <h3 class="cards__group">{g.label}</h3>}
+              <div class="cards">
+                {g.items.map((s) => (
+                  <a href={`/${levelSlug}/${board}/${s.subject}/`} class="card">
+                    <span class="card__top">
+                      <span class="card__name">{s.subjectName}</span>
+                      <span class="card__code">{s.syllabusCode}</span>
+                    </span>
+                    <span class="card__meta">Papers and topic list &rarr;</span>
+                  </a>
+                ))}
+              </div>
+            </>
+          ))}
         </div>
 
         <aside class="glance">
           <h3 class="glance__title">At a glance</h3>
           <dl class="glance__rows">
-            <div class="glance__row"><dt>Level</dt><dd>{levelName}</dd></div>
+            <div class="glance__row"><dt>Level</dt><dd>{mixed ? qualCounts.map((c) => c.q).join(' · ') : levelName}</dd></div>
             <div class="glance__row"><dt>Board</dt><dd>{boardName}</dd></div>
-            <div class="glance__row"><dt>Subjects</dt><dd>{subjects.length}</dd></div>
+            <div class="glance__row"><dt>{mixed ? 'Courses' : 'Subjects'}</dt><dd>{subjects.length}</dd></div>
             <div class="glance__row"><dt>Format</dt><dd>Live online</dd></div>
             <div class="glance__row"><dt>Group classes</dt><dd>&#8360; {priceFrom} / month</dd></div>
             <div class="glance__row glance__row--last"><dt>1-to-1</dt><dd>&#8360; {oneToOne} / class</dd></div>
@@ -225,6 +271,13 @@ const itemListJsonLd = {
   .prose__p { margin: 18px 0 0; line-height: 1.75; color: var(--c-text-soft); }
   .body__intro { margin: 14px 0 26px; font-size: var(--fs-16); color: var(--c-muted); max-width: 56ch; }
 
+  /* Sub-heading over each qualification's cards (Edexcel hubs); same look as the subject hubs' */
+  .cards__group {
+    margin: 28px 0 12px; font-family: var(--font-sans);
+    font-size: var(--fs-13); letter-spacing: .12em; text-transform: uppercase;
+    color: var(--c-muted); font-weight: 700;
+  }
+  .cards__group:first-of-type { margin-top: 0; }
   .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .card {
     display: flex; flex-direction: column; gap: 8px;

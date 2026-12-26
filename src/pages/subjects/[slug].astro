@@ -6,6 +6,7 @@ import Button from '../../components/ui/Button.astro';
 import { marlbridgeUrlFor } from '../../data/marlbridge-links';
 import { site, whatsappLink } from '../../data/site';
 import GuideLinks from '../../components/sections/GuideLinks.astro';
+import { isUkGcse, qualifier } from '../../data/qualification';
 
 export async function getStaticPaths() {
   const subjects = await getCollection('subjects', ({ data }) => !data.draft);
@@ -24,10 +25,17 @@ const LEVEL_ORDER = ['a-levels', 'igcse', 'o-levels'];
 const LEVEL_LABELS: Record<string, string> = { 'a-levels': 'A Level', 'igcse': 'IGCSE', 'o-levels': 'O Level' };
 const BOARD_LABELS: Record<string, string> = { cambridge: 'Cambridge', edexcel: 'Edexcel', aqa: 'AQA', oxfordaqa: 'OxfordAQA' };
 const BOARD_ORDER = ['cambridge', 'edexcel', 'aqa', 'oxfordaqa'];
-type BoardEntry = { subject: string; board: string; levelSlug: string; levelLabel: string; boardLabel: string; syllabusCode: string; subjectName: string; };
+type BoardEntry = { subject: string; board: string; levelSlug: string; levelLabel: string; boardLabel: string; syllabusCode: string; subjectName: string; ukGcse: boolean; };
 // A course whose name carries a qualifier, such as "Mathematics (UK)" or "Urdu (UK GCSE)", shows
-// it on its card, so two courses from one board at one level can be told apart.
-const qualifier = (name: string) => name.match(/\(([^)]+)\)$/)?.[0] ?? '';
+// it on its card, so two courses from one board at one level can be told apart
+// (src/data/qualification.ts). A UK GCSE with no qualifier in its name (AQA's) is marked the same way.
+const cardQualifier = (bp: BoardEntry) => qualifier(bp.subjectName) || (bp.ukGcse ? '(UK GCSE)' : '');
+// The heading over a level's cards. UK GCSEs are filed under /igcse/, and a GCSE is not an IGCSE.
+const groupHeading = (ls: string) => {
+  const gcses = grouped[ls].filter((bp) => bp.ukGcse).length;
+  if (!gcses) return LEVEL_LABELS[ls];
+  return gcses === grouped[ls].length ? 'GCSE' : 'IGCSE and GCSE';
+};
 const grouped: Record<string, BoardEntry[]> = {};
 const groupFees: number[] = [];
 for (const bp of boardPages) {
@@ -40,6 +48,7 @@ for (const bp of boardPages) {
     levelSlug: ls, levelLabel: LEVEL_LABELS[ls] ?? ls,
     boardLabel: BOARD_LABELS[bp.data.board] ?? bp.data.board,
     syllabusCode: bp.data.syllabusCode, subjectName: bp.data.subjectName,
+    ukGcse: isUkGcse(bp.data),
   });
 }
 // Boards in one fixed order (the menu's), then by syllabus code, so every build lists them the same way
@@ -73,7 +82,8 @@ const { Content } = await render(entry);
 
 const canonical = `/subjects/${entry.id}/`;
 const marlbridgeUrl = marlbridgeUrlFor(canonical);
-const lvls = boardLevels.map((l) => LEVEL_LABELS[l] ?? l);
+// A hub with no course pages yet names the levels typed in its own file
+const lvls = boardLevels.length ? boardLevels.map((l) => LEVEL_LABELS[l] ?? l) : data.levels;
 const levelsLabel =
   lvls.length === 0
     ? 'IGCSE, O & A Level'
@@ -186,11 +196,11 @@ const wa = whatsappLink(`Hi! I'd like to ask about ${data.name} classes.`);
         <h2 class="boards__title">Choose your exam board</h2>
         {boardLevels.map((ls) => (
           <div class="boards__level">
-            <h3 class="boards__level-head">{LEVEL_LABELS[ls]}</h3>
+            <h3 class="boards__level-head">{groupHeading(ls)}</h3>
             <div class="boards__cards">
               {grouped[ls].map((bp) => (
                 <a href={`/${bp.levelSlug}/${bp.board}/${bp.subject}/`} class="boards__card">
-                  <span class="boards__card-board">{[bp.boardLabel, qualifier(bp.subjectName)].filter(Boolean).join(' ')}</span>
+                  <span class="boards__card-board">{[bp.boardLabel, cardQualifier(bp)].filter(Boolean).join(' ')}</span>
                   <span class="boards__card-code">{bp.syllabusCode}</span>
                   <span class="boards__card-arrow">→</span>
                 </a>
