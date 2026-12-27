@@ -7,10 +7,23 @@ import { buildLastmodMap } from './scripts/sitemap-lastmod.mjs';
 // Real per-file git dates; empty map (= no lastmod emitted) if git is unavailable.
 const lastmod = buildLastmodMap();
 
+/** Tables written in Markdown have header cells without a scope; screen readers need it to read a
+    cell together with its column (audit of 26 December 2026, UX-02). */
+function tableHeaderScope() {
+  const visit = (node) => {
+    if (node.type === 'element' && node.tagName === 'th' && !node.properties?.scope) {
+      node.properties = { ...node.properties, scope: 'col' };
+    }
+    for (const child of node.children ?? []) visit(child);
+  };
+  return visit;
+}
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://learnersacademy.com.pk',
   trailingSlash: 'always',
+  markdown: { rehypePlugins: [tableHeaderScope] },
   integrations: [
     mdx(),
     sitemap({
