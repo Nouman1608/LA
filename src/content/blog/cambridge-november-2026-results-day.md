@@ -1,9 +1,9 @@
 ---
-title: "Cambridge November 2026 Results Day: 7 & 14 January 2027"
-seoTitle: "Cambridge Nov 2026 Results: 7 & 14 Jan 2027 Dates | Pakistan"
-description: "AS & A Level results 7 January 2027, IGCSE and O Level 14 January 2027 — both 11:00 PKT. How to check your statement, request a remark, and register for retakes."
+title: "Cambridge Oct/Nov 2026 Result Date: 7 & 14 January 2027"
+seoTitle: "Oct/Nov 2026 Result Date: O Level 14 Jan, A Level 7 Jan"
+description: "Cambridge Oct/Nov 2026 results: O Level and IGCSE on 14 January 2027, AS & A Level on 7 January, both 11 am in Pakistan. How to check, remarks and retakes."
 pubDate: 2026-11-15
-updatedDate: 2026-12-26
+updatedDate: 2026-12-28
 draft: false
 ---
 
