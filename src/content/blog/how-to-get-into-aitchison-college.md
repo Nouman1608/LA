@@ -1,6 +1,7 @@
 ---
 title: "How to Get Into Aitchison College: Complete 2027-28 Guide"
-description: "Every step of Aitchison College admission — age rules, documents, deadlines, the entry test and interview — explained for parents planning the 2027-28 cycle."
+seoTitle: "Aitchison College Admission 2027-28: Age Criteria & Test"
+description: "Aitchison College admission criteria for 2027-28: age limits for K1 to M2, entry points, documents, fees, deadlines, the entry test and the interview."
 pubDate: 2026-07-16
 updatedDate: 2026-12-14
 draft: false

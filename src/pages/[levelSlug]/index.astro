@@ -71,7 +71,10 @@ const boardLabel = (name: string) => {
 const boardNames = new Intl.ListFormat('en-GB').format(boards.map((b) => boardLabel(b.boardName)));
 // With four boards named, 'Online' gives way so the title stays within 70 characters (scripts/check-built-titles.mjs)
 const longTitle = `${levelName} Online Tuition Pakistan — ${boardNames.replace(' and ', ' & ')}`;
-const seoTitle = `${longTitle.length > 70 ? longTitle.replace(' Online', '') : longTitle} | ${site.name}`;
+// The O Level hub says what families type ("online o level tuition pakistan") and what the class costs
+const seoTitle = levelSlug === 'o-levels'
+  ? `Online O Level Tuition in Pakistan | Rs ${priceFrom}, Free Trial`
+  : `${longTitle.length > 70 ? longTitle.replace(' Online', '') : longTitle} | ${site.name}`;
 // Courses that lead to a different qualification from the hub's own name: the UK GCSEs on the
 // IGCSE hub. They are counted apart, so that no line calls a GCSE an IGCSE.
 const otherQualCount = items.filter((i) => i.level !== levelName).length;
