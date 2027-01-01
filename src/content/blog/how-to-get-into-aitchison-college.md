@@ -3,7 +3,7 @@ title: "How to Get Into Aitchison College: Complete 2027-28 Guide"
 seoTitle: "Aitchison College Admission 2027-28: Age Criteria & Test"
 description: "Aitchison College admission criteria for 2027-28: age limits for K1 to M2, entry points, documents, fees, deadlines, the entry test and the interview."
 pubDate: 2026-07-16
-updatedDate: 2026-12-14
+updatedDate: 2027-01-01
 draft: false
 ---
 
@@ -59,7 +59,9 @@ The application requires more paperwork than most schools. The 2027-28 form asks
 
 ## Step 4: Apply before the deadline
 
-Forms for 2027-28 became available on 1 October 2026. The day scholar deadline, **30 November 2026, has passed**. Boarding applications, including the international boarding form, must reach the admissions office **by courier no later than 5.00 p.m. on 31 December 2026**. You apply for a day place or a boarding place, not both.
+Forms for 2027-28 became available on 1 October 2026. The day scholar deadline, **30 November 2026, has passed**. The boarding deadline, **31 December 2026, has passed too**: applications, including the international boarding form, had to reach the admissions office by courier by 5.00 p.m. that day. You apply for a day place or a boarding place, not both.
+
+For 2027-28, applications went to the **Admission Office, Aitchison College, Shahrah-e-Quaid-e-Azam (The Mall), Lahore 54000, Pakistan**, with the bank draft or banker's cheque sent along with the form. For admissions questions, call the college on [+92 42 111 363 063](tel:+9242111363063), extension 216 or 217, or email [admission@aitchison.edu.pk](mailto:admission@aitchison.edu.pk). Confirm these on the college's [contact page](https://aitchison.edu.pk/contact-info) before you send a later application.
 
 ## Step 5: Prepare for the written test — early
 

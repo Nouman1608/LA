@@ -31,7 +31,7 @@ const checkedOn = '14 December 2026';
 
 const glance = [
   { label: 'Written papers', value: 'English, Mathematics, Urdu' },
-  { label: 'Boarding deadline', value: '31 December 2026 for 2027-28 entry' },
+  { label: 'Boarding deadline', value: '31 December 2026 for 2027-28 entry (closed)' },
   { label: 'After the papers', value: 'Interview, if required, before the final decision' },
   { label: 'Attempts allowed', value: 'One appearance per admission cycle' },
   { label: 'Age criteria', value: 'Strictly enforced — no waivers' },
@@ -69,8 +69,8 @@ const timeline = [
     what: 'Deadline for day scholar applications. This has now passed.',
   },
   {
-    when: '31 December 2026',
-    what: 'Deadline for boarding applications, including the international boarding form. Completed documents and the fee must reach the Admission Office by courier no later than 5.00 p.m.',
+    when: '31 December 2026 (closed)',
+    what: 'Deadline for boarding applications, including the international boarding form. Completed documents and the fee had to reach the Admission Office by courier by 5.00 p.m. This has now passed.',
   },
   {
     when: 'March 2027 (tentative)',
@@ -148,7 +148,7 @@ const faqs = [
   },
   {
     q: 'My son studies overseas — can he still apply?',
-    a: 'Yes. There is an international application form for boarding places, with a deadline of 31 December 2026. Testing takes place only at Aitchison College on the scheduled dates, although international interviews may be held on Zoom. Our live online classes are built for exactly this — your son prepares from anywhere on a schedule that fits your time zone.',
+    a: 'Not for 2027-28: applications on the international form, which is for boarding places only, closed on 31 December 2026. For 2028-29, watch aitchison.edu.pk for the new form and dates; the 2027-28 forms came out on 1 October 2026. Testing takes place only at Aitchison College, although international interviews may be held on Zoom. Whether he has already applied or is aiming for the next cycle, he can prepare with our live online classes from anywhere, on a schedule that fits your time zone.',
   },
   {
     q: 'What do your preparation classes cost?',
@@ -241,6 +241,35 @@ const faqs = [
       <ul class="doclist">
         {documents.map((d) => <li>{d}</li>)}
       </ul>
+
+      <h2 class="guide__h2">Where applications go, and who to ask</h2>
+      <p class="guide__note">
+        Applications for 2027-28 closed on 31 December 2026. These are the details the college gave
+        for that cycle, so confirm them on its
+        <a href="https://aitchison.edu.pk/contact-info" rel="nofollow noopener" target="_blank">contact page</a>
+        before you send a later application.
+      </p>
+      <dl class="timeline">
+        <div class="timeline__row">
+          <dt class="timeline__when">Send by courier to</dt>
+          <dd class="timeline__what">
+            Admission Office, Aitchison College, Shahrah-e-Quaid-e-Azam (The Mall), Lahore 54000,
+            Pakistan. The bank draft or banker&rsquo;s cheque goes with the form.
+          </dd>
+        </div>
+        <div class="timeline__row">
+          <dt class="timeline__when">Admissions by phone</dt>
+          <dd class="timeline__what">
+            <a href="tel:+9242111363063">+92 42 111 363 063</a>, extension 216 or 217
+          </dd>
+        </div>
+        <div class="timeline__row">
+          <dt class="timeline__when">Admissions by email</dt>
+          <dd class="timeline__what">
+            <a href="mailto:admission@aitchison.edu.pk">admission@aitchison.edu.pk</a>
+          </dd>
+        </div>
+      </dl>
 
       <h2 class="guide__h2">What it takes to get in</h2>
       <p class="guide__text">
@@ -382,8 +411,13 @@ const faqs = [
     color: var(--c-primary-ink);
   }
   .timeline__what {
+    margin: 0;
     line-height: 1.6;
     color: var(--c-text);
+  }
+  .timeline__what a {
+    color: var(--c-primary);
+    text-decoration: underline;
   }
   @media (max-width: 560px) {
     .timeline__row {
